@@ -14,8 +14,10 @@ The landing page and the application catalog the phone app reads:
 - `tools/phone_car.py`: the phone beside the car's screen (`theme-*.webp`, `phone-install.webp`),
   from the phone app's and the manager's captures.
 - `tools/render_site.py`: `site/` plus `catalog.json`.
-- `.github/workflows/pages.yml`: on push, every 30 minutes and by hand. GitHub pauses the schedule
-  after 60 days without a commit here: re-enable it under Actions.
+- `.github/workflows/pages.yml`: on push, after each release (the release workflows of the manager
+  and the applications start it: `NBTFoundry/manager`, `.github/actions/update-catalog`), every 30
+  minutes and by hand. GitHub pauses the schedule after 60 days without a commit here: re-enable
+  it under Actions.
 
 ## Adding an application
 

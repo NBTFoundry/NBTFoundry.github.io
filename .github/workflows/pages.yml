@@ -2,7 +2,9 @@
 # Builds catalog.json from the releases of the applications in apps.json (every
 # file verified against NBT Manager's public keys) and the landing page, then
 # publishes both to https://nbtfoundry.github.io. Runs on every push to main,
-# every 30 minutes (new releases) and by hand. Pull requests build without
+# when a release run starts it (NBTFoundry/manager's update-catalog action, the
+# last job of the manager's and the applications' release workflows), every 30
+# minutes in case one did not, and by hand. Pull requests build without
 # publishing.
 name: pages
 

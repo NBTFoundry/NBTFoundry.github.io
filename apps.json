@@ -17,6 +17,7 @@
    "license": "MPL-2.0; NBT-AAD PolyForm Noncommercial 1.0.0",
    "category": "tool",
    "icon": "icons/android-auto.svg",
+   "cover": "screens/android-auto.webp",
    "featured": true
   },
   {

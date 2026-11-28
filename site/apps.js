@@ -5,6 +5,8 @@
 
 (() => {
   const CATEGORIES = { system: "System", game: "Game", emulator: "Emulator", tool: "Tool" };
+  // Applications with a page of their own on this site: their card leads there.
+  const PAGES = { "android-auto": "android-auto.html" };
 
   function el(tag, attrs, ...children) {
     const node = document.createElement(tag);
@@ -96,7 +98,9 @@
     if (!releases.length) kind.append(" ", el("span", { class: "chip soon" }, "Coming soon"));
     else if (!stable) kind.append(" ", el("span", { class: "chip beta" }, "Beta"));
 
-    const node = el("article", { class: featured ? "card featured-card" : "card", id: `app-${app.id}` });
+    const page = Object.prototype.hasOwnProperty.call(PAGES, app.id) ? PAGES[app.id] : null;
+    const classes = `${featured ? "card featured-card" : "card"}${page ? " linked" : ""}`;
+    const node = el("article", { class: classes, id: `app-${app.id}` });
     node.style.setProperty("--hue", String(await hue(app.id)));
     if (featured) {
       const cover = sitePicture(app.cover, "screens");
@@ -104,7 +108,8 @@
         cover ? el("img", { src: cover, alt: "", width: "1280", height: "480", loading: "lazy" }) : tile(app, 72)));
     }
     node.append(el("div", { class: "card-body" },
-      el("div", { class: "card-head" }, tile(app, 48), el("div", {}, el("h3", {}, title), kind)),
+      el("div", { class: "card-head" }, tile(app, 48),
+        el("div", {}, el("h3", {}, page ? el("a", { class: "card-link", href: page }, title) : title), kind)),
       el("p", { class: "summary" }, app.summary),
       details(app, stable, beta)));
     return node;

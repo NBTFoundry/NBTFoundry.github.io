@@ -118,7 +118,6 @@ nav a:hover { color: var(--ink); text-decoration: none; border-bottom-color: var
 .slide { position: absolute; inset: 0; display: block; opacity: 0; transition: opacity 0.8s ease; }
 .slide.is-on { opacity: 1; }
 .slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
-svg.slide { width: 100%; height: 100%; }
 .display figcaption {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px;
   margin-top: 18px; font-size: 13px; color: #7f8996;
@@ -183,6 +182,16 @@ svg.slide { width: 100%; height: 100%; }
 .tile img { display: block; width: 48px; height: 48px; border-radius: 8px; }
 .app-grid .card-head { flex-direction: column; align-items: flex-start; gap: 12px; }
 .card h3 { font-size: 18px; }
+/* A card that leads to the application's page: the title's link covers it; what folds
+   out stays usable above it. */
+.card.linked { position: relative; }
+.card.linked:hover { border-color: var(--accent); }
+.card-link { color: inherit; }
+.card-link:hover { text-decoration: none; }
+.card-link::before { content: ""; position: absolute; inset: 0; }
+.card-link::after { content: "\2192"; margin-left: 8px; color: var(--muted); transition: margin-left 0.15s ease, color 0.15s ease; }
+.card.linked:hover .card-link::after { margin-left: 12px; color: var(--accent); }
+.card.linked .more { position: relative; z-index: 1; }
 .kind { color: var(--muted); font-size: 13px; margin-top: 4px; }
 .chip {
   display: inline-block; font-size: 11px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
@@ -310,7 +319,7 @@ svg.slide { width: 100%; height: 100%; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .slide, .fork-tile::after, .faq summary::after { transition: none; }
+  .slide, .fork-tile::after, .card-link::after, .faq summary::after { transition: none; }
 }
 
 .prose { max-width: 720px; }

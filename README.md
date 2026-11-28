@@ -31,6 +31,7 @@ Add an entry to `apps.json`:
 | `title` | Optional, what the app gives ("PlayStation games"): the card's title, `name` under it |
 | `icon` | Optional, `icons/<name>.svg` (or `.png`, `.webp`) in `site/` |
 | `cover` | Optional, `screens/<name>.webp` (or `.png`) in `site/`, 8:3: a featured card's capture |
+| `guide` | Optional, `<name>.html` in `site/`: the application's page on this site, where its card leads |
 | `featured` | Optional, `true`: a large card before the others, in `apps.json` order |
 | `withdrawn` | Optional, versions never to list |
 
@@ -45,7 +46,7 @@ python3 -I tools/render_site.py --catalog out/catalog.json --output _site
 ## Catalog
 
 `schema` 1. `apps[]` in `apps.json` order: `id`, `name`, `summary`, `repo`, `license`, `category`,
-`icon`, `title`, `cover`, `featured` (the last three for the landing page; the phone app ignores them),
+`icon`, `title`, `cover`, `guide`, `featured` (the last four for the landing page; the phone app ignores them),
 `releases[]` (newest first, at most a beta then a stable): `version`, `sequence` (a string),
 `prerelease`, `date`, `page`, `compat`, `bridge`, `properties`, `text`, `notes`, `files[]` (`name`,
 `url`, `size`, `sha256`, `version`, `sequence`), one per release. `notes` is what the release's page

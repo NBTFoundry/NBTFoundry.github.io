@@ -5,8 +5,6 @@
 
 (() => {
   const CATEGORIES = { system: "System", game: "Game", emulator: "Emulator", tool: "Tool" };
-  // Applications with a page of their own on this site: their card leads there.
-  const PAGES = { "android-auto": "android-auto.html" };
 
   function el(tag, attrs, ...children) {
     const node = document.createElement(tag);
@@ -23,6 +21,11 @@
   // Only absolute https links (GitHub releases and repositories).
   function safeUrl(url) {
     return typeof url === "string" && /^https:\/\//.test(url) ? url : null;
+  }
+
+  // Only a page of this site, beside this one.
+  function sitePage(path) {
+    return typeof path === "string" && /^[a-z0-9-]+\.html$/.test(path) ? path : null;
   }
 
   // Only a picture in this site: icons/ or screens/.
@@ -98,7 +101,8 @@
     if (!releases.length) kind.append(" ", el("span", { class: "chip soon" }, "Coming soon"));
     else if (!stable) kind.append(" ", el("span", { class: "chip beta" }, "Beta"));
 
-    const page = Object.prototype.hasOwnProperty.call(PAGES, app.id) ? PAGES[app.id] : null;
+    // The catalog names the application's page on this site, when it has one: the card leads there.
+    const page = sitePage(app.guide);
     const classes = `${featured ? "card featured-card" : "card"}${page ? " linked" : ""}`;
     const node = el("article", { class: classes, id: `app-${app.id}` });
     node.style.setProperty("--hue", String(await hue(app.id)));

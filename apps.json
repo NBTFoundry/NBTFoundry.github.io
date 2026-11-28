@@ -18,6 +18,7 @@
    "category": "tool",
    "icon": "icons/android-auto.svg",
    "cover": "screens/android-auto.webp",
+   "guide": "android-auto.html",
    "featured": true
   },
   {

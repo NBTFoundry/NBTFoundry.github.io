@@ -216,26 +216,28 @@ class CatalogTest(unittest.TestCase):
         for entry in ({"id": "Doom", "repo": "a/b"}, {"id": "doom", "repo": "a"},
                       {"id": "doom", "repo": "a/b", "icon": "../x.png"}, {"id": "doom", "repo": "a/b", "extra": 1},
                       {"id": "doom", "repo": "a/b", "cover": "icons/x.png"}, {"id": "doom", "repo": "a/b", "title": ""},
-                      {"id": "doom", "repo": "a/b", "featured": "yes"}):
+                      {"id": "doom", "repo": "a/b", "featured": "yes"},
+                      {"id": "doom", "repo": "a/b", "guide": "https://example.org/x.html"},
+                      {"id": "doom", "repo": "a/b", "guide": "../index.html"}):
             self.allow([entry])
             with self.assertRaises(SystemExit):
                 build_catalog.load_allowlist(self.apps)
 
     def test_landing_page_fields(self):
         self.allow([{"id": "doom", "repo": "NBTFoundry/nf-doom", "title": "Doom", "featured": True,
-                     "icon": "icons/doom.svg", "cover": "screens/doom.webp"}])
+                     "icon": "icons/doom.svg", "cover": "screens/doom.webp", "guide": "games.html"}])
         app = self.build()["apps"][0]
-        self.assertEqual((app["title"], app["featured"], app["icon"], app["cover"]),
-                         ("Doom", True, "icons/doom.svg", "screens/doom.webp"))
+        self.assertEqual((app["title"], app["featured"], app["icon"], app["cover"], app["guide"]),
+                         ("Doom", True, "icons/doom.svg", "screens/doom.webp", "games.html"))
         self.allow([{"id": "doom", "repo": "NBTFoundry/nf-doom"}])
         app = self.build()["apps"][0]
-        self.assertEqual((app["title"], app["featured"], app["cover"]), (None, False, None))
+        self.assertEqual((app["title"], app["featured"], app["cover"], app["guide"]), (None, False, None, None))
 
     def test_repository_allowlist(self):
         entries = build_catalog.load_allowlist(ROOT / "apps.json")
         self.assertGreater(len(entries), 1)
         for entry in entries:
-            for field in ("icon", "cover"):
+            for field in ("icon", "cover", "guide"):
                 if entry.get(field):
                     self.assertTrue((ROOT / "site" / entry[field]).is_file(), entry[field])
 

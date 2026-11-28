@@ -118,6 +118,7 @@ nav a:hover { color: var(--ink); text-decoration: none; border-bottom-color: var
 .slide { position: absolute; inset: 0; display: block; opacity: 0; transition: opacity 0.8s ease; }
 .slide.is-on { opacity: 1; }
 .slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+svg.slide { width: 100%; height: 100%; }
 .display figcaption {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px;
   margin-top: 18px; font-size: 13px; color: #7f8996;
@@ -217,6 +218,7 @@ nav a:hover { color: var(--ink); text-decoration: none; border-bottom-color: var
 .needs svg { flex: none; width: 28px; height: 28px; fill: none; stroke: var(--accent); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .needs div { display: grid; gap: 2px; font-size: 15px; }
 .needs span { color: var(--muted); }
+.needs.four { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
 
 .steps { list-style: none; padding: 0; margin: 0; counter-reset: step;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }

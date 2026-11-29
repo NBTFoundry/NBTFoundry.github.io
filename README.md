@@ -45,7 +45,7 @@ python3 -I tools/render_site.py --catalog out/catalog.json --output _site
 
 ## Catalog
 
-`schema` 1. `apps[]` in `apps.json` order: `id`, `name`, `summary`, `repo`, `license`, `category`,
+`schema` 1. Optional `crashIntake`: HTTPS intake base URL for scrubbed car crash reports (no trailing slash). `apps[]` in `apps.json` order: `id`, `name`, `summary`, `repo`, `license`, `category`,
 `icon`, `title`, `cover`, `guide`, `featured` (the last four for the landing page; the phone app ignores them),
 `releases[]` (newest first, at most a beta then a stable): `version`, `sequence` (a string),
 `prerelease`, `date`, `page`, `compat`, `bridge`, `properties`, `text`, `notes`, `files[]` (`name`,

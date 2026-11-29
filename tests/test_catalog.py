@@ -233,6 +233,24 @@ class CatalogTest(unittest.TestCase):
         app = self.build()["apps"][0]
         self.assertEqual((app["title"], app["featured"], app["cover"], app["guide"]), (None, False, None, None))
 
+    def test_crash_intake_endpoint(self):
+        self.apps.write_text(json.dumps({
+            "crashIntake": "https://crash.example.test",
+            "apps": [{"id": "doom", "repo": "NBTFoundry/nf-doom", "name": "Doom",
+                      "summary": "Doom", "license": "GPL-2.0", "category": "game"}],
+        }))
+        self.github.add("NBTFoundry/nf-doom", "v1.0.0", package(self.keys.apps), False)
+        self.assertEqual(self.build()["crashIntake"], "https://crash.example.test")
+        for bad in ("http://crash.example.test", "https://crash.example.test/",
+                    "https://crash.example.test/v1?x=1", "https://user@crash.example.test", ""):
+            self.apps.write_text(json.dumps({
+                "crashIntake": bad,
+                "apps": [{"id": "doom", "repo": "NBTFoundry/nf-doom", "name": "Doom",
+                          "summary": "Doom", "license": "GPL-2.0", "category": "game"}],
+            }))
+            with self.assertRaises(SystemExit):
+                build_catalog.load_crash_intake(self.apps)
+
     def test_repository_allowlist(self):
         entries = build_catalog.load_allowlist(ROOT / "apps.json")
         self.assertGreater(len(entries), 1)

@@ -25,11 +25,11 @@
 </header>
 <main class="wrap section prose">
   <h1>Privacy</h1>
-  <p class="lede-left">NBT Manager for Android (<code>org.nbtfoundry.manager</code>). Updated November 28, 2026.</p>
+  <p class="lede-left">NBT Manager for Android (<code>org.nbtfoundry.manager</code>). Updated November 29, 2026.</p>
 
   <h2>No account, no advertising</h2>
   <p>The app has no account and no advertising. The only data NBTFoundry receives from it is its
-    analytics (below), which one switch turns off.</p>
+    analytics and car crash reports (both below), which one switch each turns off.</p>
   <p>One thing comes from Google: the QR scanner is Google's ML Kit, which sends Google device information
     (manufacturer, model, Android version) for its diagnostics and usage statistics, over HTTPS. Google does
     not pass it on (<a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit's data
@@ -43,12 +43,26 @@
     <b>More › Settings › Analytics</b> turns this off at any time, and deletes what was not sent
     yet (<a href="https://expo.dev/privacy">Expo's privacy policy</a>).</p>
 
+  <h2>Car crash reports, which you can turn off</h2>
+  <p>When a catalog application or NBT Manager crashes on the car, the phone reads that crash report
+    during the next car session, removes identifying text on the phone (such as VINs, Wi-Fi SSIDs,
+    MAC and IP addresses, serial numbers and file paths), and sends the scrubbed report over HTTPS
+    once the phone has an Internet connection.</p>
+  <p>Each sent report contains only the application name and version, phone app version, timing, exit
+    signal or status, CPU registers and backtrace addresses, and the scrubbed end of the application's
+    log. It carries no car identifier, no account, no analytics ID and no location. Stored reports are
+    deleted automatically after 90 days (7 days for test uploads).</p>
+  <p><b>More › Settings › Send crash reports from the car</b> turns this off at any time and
+    immediately deletes any queued reports that were not sent yet.</p>
+
   <h2>Kept on your phone</h2>
   <ul>
     <li>Your paired cars: their names and addresses, and the phone's signing key for each, which stays in
       the Android Keystore and never leaves the phone.</li>
     <li>The application packages you downloaded, and your settings.</li>
-    <li>Logs and crash reports you read from a car. They leave the phone only when you share them.</li>
+    <li>Logs and crash reports you read from a car by hand. They leave the phone only when you share
+      them; scrubbed car crash reports collected automatically are deleted once sent or when you turn
+      crash reporting off.</li>
   </ul>
   <p>Uninstalling the app deletes all of it. The app is excluded from Android backups.</p>
 
@@ -62,6 +76,8 @@
       or comes back to the front: the app's version and the random number of this installation, so that Expo can
       answer with the right update. With analytics on, also what is described above.</li>
     <li><b>Google</b>, after you use the QR scanner: ML Kit's device information, above.</li>
+    <li><b>Scaleway</b> (Paris, France), when automatic car crash reporting is on and a catalog
+      application or NBT Manager crashes: the scrubbed crash report described above (<a href="https://www.scaleway.com/en/privacy-policy/">Scaleway's privacy policy</a>).</li>
   </ul>
   <p>The app makes no other connection. It keeps itself up to date: it downloads its own updates and
     starts them the next time it opens, with no switch. When it opens, it also looks for new versions of

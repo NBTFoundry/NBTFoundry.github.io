@@ -13,6 +13,7 @@ import re
 import sys
 import tempfile
 import time
+import urllib.parse
 import urllib.request
 from pathlib import Path
 
@@ -71,6 +72,27 @@ def load_allowlist(path):
         if unknown:
             fail(f"{app}: unknown fields {sorted(unknown)}")
     return entries
+
+
+def load_crash_intake(path):
+    """Optional HTTPS endpoint for scrubbed car crash report uploads."""
+    url = json.loads(Path(path).read_text(encoding="utf-8")).get("crashIntake")
+    if url is None:
+        return None
+    if not isinstance(url, str) or not url or url != url.strip() or any(ch.isspace() for ch in url):
+        fail("crashIntake must be an HTTPS URL")
+    parsed = urllib.parse.urlsplit(url)
+    if (
+        parsed.scheme != "https"
+        or not parsed.netloc
+        or parsed.username is not None
+        or parsed.password is not None
+        or url.endswith("/")
+        or parsed.query
+        or parsed.fragment
+    ):
+        fail(f"bad crashIntake URL {url!r}")
+    return url
 
 
 def request(url, token, accept="application/vnd.github+json"):
@@ -225,12 +247,16 @@ def catalog_entry(entry, keys, token, cached, work, log):
 
 def build(apps_path, keys, token, previous=None, log=print):
     cached = previous_files(previous)
+    crash_intake = load_crash_intake(apps_path)
     apps = []
     with tempfile.TemporaryDirectory() as work:
         for entry in load_allowlist(apps_path):
             apps.append(catalog_entry(entry, Path(keys), token, cached, work, log))
             log(f"{entry['id']}: " + (", ".join(r["version"] for r in apps[-1]["releases"]) or "no release"))
-    return {"schema": SCHEMA, "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "apps": apps}
+    out = {"schema": SCHEMA, "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "apps": apps}
+    if crash_intake is not None:
+        out["crashIntake"] = crash_intake
+    return out
 
 
 def load_previous(source, token):

@@ -44,16 +44,18 @@
     yet (<a href="https://expo.dev/privacy">Expo's privacy policy</a>).</p>
 
   <h2>Car crash reports, which you can turn off</h2>
-  <p>When a catalog application or NBT Manager crashes on the car, the phone reads that crash report
+  <p>When an application or NBT Manager crashes on the car, the phone reads that crash report
     during the next car session, removes identifying text on the phone (such as VINs, Wi-Fi SSIDs,
     MAC and IP addresses, serial numbers and file paths), and sends the scrubbed report over HTTPS
-    once the phone has an Internet connection.</p>
+    once the phone has an Internet connection. Automatic collection starts only after the crash-report
+    explanation has been shown and acknowledged, on new and existing installations.</p>
   <p>Each sent report contains only the application name and version, phone app version, timing, exit
     signal or status, CPU registers and backtrace addresses, and the scrubbed end of the application's
-    log. It carries no car identifier, no account, no analytics ID and no location. Stored reports are
+    log in a restricted diagnostic format. Unrecognized free text, including ambiguous name-bearing lines,
+    is omitted on the phone and refused by the intake. It carries no car identifier, no account, no analytics ID and no location. Stored reports are
     deleted automatically after 90 days (7 days for test uploads).</p>
   <p><b>More › Settings › Send crash reports from the car</b> turns this off at any time and
-    immediately deletes any queued reports that were not sent yet.</p>
+    cancels ongoing collection, aborts active uploads and deletes pending reports. Data already sent cannot be recalled.</p>
 
   <h2>Kept on your phone</h2>
   <ul>
@@ -76,7 +78,7 @@
       or comes back to the front: the app's version and the random number of this installation, so that Expo can
       answer with the right update. With analytics on, also what is described above.</li>
     <li><b>Google</b>, after you use the QR scanner: ML Kit's device information, above.</li>
-    <li><b>Scaleway</b> (Paris, France), when automatic car crash reporting is on and a catalog
+    <li><b>Scaleway</b> (Paris, France), when automatic car crash reporting is on and an
       application or NBT Manager crashes: the scrubbed crash report described above (<a href="https://www.scaleway.com/en/privacy-policy/">Scaleway's privacy policy</a>).</li>
   </ul>
   <p>The app makes no other connection. It keeps itself up to date: it downloads its own updates and

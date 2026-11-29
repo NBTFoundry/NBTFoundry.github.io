@@ -37,9 +37,11 @@
   <h2>What you need</h2>
   <ul>
     <li><b>A car with NBT Evo and iDrive 6:</b> the home screen shows large tiles side by side.
-      <a href="compatibility.html">Check your car</a>. The Toyota GR Supra (A90) has the same head unit, and
-      nobody has run this on one yet: <a href="https://github.com/orgs/NBTFoundry/discussions/1">Supra owners, tell us how it goes</a>.</li>
-    <li><b>An ENET cable</b> (OBD to Ethernet, about 15 to 25 €), or a Wi-Fi ENET adapter to do it from the phone.</li>
+      <a href="compatibility.html">Check your car</a>. The Toyota GR Supra (A90) has the same head unit and
+      <a href="https://github.com/orgs/NBTFoundry/discussions/1">works too</a>, once its head unit is coded for
+      apps (<a href="#coding">below</a>).</li>
+    <li><b>An ENET cable</b> (OBD to Ethernet, about 15 to 25 €). To do it from the phone instead: a Wi-Fi ENET
+      adapter, or the cable on a USB Ethernet adapter (phone app 0.4.0 and later).</li>
     <li><b>A computer, once:</b> Windows, macOS or Linux, with an internet connection.</li>
     <li><b>An Android phone</b> with the NBT Manager app.</li>
     <li><b>A battery charger</b> on the car, recommended: the ignition stays on for a while.</li>
@@ -65,6 +67,15 @@
     <li>When it asks <b>Restart the head unit?</b>, accept: iDrive restarts, like after switching the car off and on.</li>
     <li><b>App Manager</b> now appears in the iDrive menu, next to the other apps.</li>
   </ul>
+
+  <p id="coding"><b>App Manager does not appear?</b> iDrive loads apps only on a head unit coded for them. Some cars are not, the Supra among them: the install
+    succeeds and nothing shows. Code it once with BimmerCode (expert mode) or E-Sys:</p>
+  <ul>
+    <li>Module <b>HU_NBT</b> (head unit).</li>
+    <li>Set <code>REMOTE_HMI</code>, <code>A4A</code> and <code>A4A_REMOTE_APPS</code> to <b>aktiv</b>.</li>
+    <li>Code the module, then restart the head unit. Nothing needs installing again.</li>
+  </ul>
+  <p>Note the old values first: coding is at your own risk too.</p>
 
   <h2>4. Pair your phone</h2>
   <ul>

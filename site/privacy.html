@@ -54,8 +54,11 @@
     function where it failed, NBT Manager's start and end notes for that run, and the system log's lines
     about the fault (process names and addresses), each in a fixed diagnostic format. Everything else the
     application wrote, including any name, file name or free text, is omitted on the phone and refused by
-    the intake. It carries no car identifier, no account, no analytics ID and no location. Stored reports are
-    deleted automatically after 90 days (7 days for test uploads).</p>
+    the intake. A random car tag tells reports from the same car apart from other cars': a hash of a
+    random number NBT Manager picks on the car (or, from older versions, of one the phone picks for that
+    car, replaced when you turn crash reports off). It is never made from the VIN, the car's network
+    addresses or anything else about the car or you. Reports carry no account, no analytics ID and no
+    location. Stored reports are deleted automatically after 90 days (7 days for test uploads).</p>
   <p><b>More › Settings › Send crash reports from the car</b> turns this off at any time and
     cancels ongoing collection, aborts active uploads and deletes pending reports. Data already sent cannot be recalled.</p>
 

@@ -32,11 +32,12 @@ def sign(key, data):
                           capture_output=True, check=True).stdout
 
 
-def package(key, app="doom", version="1.0.2", sequence=1000002, payload=b"\x7fELF" + b"\0" * 60, extra=""):
+def package(key, app="doom", version="1.0.2", sequence=1000002, payload=b"\x7fELF" + b"\0" * 60, extra="",
+            uses="show", optional=""):
     manifest = (f"app={app}\npackage={'ab' * 16}\nversion={version}\nsequence={sequence}\n"
                 f"platform=qnx6.5-armv7le\ncompat=nbt_6.5_armv7\nsize={len(payload)}\n"
-                f"sha256={hashlib.sha256(payload).hexdigest()}\nbridge=1.7\nbridge-uses=show\n"
-                f"bridge-optional=\n{extra}").encode()
+                f"sha256={hashlib.sha256(payload).hexdigest()}\nbridge=1.7\nbridge-uses={uses}\n"
+                f"bridge-optional={optional}\n{extra}").encode()
     header = struct.pack(">8sIIQ", b"NBTMGR1\n", len(manifest), 384, len(payload))
     return header + manifest + sign(key, header + manifest) + payload
 
@@ -80,6 +81,13 @@ class VerifierTest(unittest.TestCase):
         self.assertEqual((info["app"], info["version"], info["sequence"], info["bridge"]), ("doom", "1.0.2", "1000002", "1.7"))
         self.assertEqual(info["properties"], [{"label": "Licence", "value": "GPL"}])
         self.assertEqual(info["text"], ["Hello"])
+        self.assertEqual(info["uses"], ["show"])
+        info = nbt_files.read_package(self.write(package(self.keys.apps, uses="show,files", optional="gamepad,files")),
+                                      Path(self.keys.folder, "apps-public.pem"))
+        self.assertEqual(info["uses"], ["show", "files", "gamepad"])
+        info = nbt_files.read_package(self.write(package(self.keys.apps, uses="Show")),
+                                      Path(self.keys.folder, "apps-public.pem"))
+        self.assertEqual(info["uses"], [])
 
     def test_package_refusals(self):
         public = Path(self.keys.folder, "apps-public.pem")
@@ -184,13 +192,36 @@ class CatalogTest(unittest.TestCase):
         self.github.add("NBTFoundry/nf-doom", "v1.0.1", package(self.keys.apps, version="1.0.1", sequence=1000001))
         self.github.add("NBTFoundry/nf-doom", "v1.0.2", package(self.keys.apps))
         self.github.add("NBTFoundry/nf-doom", "v1.1.0", package(self.keys.apps, version="1.1.0", sequence=1001000), True)
-        self.assertEqual(self.versions(self.build()), [("1.1.0", True), ("1.0.2", False)])
+        self.assertEqual(self.versions(self.build()), [("1.1.0", True), ("1.0.2", False), ("1.0.1", False)])
+
+    def test_older_releases_for_going_back(self):
+        # Betas before the newest stable release are left out; betas alone are all listed.
+        self.github.add("NBTFoundry/nf-doom", "v0.9.0", package(self.keys.apps, version="0.9.0", sequence=900000), True)
+        self.github.add("NBTFoundry/nf-doom", "v1.0.0", package(self.keys.apps, version="1.0.0", sequence=1000000))
+        self.github.add("NBTFoundry/nf-doom", "v1.0.1", package(self.keys.apps, version="1.0.1", sequence=1000001), True)
+        self.github.add("NBTFoundry/nf-doom", "v1.0.2", package(self.keys.apps), True)
+        self.assertEqual(self.versions(self.build()), [("1.0.2", True), ("1.0.1", True), ("1.0.0", False)])
+        for minor in range(1, 9):
+            self.github.add("NBTFoundry/nf-doom", f"v1.{minor}.0",
+                            package(self.keys.apps, version=f"1.{minor}.0", sequence=1000000 + 1000 * minor))
+        listed = self.versions(self.build())
+        self.assertEqual(len(listed), build_catalog.KEEP)
+        self.assertEqual(listed[0], ("1.8.0", False))
+
+    def test_capabilities_listed(self):
+        self.github.add("NBTFoundry/nf-doom", "v1.0.2", package(self.keys.apps, uses="show,files"))
+        first = self.build()
+        self.assertEqual(first["apps"][0]["releases"][0]["uses"], ["show", "files"])
+        # A record from a catalog before the field is read again.
+        del first["apps"][0]["releases"][0]["uses"]
+        self.assertEqual(self.build(first)["apps"][0]["releases"][0]["uses"], ["show", "files"])
+        self.assertEqual(len(self.github.downloads), 2)
 
     def test_bad_newest_falls_back_and_withdrawn_skipped(self):
         self.github.add("NBTFoundry/nf-doom", "v1.0.1", package(self.keys.apps, version="1.0.1", sequence=1000001))
         self.github.add("NBTFoundry/nf-doom", "v1.0.2", package(self.keys.apps))
         self.github.add("NBTFoundry/nf-doom", "v1.0.3", package(self.keys.other, version="1.0.3", sequence=1000003))
-        self.assertEqual(self.versions(self.build()), [("1.0.2", False)])
+        self.assertEqual(self.versions(self.build()), [("1.0.2", False), ("1.0.1", False)])
         self.allow([{"id": "doom", "repo": "NBTFoundry/nf-doom"}], withdrawn=["1.0.2"])
         self.assertEqual(self.versions(self.build()), [("1.0.1", False)])
 

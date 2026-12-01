@@ -5,8 +5,9 @@ The landing page and the application catalog the phone app reads:
 <https://nbtfoundry.github.io/catalog.json>.
 
 - `apps.json`: the reviewed list of applications.
-- `tools/build_catalog.py`: each app's newest stable release and a newer pre-release (beta), every
-  file verified against the manager's `release/*.pem` (`tools/nbt_files.py`).
+- `tools/build_catalog.py`: each app's newest releases (stable ones and newer pre-releases, the
+  phone app can go back to any), every file verified against the manager's `release/*.pem`
+  (`tools/nbt_files.py`).
 - `site/`: the landing page. `site/apps.js` reads `catalog.json` in the browser and renders the
   application cards (the featured ones first, the others A to Z), NBT Manager's release and the
   update date: the same file as the phone app.
@@ -47,9 +48,11 @@ python3 -I tools/render_site.py --catalog out/catalog.json --output _site
 
 `schema` 1. Optional `crashIntake`: HTTPS intake base URL for scrubbed car crash reports (no trailing slash). `apps[]` in `apps.json` order: `id`, `name`, `summary`, `repo`, `license`, `category`,
 `icon`, `title`, `cover`, `guide`, `featured` (the last four for the landing page; the phone app ignores them),
-`releases[]` (newest first, at most a beta then a stable): `version`, `sequence` (a string),
-`prerelease`, `date`, `page`, `compat`, `bridge`, `properties`, `text`, `notes`, `files[]` (`name`,
-`url`, `size`, `sha256`, `version`, `sequence`), one per release. `notes` is what the release's page
+`releases[]` (newest first, at most 6: the stable releases and the pre-releases newer than the
+newest stable one): `version`, `sequence` (a string), `prerelease`, `date`, `page`, `compat`,
+`bridge`, `properties`, `text`, `uses` (the package's capabilities, `bridge-uses` then
+`bridge-optional`; null for NBT Manager), `notes`, `files[]` (`name`, `url`, `size`, `sha256`,
+`version`, `sequence`), one per release. `notes` is what the release's page
 says before its rule, as plain lines (`### Heading`, `- item` or a sentence; at most 24 of 300
 characters, empty for a page without notes): the phone app shows them as what is new.
 

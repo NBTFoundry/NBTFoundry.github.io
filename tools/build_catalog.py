@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 # SPDX-License-Identifier: MPL-2.0
-"""Builds catalog.json: for each application in apps.json, its newest stable
-release and a newer pre-release (beta), with the signed files the phone app
-downloads. Every file is downloaded once and verified (tools/nbt_files.py); a
-file the previous catalog already verified (same asset, same update time) is
-taken from it."""
+"""Builds catalog.json: for each application in apps.json, its newest releases
+(stable ones, and pre-releases newer than the newest stable one), with the
+signed files the phone app downloads. Every file is downloaded once and
+verified (tools/nbt_files.py); a file the previous catalog already verified
+(same asset, same update time) is taken from it."""
 
 import argparse
 import json
@@ -23,7 +23,8 @@ import nbt_files  # noqa: E402
 SCHEMA = 1
 API = "https://api.github.com"
 DOWNLOAD_MAX = 200 * 1024 * 1024
-ATTEMPTS = 6
+KEEP = 6
+ATTEMPTS = KEEP + 4
 TAG = re.compile(r"v(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\Z")
 REPO = re.compile(r"[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}\Z")
 ICON = re.compile(r"icons/[a-z0-9_-]{1,48}\.(png|svg|webp)\Z")
@@ -183,7 +184,7 @@ def verify_release(entry, release, keys, cached, work):
         return None
     hit = [cached.get(a["id"]) for a in assets]
     if (all(h and h[0] == a["updated_at"] for h, a in zip(hit, assets)) and len({id(h[1]) for h in hit}) == 1
-            and len(hit[0][1].get("files", [])) == len(assets)):
+            and len(hit[0][1].get("files", [])) == len(assets) and "uses" in hit[0][1]):
         record = dict(hit[0][1])
     else:
         files = []
@@ -203,37 +204,33 @@ def verify_release(entry, release, keys, cached, work):
         main = files[0][0]
         record = {"version": main["version"], "sequence": main["sequence"], "compat": main["compat"],
                   "bridge": main.get("bridge"), "properties": main.get("properties", []),
-                  "text": main.get("text", []), "files": [item for _, item in files]}
+                  "text": main.get("text", []), "uses": main.get("uses"), "files": [item for _, item in files]}
     record.update(prerelease=bool(release.get("prerelease")), date=release.get("published_at"),
                   page=release.get("html_url"), notes=release_notes(release.get("body")))
     return record
 
 
 def catalog_entry(entry, keys, token, cached, work, log):
-    """The application's newest verified stable release and a newer pre-release, newest first."""
-    stable = beta = None
+    """The application's newest verified releases, newest first, at most KEEP: the stable ones,
+    and the pre-releases newer than the newest stable one (the phone can go back to any)."""
+    chosen = []
     attempts = 0
     for release in releases(entry["repo"], token, entry["id"]):
-        if release["tag_name"][1:] in entry.get("withdrawn", []) or (release.get("prerelease") and beta):
-            continue
-        if attempts == ATTEMPTS:
+        if len(chosen) == KEEP or attempts == ATTEMPTS:
             break
+        if release["tag_name"][1:] in entry.get("withdrawn", []) or (
+                release.get("prerelease") and any(not r["prerelease"] for r in chosen)):
+            continue
         attempts += 1
         try:
             record = verify_release(entry, release, keys, cached, work)
         except (nbt_files.Invalid, OSError) as error:
             log(f"::warning::{entry['repo']} {release['tag_name']}: left out ({error})")
             continue
-        if record is None:
-            continue
-        if record["prerelease"]:
-            beta = record
-        else:
-            stable = record
-            break
-    if beta and stable and int(beta["sequence"]) <= int(stable["sequence"]):
-        beta = None
-    chosen = [r for r in (beta, stable) if r]
+        if record is not None:
+            chosen.append(record)
+    stable = [int(r["sequence"]) for r in chosen if not r["prerelease"]]
+    chosen = [r for r in chosen if not r["prerelease"] or not stable or int(r["sequence"]) > max(stable)]
     out = {k: entry[k] for k in ("id", "name", "summary", "repo", "license", "category")}
     out["icon"] = entry.get("icon")
     # For the landing page; the phone app ignores them.

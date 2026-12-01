@@ -21,6 +21,7 @@ VERSION = re.compile(r"[A-Za-z0-9_.-]{1,48}\Z")
 SEQUENCE = re.compile(r"[1-9][0-9]{0,19}\Z")
 HEX64 = re.compile(r"[0-9a-f]{64}\Z")
 BRIDGE = re.compile(r"[0-9]{1,3}\.[0-9]{1,3}\Z")
+CAPS = re.compile(r"[a-z][a-z0-9-]{0,23}(,[a-z][a-z0-9-]{0,23})*\Z")
 PRINTABLE = re.compile(r"[ -~]*\Z")
 PACKAGE_ORDER = ("app", "package", "version", "sequence", "platform", "compat", "size", "sha256")
 COMPONENTS_V1 = ("launcher", "gui", "worker", "plugin_lib", "plugin_manifest", "plugin_xml",
@@ -98,6 +99,11 @@ def read_package(path, apps_key):
         _require(_sha256(stream, payload_size) == values["sha256"], "payload digest")
     rest = lines[len(PACKAGE_ORDER):]
     bridge = next((line[7:] for line in rest if line.startswith("bridge=")), None)
+    uses = []
+    for name in ("bridge-uses=", "bridge-optional="):
+        value = next((line[len(name):] for line in rest if line.startswith(name)), "")
+        if len(value) <= 255 and CAPS.fullmatch(value):
+            uses += [cap for cap in value.split(",") if cap not in uses]
     properties = []
     for line in rest:
         if line.startswith("property="):
@@ -112,6 +118,7 @@ def read_package(path, apps_key):
         "bridge": bridge if bridge and BRIDGE.fullmatch(bridge) else None,
         "properties": properties[:8],
         "text": [line[5:] for line in rest if line.startswith("text=")][:20],
+        "uses": uses[:24],
     }
 
 

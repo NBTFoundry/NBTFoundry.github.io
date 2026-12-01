@@ -29,7 +29,8 @@
 {"@type":"Question","name":"Which cars does it work on?","acceptedAnswer":{"@type":"Answer","text":"Cars with BMW's NBT Evo head unit and iDrive 6, whose home screen shows large tiles side by side: many BMW F and G series from about 2016 to 2019, MINI with navigation and the Toyota GR Supra."}},
 {"@type":"Question","name":"Does it change iDrive?","acceptedAnswer":{"@type":"Answer","text":"It adds one entry, App Manager, to the iDrive menu. Your apps start from there; it replaces nothing BMW put on the screen."}},
 {"@type":"Question","name":"Can I undo it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each app is removed from the phone, and the desktop installer removes NBT Manager itself."}},
-{"@type":"Question","name":"Does it work with an iPhone?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The phone app is for Android today; an iPhone app is planned."}}
+{"@type":"Question","name":"Does it work with an iPhone?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The phone app is for Android today; an iPhone app is planned."}},
+{"@type":"Question","name":"Can I try new versions first?","acceptedAnswer":{"@type":"Answer","text":"Yes. Join the phone app's test on Google Play, open to anyone with a Google account, then turn on Beta releases in the app's settings: new NBT Manager and app versions arrive before everyone else."}}
 ]}]}
 </script>
 </head>
@@ -46,6 +47,7 @@
       <a href="#apps">Apps</a>
       <a href="#car">My car</a>
       <a href="#start">Get started</a>
+      <a href="#beta" class="nav-beta">Beta</a>
       <a href="#guides">Guides</a>
       <a href="#faq">FAQ</a>
       <a href="#build">Developers</a>
@@ -59,6 +61,8 @@
 <main id="top">
   <section class="hero">
     <div class="wrap hero-inner">
+      <a class="announce" href="beta.html"><span class="chip beta">Beta</span><span>The phone app is open for
+        testing on Google Play</span><b>Join the test</b></a>
       <p class="eyebrow">BMW · MINI · Toyota GR Supra</p>
       <h1>New apps for your iDrive screen.</h1>
       <p class="lede">Android Auto, live engine gauges and classic games, on the iDrive 6 display your car already
@@ -232,6 +236,43 @@
     </div>
   </section>
 
+  <section id="beta" class="wrap section">
+    <div class="beta-panel">
+      <div class="beta-copy">
+        <p class="eyebrow">Beta testing</p>
+        <h2>Become a beta tester</h2>
+        <p>The phone app is in closed testing on Google Play, open to anyone with a Google account. Join in three
+          steps, get new versions before everyone else and tell us how they run in your car.</p>
+        <div class="actions">
+          <a class="button primary" href="beta.html">Join the test</a>
+          <a class="button" href="https://github.com/orgs/NBTFoundry/discussions/2">Compatibility reports</a>
+        </div>
+      </div>
+      <ul class="needs">
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5M10 3v6l-5.2 9.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.7-2.8L14 9V3M7.4 15h9.2"/></svg>
+          <div><b>New versions first</b><span>Turn on <b>Beta releases</b> in the phone app: NBT Manager and app
+            betas arrive as soon as they are out.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 14.5A8 8 0 1 0 6 7.6L4 10"/></svg>
+          <div><b>Easy to go back</b><span>An app's <b>Versions</b> installs an older release, and a bad update
+            rolls back by itself.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.5V12l1.8-4.6A2 2 0 0 1 8.7 6h6.6a2 2 0 0 1 1.9 1.4L19 12v4.5zM5 12h14M7 16.5V19M17 16.5V19M8 14h.1M16 14h.1"/></svg>
+          <div><b>Your car counts</b><span>A self test and the car's logs are one tap away in the app. Supra
+            owners especially welcome.</span></div>
+        </li>
+        <li>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg>
+          <div><b>Open it to everyone</b><span>Google Play makes the app public only after its closed test: every
+            tester counts.</span></div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
   <section id="guides" class="wrap section">
     <div class="section-head">
       <p class="eyebrow">Guides</p>
@@ -242,6 +283,7 @@
       <a href="compatibility.html"><b>Does my car have NBT Evo?</b><span>The home screen check, models and years, Supra and MINI.</span></a>
       <a href="android-auto.html"><b>Free Android Auto</b><span>Wireless, on the iDrive screen, updated from the phone. No activation to buy.</span></a>
       <a href="games.html"><b>Doom and retro games</b><span>SNES, PlayStation, Mega Drive, arcade, with a USB gamepad.</span></a>
+      <a href="beta.html"><b>Become a beta tester</b><span>Join the test on Google Play, beta releases, reports from your car.</span></a>
       <a href="developers.html"><b>Write an app</b><span>The SDK, the free toolchain, the template and agent skills.</span></a>
     </div>
   </section>
@@ -319,6 +361,10 @@
           phone or a USB stick.</p></details>
       <details><summary>Does it work with an iPhone?</summary>
         <p>Not yet. The phone app is for Android today; an iPhone app is planned.</p></details>
+      <details><summary>Can I try new versions first?</summary>
+        <p>Yes. Join the phone app's test on Google Play, open to anyone with a Google account, then turn on
+          <b>Beta releases</b> in the app's settings: new NBT Manager and app versions arrive before everyone
+          else. <a href="beta.html">Become a beta tester</a>.</p></details>
       <details><summary>Is this from BMW?</summary>
         <p>No. NBTFoundry is an independent open-source project, not affiliated with or endorsed by BMW or Toyota.</p></details>
       <details><summary>Where do I get help?</summary>
@@ -357,7 +403,8 @@
       <h2>Coming soon</h2>
     </div>
     <ul class="features">
-      <li><h3>Public on Google Play</h3><p>The phone app for everyone. It is in <a href="beta.html">closed testing</a> today.</p></li>
+      <li><h3>Public on Google Play</h3><p>The phone app for everyone. It is in closed testing today: <a href="beta.html">join the test</a> to
+        help it get there.</p></li>
       <li><h3>iPhone</h3><p>The phone app for iPhone. Planned, with no date yet: it is for Android today.</p></li>
     </ul>
   </section>

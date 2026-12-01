@@ -7,7 +7,10 @@
    "name": "NBT Manager",
    "summary": "The head unit side: the iDrive menu entry, signed installs and updates with rollback, the application bridge.",
    "license": "MPL-2.0",
-   "category": "system"
+   "category": "system",
+   "withdrawn": [
+    "0.16.2"
+   ]
   },
   {
    "id": "android-auto",

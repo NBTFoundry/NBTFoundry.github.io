@@ -76,6 +76,31 @@ nav a:hover { color: var(--ink); text-decoration: none; border-bottom-color: var
 .button.kofi svg { color: var(--kofi); }
 .button svg { flex: none; }
 
+/* Beta testers wanted: a strip over every page's header, in deep BMW blue, in both themes. */
+.strip {
+  display: block; color: #ffffff; font-size: 14px; line-height: 1.35;
+  background: linear-gradient(90deg, #0b2a55, #1557b0 50%, #0b2a55);
+  border-bottom: 1px solid #0a2247;
+}
+.strip:focus-visible { outline: 2px solid #ffffff; outline-offset: -4px; }
+.strip-text { color: #dce8f8; }
+.strip-text b { color: #ffffff; }
+.strip-go { background: #ffffff; color: #0b2a55; }
+.strip:hover .strip-go { background: #e5eefb; }
+.strip:hover { text-decoration: none; }
+.strip-inner { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 6px 14px; min-height: 46px; padding-block: 7px; }
+.strip-tag {
+  font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase;
+  padding: 2px 8px; border-radius: 2px; background: #efc875; color: #2d2205;
+}
+.strip-text b { font-weight: 700; }
+.strip-go {
+  display: inline-flex; align-items: center; gap: 6px; padding: 5px 12px; border-radius: 3px;
+  font-weight: 650; white-space: nowrap;
+}
+.strip-go::after { content: "\2192"; transition: translate 0.15s ease; }
+.strip:hover .strip-go::after { translate: 3px 0; }
+
 /* The label over a heading: a slanted bar in the cockpit's amber. */
 .eyebrow {
   display: flex; align-items: center; gap: 10px;
@@ -96,17 +121,6 @@ nav a:hover { color: var(--ink); text-decoration: none; border-bottom-color: var
 }
 .hero-inner { padding-top: 76px; padding-bottom: 44px; text-align: center; }
 .hero .eyebrow { justify-content: center; color: #c5ccd6; }
-/* The beta banner over the hero's title. */
-.announce {
-  display: inline-flex; align-items: center; flex-wrap: wrap; justify-content: center; gap: 6px 12px;
-  margin-bottom: 26px; padding: 7px 14px 7px 8px; border-radius: 3px; font-size: 14px; color: var(--ink);
-  background: rgb(255 255 255 / 6%); border: 1px solid rgb(255 255 255 / 16%);
-}
-.announce:hover { text-decoration: none; border-color: rgb(255 255 255 / 40%); }
-.announce .chip.beta { background: #3a2d10; color: #efc875; }
-.announce b { color: #8dbcf7; font-weight: 650; }
-.announce b::after { content: "\2192"; margin-left: 6px; display: inline-block; transition: translate 0.15s ease; }
-.announce:hover b::after { translate: 3px 0; }
 .hero h1 { font-size: clamp(34px, 5.6vw, 62px); margin-top: 18px; font-weight: 700; letter-spacing: -0.03em; }
 .lede { max-width: 640px; margin: 20px auto 0; color: var(--muted); font-size: 18px; }
 .actions { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-top: 30px; }
@@ -345,6 +359,7 @@ nav a:hover { color: var(--ink); text-decoration: none; border-bottom-color: var
   .section { padding-top: 68px; }
   .band { margin-top: 68px; padding: 60px 0; }
   .faq p { padding-right: 0; }
+  .strip-more { display: none; }
   .flow figure { grid-template-columns: minmax(0, 1fr); }
   .beta-panel { padding: 26px 22px; }
 }
@@ -353,7 +368,7 @@ nav a:hover { color: var(--ink); text-decoration: none; border-bottom-color: var
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .slide, .fork-tile::after, .card-link::after, .faq summary::after, .announce b::after { transition: none; }
+  .slide, .fork-tile::after, .card-link::after, .faq summary::after, .strip-go::after { transition: none; }
 }
 
 .prose { max-width: 720px; }

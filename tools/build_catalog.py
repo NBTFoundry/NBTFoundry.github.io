@@ -75,6 +75,25 @@ def load_allowlist(path):
     return entries
 
 
+PHONE_VERSION = re.compile(r"(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\Z")
+PHONE_RUNTIME = re.compile(r"(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})-[0-9a-f]{12}\Z")
+
+
+def load_phone(path):
+    """Optional: the phone app's newest build on Google Play (version, build number, runtime),
+    for the phone's "new version on Google Play" bar."""
+    phone = json.loads(Path(path).read_text(encoding="utf-8")).get("phone")
+    if phone is None:
+        return None
+    if (not isinstance(phone, dict) or set(phone) != {"version", "build", "runtime"}
+            or not isinstance(phone["version"], str) or not PHONE_VERSION.fullmatch(phone["version"])
+            or not isinstance(phone["build"], int) or isinstance(phone["build"], bool) or not 0 < phone["build"] < 2**31
+            or not isinstance(phone["runtime"], str) or not PHONE_RUNTIME.fullmatch(phone["runtime"])
+            or not phone["runtime"].startswith(phone["version"] + "-")):
+        fail("phone must be {version: X.Y.Z, build: <Play version code>, runtime: X.Y.Z-<12 hex>}")
+    return dict(phone)
+
+
 def load_crash_intake(path):
     """Optional HTTPS endpoint for scrubbed car crash report uploads."""
     url = json.loads(Path(path).read_text(encoding="utf-8")).get("crashIntake")
@@ -245,6 +264,7 @@ def catalog_entry(entry, keys, token, cached, work, log):
 def build(apps_path, keys, token, previous=None, log=print):
     cached = previous_files(previous)
     crash_intake = load_crash_intake(apps_path)
+    phone = load_phone(apps_path)
     apps = []
     with tempfile.TemporaryDirectory() as work:
         for entry in load_allowlist(apps_path):
@@ -253,6 +273,8 @@ def build(apps_path, keys, token, previous=None, log=print):
     out = {"schema": SCHEMA, "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "apps": apps}
     if crash_intake is not None:
         out["crashIntake"] = crash_intake
+    if phone is not None:
+        out["phone"] = phone
     return out
 
 

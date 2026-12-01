@@ -46,7 +46,7 @@ python3 -I tools/render_site.py --catalog out/catalog.json --output _site
 
 ## Catalog
 
-`schema` 1. Optional `crashIntake`: HTTPS intake base URL for scrubbed car crash reports (no trailing slash). `apps[]` in `apps.json` order: `id`, `name`, `summary`, `repo`, `license`, `category`,
+`schema` 1. Optional `crashIntake`: HTTPS intake base URL for scrubbed car crash reports (no trailing slash). Optional `phone`: the phone app's newest build on Google Play, `version`, `build` (its version code) and `runtime` (`plugins/runtimeVersion.js` of that build); a phone on another runtime offers to open the store. Set it in `apps.json` once Play serves the build. `apps[]` in `apps.json` order: `id`, `name`, `summary`, `repo`, `license`, `category`,
 `icon`, `title`, `cover`, `guide`, `featured` (the last four for the landing page; the phone app ignores them),
 `releases[]` (newest first, at most 6: the stable releases and the pre-releases newer than the
 newest stable one): `version`, `sequence` (a string), `prerelease`, `date`, `page`, `compat`,

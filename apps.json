@@ -1,5 +1,10 @@
 {
  "crashIntake": "https://crashbgwqr3ey-intake.functions.fnc.fr-par.scw.cloud",
+ "phone": {
+  "version": "0.4.0",
+  "build": 1014,
+  "runtime": "0.4.0-f0f4e761e3e6"
+ },
  "apps": [
   {
    "id": "manager",

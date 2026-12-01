@@ -282,6 +282,20 @@ class CatalogTest(unittest.TestCase):
             with self.assertRaises(SystemExit):
                 build_catalog.load_crash_intake(self.apps)
 
+    def test_phone_build(self):
+        phone = {"version": "0.4.0", "build": 1014, "runtime": "0.4.0-f0f4e761e3e6"}
+        self.apps.write_text(json.dumps({"phone": phone, "apps": [
+            {"id": "doom", "repo": "NBTFoundry/nf-doom", "name": "Doom", "summary": "Doom", "license": "GPL-2.0",
+             "category": "game"}]}))
+        self.assertEqual(self.build()["phone"], phone)
+        for bad in ({**phone, "build": "1014"}, {**phone, "build": True}, {**phone, "runtime": "0.4.0"},
+                    {**phone, "runtime": "0.3.0-f0f4e761e3e6"}, {**phone, "version": "v0.4"}, {**phone, "extra": 1}):
+            self.apps.write_text(json.dumps({"phone": bad, "apps": []}))
+            with self.assertRaises(SystemExit):
+                build_catalog.load_phone(self.apps)
+        self.allow([{"id": "doom", "repo": "NBTFoundry/nf-doom"}])
+        self.assertNotIn("phone", self.build())
+
     def test_repository_allowlist(self):
         entries = build_catalog.load_allowlist(ROOT / "apps.json")
         self.assertGreater(len(entries), 1)

@@ -13,6 +13,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import build_catalog  # noqa: E402
 import nbt_files  # noqa: E402
+import play_build  # noqa: E402
 import render_site  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -295,6 +296,50 @@ class CatalogTest(unittest.TestCase):
                 build_catalog.load_phone(self.apps)
         self.allow([{"id": "doom", "repo": "NBTFoundry/nf-doom"}])
         self.assertNotIn("phone", self.build())
+
+    def test_phone_from_google_play(self):
+        old = {"version": "0.4.0", "build": 1014, "runtime": "0.4.0-f0f4e761e3e6"}
+        new = {"version": "0.5.0", "build": 1015, "runtime": "0.5.0-e0ba4cead921"}
+        hold, now = build_catalog.PHONE_HOLD, 2_000_000_000
+        choose = build_catalog.choose_phone
+        # Nothing newer, or nothing found: the newest of apps.json's and the published one.
+        self.assertEqual(choose(old, None, None, now), (old, None))
+        self.assertEqual(choose(None, {"phone": new}, None, now), (new, None))
+        self.assertEqual(choose(new, {"phone": old}, old, now), (new, None))
+        self.assertEqual(choose(old, {"phone": new}, old, now), (new, None))
+        # A new build waits PHONE_HOLD from when it was first seen, then replaces the old one.
+        phone, waiting = choose(old, {"phone": old}, new, now)
+        self.assertEqual((phone, waiting), (old, {**new, "seen": build_catalog.stamp(now)}))
+        self.assertEqual(choose(old, {"phone": old, "phoneNext": waiting}, new, now + hold - 1), (old, waiting))
+        self.assertEqual(choose(old, {"phone": old, "phoneNext": waiting}, new, now + hold), (new, None))
+        # Seen for another build, or a bad stamp: the clock starts again.
+        self.assertEqual(choose(old, {"phoneNext": {**waiting, "build": 1016}}, new, now)[1]["seen"],
+                         build_catalog.stamp(now))
+        self.assertEqual(choose(old, {"phoneNext": {**waiting, "seen": "soon"}}, new, now)[1]["seen"],
+                         build_catalog.stamp(now))
+        # Malformed answers or published values are left out.
+        self.assertEqual(choose(old, {"phone": {**new, "runtime": "0.4.0-e0ba4cead921"}}, None, now), (old, None))
+        self.assertEqual(choose(old, None, {**new, "runtime": None}, now), (old, None))
+        self.assertEqual(choose(None, None, None, now), (None, None))
+
+    def test_google_play_tracks(self):
+        tracks = [{"track": "production"}, {"track": "beta", "releases": []},
+                  {"track": "alpha", "releases": [{"versionCodes": ["1015"], "status": "completed"},
+                                                  {"versionCodes": ["1016"], "status": "halted"},
+                                                  {"versionCodes": ["1017"], "status": "draft"}]},
+                  {"track": "internal", "releases": [{"versionCodes": ["1020"], "status": "completed"}]}]
+        self.assertEqual(play_build.served(tracks), ("alpha", 1015))
+        tracks[0]["releases"] = [{"versionCodes": ["1014"], "status": "completed"},
+                                 {"versionCodes": ["1015"], "status": "inProgress", "userFraction": 0.2}]
+        self.assertEqual(play_build.served(tracks), ("production", 1015))
+        self.assertIsNone(play_build.served([{"track": "internal", "releases": tracks[3]["releases"]}]))
+        builds = [{"appBuildVersion": "1015", "appVersion": "0.5.0", "runtime": {"version": "0.5.0-e0ba4cead921"}},
+                  {"appBuildVersion": "1014", "appVersion": "0.4.0", "runtime": None}]
+        self.assertEqual(play_build.described(builds, 1015),
+                         {"version": "0.5.0", "build": 1015, "runtime": "0.5.0-e0ba4cead921"})
+        self.assertEqual(play_build.described(builds, 1014)["runtime"], None)
+        self.assertIsNone(play_build.described(builds, 1013))
+        self.assertEqual(play_build.lookup({})[0], None)
 
     def test_repository_allowlist(self):
         entries = build_catalog.load_allowlist(ROOT / "apps.json")

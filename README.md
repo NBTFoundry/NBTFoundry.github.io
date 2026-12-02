@@ -46,7 +46,7 @@ python3 -I tools/render_site.py --catalog out/catalog.json --output _site
 
 ## Catalog
 
-`schema` 1. Optional `crashIntake`: HTTPS intake base URL for scrubbed car crash reports (no trailing slash). Optional `phone`: the phone app's newest build on Google Play, `version`, `build` (its version code) and `runtime` (`plugins/runtimeVersion.js` of that build); a phone on another runtime offers to open the store. Set it in `apps.json` once Play serves the build. `apps[]` in `apps.json` order: `id`, `name`, `summary`, `repo`, `license`, `category`,
+`schema` 1. Optional `crashIntake`: HTTPS intake base URL for scrubbed car crash reports (no trailing slash). Optional `phone`: the phone app's newest build on Google Play, `version`, `build` (its version code) and `runtime` (`plugins/runtimeVersion.js` of that build); a phone on another runtime offers to open the store. The Pages run finds it by itself (`tools/play_build.py`: the newest build on the widest Google Play track that serves one, its runtime from Expo; secrets `PLAY_SERVICE_ACCOUNT` and `EXPO_TOKEN`) and offers it 12 hours after first seeing it (it may still be in review), waiting in `phoneNext` with `seen` meanwhile; it never goes back to an older build. `phone` in `apps.json` is the floor, for when Play cannot be read. `apps[]` in `apps.json` order: `id`, `name`, `summary`, `repo`, `license`, `category`,
 `icon`, `title`, `cover`, `guide`, `featured` (the last four for the landing page; the phone app ignores them),
 `releases[]` (newest first, at most 6: the stable releases and the pre-releases newer than the
 newest stable one): `version`, `sequence` (a string), `prerelease`, `date`, `page`, `compat`,

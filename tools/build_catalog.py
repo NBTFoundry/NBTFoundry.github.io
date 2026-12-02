@@ -7,6 +7,7 @@ verified (tools/nbt_files.py); a file the previous catalog already verified
 (same asset, same update time) is taken from it."""
 
 import argparse
+import calendar
 import json
 import os
 import re
@@ -19,6 +20,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nbt_files  # noqa: E402
+import play_build  # noqa: E402
 
 SCHEMA = 1
 API = "https://api.github.com"
@@ -79,19 +81,53 @@ PHONE_VERSION = re.compile(r"(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][
 PHONE_RUNTIME = re.compile(r"(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})-[0-9a-f]{12}\Z")
 
 
+def valid_phone(phone):
+    return (isinstance(phone, dict) and set(phone) == {"version", "build", "runtime"}
+            and isinstance(phone["version"], str) and bool(PHONE_VERSION.fullmatch(phone["version"]))
+            and isinstance(phone["build"], int) and not isinstance(phone["build"], bool) and 0 < phone["build"] < 2**31
+            and isinstance(phone["runtime"], str) and bool(PHONE_RUNTIME.fullmatch(phone["runtime"]))
+            and phone["runtime"].startswith(phone["version"] + "-"))
+
+
 def load_phone(path):
     """Optional: the phone app's newest build on Google Play (version, build number, runtime),
-    for the phone's "new version on Google Play" bar."""
+    for the phone's "new version on Google Play" bar. CI finds newer ones by itself (choose_phone)."""
     phone = json.loads(Path(path).read_text(encoding="utf-8")).get("phone")
     if phone is None:
         return None
-    if (not isinstance(phone, dict) or set(phone) != {"version", "build", "runtime"}
-            or not isinstance(phone["version"], str) or not PHONE_VERSION.fullmatch(phone["version"])
-            or not isinstance(phone["build"], int) or isinstance(phone["build"], bool) or not 0 < phone["build"] < 2**31
-            or not isinstance(phone["runtime"], str) or not PHONE_RUNTIME.fullmatch(phone["runtime"])
-            or not phone["runtime"].startswith(phone["version"] + "-")):
+    if not valid_phone(phone):
         fail("phone must be {version: X.Y.Z, build: <Play version code>, runtime: X.Y.Z-<12 hex>}")
     return dict(phone)
+
+
+# A build Google Play lists may still be in review: the catalog offers it this long after it
+# was first seen there.
+PHONE_HOLD = 12 * 3600
+
+
+def stamp(seconds):
+    return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(seconds))
+
+
+def choose_phone(listed, previous, found, now):
+    """(`phone`, `phoneNext`): the newest of apps.json's build (`listed`), the published
+    catalog's and the one Google Play serves (`found`, play_build.lookup), never going back;
+    `found` only PHONE_HOLD after it was first seen, meanwhile kept in `phoneNext` with `seen`."""
+    previous = previous if isinstance(previous, dict) else {}
+    known = [p for p in (listed, previous.get("phone")) if valid_phone(p)]
+    phone = dict(max(known, key=lambda p: p["build"])) if known else None
+    if not valid_phone(found) or (phone and found["build"] <= phone["build"]):
+        return phone, None
+    waiting = previous.get("phoneNext")
+    seen = now
+    if isinstance(waiting, dict) and waiting.get("build") == found["build"] and isinstance(waiting.get("seen"), str):
+        try:
+            seen = min(now, calendar.timegm(time.strptime(waiting["seen"], "%Y-%m-%dT%H:%M:%SZ")))
+        except ValueError:
+            pass
+    if now - seen >= PHONE_HOLD:
+        return dict(found), None
+    return phone, {**found, "seen": stamp(seen)}
 
 
 def load_crash_intake(path):
@@ -261,20 +297,22 @@ def catalog_entry(entry, keys, token, cached, work, log):
     return out
 
 
-def build(apps_path, keys, token, previous=None, log=print):
+def build(apps_path, keys, token, previous=None, log=print, play=None):
     cached = previous_files(previous)
     crash_intake = load_crash_intake(apps_path)
-    phone = load_phone(apps_path)
+    phone, phone_next = choose_phone(load_phone(apps_path), previous, play, time.time())
     apps = []
     with tempfile.TemporaryDirectory() as work:
         for entry in load_allowlist(apps_path):
             apps.append(catalog_entry(entry, Path(keys), token, cached, work, log))
             log(f"{entry['id']}: " + (", ".join(r["version"] for r in apps[-1]["releases"]) or "no release"))
-    out = {"schema": SCHEMA, "generated": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "apps": apps}
+    out = {"schema": SCHEMA, "generated": stamp(time.time()), "apps": apps}
     if crash_intake is not None:
         out["crashIntake"] = crash_intake
     if phone is not None:
         out["phone"] = phone
+    if phone_next is not None:
+        out["phoneNext"] = phone_next
     return out
 
 
@@ -299,7 +337,9 @@ def main():
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
     token = os.environ.get("GITHUB_TOKEN")
-    catalog = build(args.apps, args.keys, token, load_previous(args.previous, token))
+    play, said = play_build.lookup()
+    print(said)
+    catalog = build(args.apps, args.keys, token, load_previous(args.previous, token), play=play)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, indent=1, ensure_ascii=True) + "\n", encoding="ascii")
 

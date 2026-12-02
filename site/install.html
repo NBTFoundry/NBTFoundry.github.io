@@ -78,13 +78,14 @@
   </ul>
 
   <p id="coding"><b>App Manager does not appear?</b> iDrive loads apps only on a head unit coded for them. Some cars are not, the Supra among them: the install
-    succeeds and nothing shows. Code it once with BimmerCode (expert mode) or E-Sys:</p>
+    succeeds and nothing shows. On <b>Connect</b>, the installer (0.6.0 and later) says whether the head unit is coded for apps:</p>
   <ul>
-    <li>Module <b>HU_NBT</b> (head unit).</li>
-    <li>Set <code>REMOTE_HMI</code>, <code>A4A</code> and <code>A4A_REMOTE_APPS</code> to <b>aktiv</b>.</li>
-    <li>Code the module, then restart the head unit. Nothing needs installing again.</li>
+    <li>Not coded: press <b>Code for apps</b>. After asking, it sets <code>REMOTE_HMI</code>, <code>A4A</code> and
+      <code>A4A_REMOTE_APPS</code> to <b>aktiv</b> and keeps the values it found: <b>Restore coding</b> puts them back.</li>
+    <li>Restart the head unit when asked. Nothing needs installing again.</li>
+    <li>Or code it yourself with BimmerCode (expert mode) or E-Sys: module <b>HU_NBT</b>, the same three values.</li>
   </ul>
-  <p>Note the old values first: coding is at your own risk too.</p>
+  <p>Coding is at your own risk too.</p>
 
   <h2>4. Pair your phone</h2>
   <ul>

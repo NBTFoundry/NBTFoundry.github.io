@@ -2,13 +2,16 @@
 """The verifier and the catalog builder, against files signed here with throwaway keys."""
 
 import hashlib
+import io
 import json
 import struct
 import subprocess
 import sys
 import tempfile
 import unittest
+import urllib.error
 from pathlib import Path
+from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import build_catalog  # noqa: E402
@@ -164,6 +167,41 @@ class FakeGitHub:
         data = asset["path"].read_bytes()
         target.write_bytes(data)
         return hashlib.sha256(data).hexdigest()
+
+
+class ReleaseListTest(unittest.TestCase):
+    """build_catalog.releases against GitHub's answers."""
+
+    def answers(self, listed, tags, by_tag):
+        def fake(url, token, accept=None):
+            path = url[len(build_catalog.API):]
+            if path == "/repos/o/r/releases?per_page=100":
+                return io.BytesIO(json.dumps(listed).encode())
+            if path == "/repos/o/r/tags?per_page=100":
+                return io.BytesIO(json.dumps([{"name": t} for t in tags]).encode())
+            name = path.rpartition("/")[2]
+            if path.startswith("/repos/o/r/releases/tags/") and name in by_tag:
+                return io.BytesIO(json.dumps(by_tag[name]).encode())
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+        return mock.patch.object(build_catalog, "request", side_effect=fake)
+
+    def test_tags_newer_than_the_list_are_looked_up(self):
+        listed = [{"tag_name": "v0.19.3", "draft": False}, {"tag_name": "v0.19.2", "draft": False}]
+        by_tag = {"v0.20.1": {"tag_name": "v0.20.1", "draft": False},
+                  "v0.20.0": {"tag_name": "v0.20.0", "draft": False},
+                  "v0.19.1": {"tag_name": "v0.19.1", "draft": False}}
+        # v0.21.0: a tag whose release is not published yet; v0.19.1 is older than the list.
+        with self.answers(listed, ["v0.21.0", "v0.20.1", "v0.20.0", "v0.19.3", "v0.19.1", "other"], by_tag) as fake:
+            found = build_catalog.releases("o/r", "token")
+        self.assertEqual([r["tag_name"] for r in found], ["v0.20.1", "v0.20.0", "v0.19.3", "v0.19.2"])
+        looked_up = [c.args[0].rpartition("/")[2] for c in fake.call_args_list if "/releases/tags/" in c.args[0]]
+        self.assertEqual(looked_up, ["v0.21.0", "v0.20.1", "v0.20.0"])
+
+    def test_a_listed_release_is_not_looked_up_again(self):
+        listed = [{"tag_name": "v1.0.0", "draft": False}, {"tag_name": "v1.1.0", "draft": True}]
+        with self.answers(listed, ["v1.0.0"], {}) as fake:
+            self.assertEqual([r["tag_name"] for r in build_catalog.releases("o/r", None)], ["v1.0.0"])
+        self.assertEqual(fake.call_count, 2)
 
 
 class CatalogTest(unittest.TestCase):

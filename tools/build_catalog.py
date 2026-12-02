@@ -14,6 +14,7 @@ import re
 import sys
 import tempfile
 import time
+import urllib.error
 import urllib.parse
 import urllib.request
 from pathlib import Path
@@ -168,15 +169,37 @@ def tag_version(tag, app):
     return (int(match[1]), int(match[2]), int(match[3])) if match else None
 
 
+def get_json(url, token):
+    with request(url, token) as response:
+        return json.load(response)
+
+
 def releases(repo, token, app=None):
-    """Published releases of the application, newest version first."""
-    with request(f"{API}/repos/{repo}/releases?per_page=100", token) as response:
-        listed = json.load(response)
-    found = []
-    for release in listed:
+    """Published releases of the application, newest version first. GitHub's
+    release list can miss new releases for hours (manager 0.20.0 and 0.20.1,
+    2 December 2026), its tag list does not: a tag newer than every listed
+    release is looked up by its name."""
+    found, tags = [], set()
+    for release in get_json(f"{API}/repos/{repo}/releases?per_page=100", token):
         match = tag_version(release.get("tag_name") or "", app)
         if match and not release.get("draft"):
             found.append((match, release))
+            tags.add(release["tag_name"])
+    newest = max((match for match, _ in found), default=None)
+    for tag in get_json(f"{API}/repos/{repo}/tags?per_page=100", token):
+        name = tag.get("name") or ""
+        match = tag_version(name, app)
+        if not match or name in tags or (newest and match <= newest):
+            continue
+        try:
+            release = get_json(f"{API}/repos/{repo}/releases/tags/{urllib.parse.quote(name, safe='')}", token)
+        except urllib.error.HTTPError as error:
+            if error.code == 404:  # a tag without a release (yet)
+                continue
+            raise
+        if release.get("tag_name") == name and not release.get("draft"):
+            found.append((match, release))
+            tags.add(name)
     return [release for _, release in sorted(found, key=lambda item: item[0], reverse=True)]
 
 

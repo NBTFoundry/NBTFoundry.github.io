@@ -267,14 +267,17 @@ def verify_release(entry, release, keys, cached, work):
 
 def catalog_entry(entry, keys, token, cached, work, log):
     """The application's newest verified releases, newest first, at most KEEP: the stable ones,
-    and the pre-releases newer than the newest stable one (the phone can go back to any)."""
+    and the pre-releases newer than the newest stable one (the phone can go back to any). The
+    newest stable release stays however many pre-releases came after it: betas are the phone's
+    opt-in, and a phone without them installs that one."""
     chosen = []
     attempts = 0
     for release in releases(entry["repo"], token, entry["id"]):
-        if len(chosen) == KEEP or attempts == ATTEMPTS:
+        stable = any(not r["prerelease"] for r in chosen)
+        if attempts == ATTEMPTS or (stable and len(chosen) >= KEEP):
             break
         if release["tag_name"][1:] in entry.get("withdrawn", []) or (
-                release.get("prerelease") and any(not r["prerelease"] for r in chosen)):
+                release.get("prerelease") and (stable or len(chosen) >= KEEP)):
             continue
         attempts += 1
         try:
@@ -284,6 +287,8 @@ def catalog_entry(entry, keys, token, cached, work, log):
             continue
         if record is not None:
             chosen.append(record)
+    while len(chosen) > KEEP:
+        del chosen[max(i for i, r in enumerate(chosen) if r["prerelease"])]
     stable = [int(r["sequence"]) for r in chosen if not r["prerelease"]]
     chosen = [r for r in chosen if not r["prerelease"] or not stable or int(r["sequence"]) > max(stable)]
     out = {k: entry[k] for k in ("id", "name", "summary", "repo", "license", "category")}

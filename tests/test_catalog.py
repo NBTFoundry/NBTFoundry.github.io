@@ -209,6 +209,21 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(len(listed), build_catalog.KEEP)
         self.assertEqual(listed[0], ("1.8.0", False))
 
+    def test_newest_stable_kept_behind_many_betas(self):
+        # A phone without betas still finds the newest stable release.
+        self.github.add("NBTFoundry/nf-doom", "v0.9.0", package(self.keys.apps, version="0.9.0", sequence=900000))
+        self.github.add("NBTFoundry/nf-doom", "v1.0.0", package(self.keys.apps, version="1.0.0", sequence=1000000))
+        for patch in range(1, 9):
+            self.github.add("NBTFoundry/nf-doom", f"v1.0.{patch}",
+                            package(self.keys.apps, version=f"1.0.{patch}", sequence=1000000 + patch), True)
+        listed = self.versions(self.build())
+        self.assertEqual(len(listed), build_catalog.KEEP)
+        self.assertEqual(listed[0], ("1.0.8", True))
+        self.assertEqual(listed[-2:], [("1.0.4", True), ("1.0.0", False)])
+        # Betas alone: the newest KEEP.
+        self.allow([{"id": "doom", "repo": "NBTFoundry/nf-doom"}], withdrawn=["1.0.0", "0.9.0"])
+        self.assertEqual(self.versions(self.build())[-1], ("1.0.3", True))
+
     def test_capabilities_listed(self):
         self.github.add("NBTFoundry/nf-doom", "v1.0.2", package(self.keys.apps, uses="show,files"))
         first = self.build()

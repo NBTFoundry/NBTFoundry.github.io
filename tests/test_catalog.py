@@ -34,22 +34,33 @@ def sign(key, data):
 
 
 def package(key, app="doom", version="1.0.2", sequence=1000002, payload=b"\x7fELF" + b"\0" * 60, extra="",
-            uses="show", optional=""):
+            uses="show", optional="", stored=None):
+    """NBTMGR1, or NBTMGR2 with `stored` as its (zstd) payload: only its digest is checked here."""
+    kept = payload if stored is None else stored
     manifest = (f"app={app}\npackage={'ab' * 16}\nversion={version}\nsequence={sequence}\n"
                 f"platform=qnx6.5-armv7le\ncompat=nbt_6.5_armv7\nsize={len(payload)}\n"
-                f"sha256={hashlib.sha256(payload).hexdigest()}\nbridge=1.7\nbridge-uses={uses}\n"
-                f"bridge-optional={optional}\n{extra}").encode()
-    header = struct.pack(">8sIIQ", b"NBTMGR1\n", len(manifest), 384, len(payload))
-    return header + manifest + sign(key, header + manifest) + payload
+                f"sha256={hashlib.sha256(payload).hexdigest()}\n"
+                + ("" if stored is None else
+                   f"stored_size={len(stored)}\nstored_sha256={hashlib.sha256(stored).hexdigest()}\n")
+                + f"bridge=1.7\nbridge-uses={uses}\nbridge-optional={optional}\n{extra}").encode()
+    magic = b"NBTMGR1\n" if stored is None else b"NBTMGR2\n"
+    header = struct.pack(">8sIIQ", magic, len(manifest), 384, len(kept))
+    return header + manifest + sign(key, header + manifest) + kept
 
 
-def release(key, version="0.3.1", sequence=3001):
+def release(key, version="0.3.1", sequence=3001, compressed=False):
+    """NBTRLS3, or NBTRLS4: each component stored as other bytes (its zstd frame), one signed digest."""
     components = [(name, bytes([i]) * (i + 1)) for i, name in enumerate(nbt_files.COMPONENTS_V1)]
     components.append(("runner", b"runner"))
+    stored = [b"z" + d for _, d in components] if compressed else [d for _, d in components]
     manifest = f"version={version}\nsequence={sequence}\nplatform=qnx6.5-armv7le\ncompat=nbt-evo-dev\n"
-    manifest += "".join(f"{n}_size={len(d)}\n{n}_sha256={hashlib.sha256(d).hexdigest()}\n" for n, d in components)
-    header = struct.pack(">8sII", b"NBTRLS3\n", len(manifest), 384)
-    return header + manifest.encode() + sign(key, header + manifest.encode()) + b"".join(d for _, d in components)
+    if compressed:
+        manifest += f"stored_sha256={hashlib.sha256(b''.join(stored)).hexdigest()}\n"
+    manifest += "".join(f"{n}_size={len(d)}\n{n}_sha256={hashlib.sha256(d).hexdigest()}\n"
+                        + (f"{n}_stored_size={len(z)}\n" if compressed else "")
+                        for (n, d), z in zip(components, stored))
+    header = struct.pack(">8sII", b"NBTRLS4\n" if compressed else b"NBTRLS3\n", len(manifest), 384)
+    return header + manifest.encode() + sign(key, header + manifest.encode()) + b"".join(stored)
 
 
 class Keys:
@@ -104,11 +115,27 @@ class VerifierTest(unittest.TestCase):
     def test_release(self):
         public = Path(self.keys.folder, "manager-public.pem")
         info = nbt_files.read_release(self.write(release(self.keys.manager)), public)
-        self.assertEqual((info["version"], info["sequence"], info["format"]), ("0.3.1", "3001", 3))
+        self.assertEqual((info["version"], info["sequence"], info["format"]), ("0.3.1", "3001", "NBTRLS3"))
         with self.assertRaises(nbt_files.Invalid):
             nbt_files.read_release(self.write(release(self.keys.manager)[:-1] + b"X"), public)
         with self.assertRaises(nbt_files.Invalid):
             nbt_files.read_release(self.write(release(self.keys.apps)), public)
+
+    def test_compressed(self):
+        """NBTMGR2 and NBTRLS4: their stored bytes checked against the signed digest."""
+        apps, manager = Path(self.keys.folder, "apps-public.pem"), Path(self.keys.folder, "manager-public.pem")
+        packed = package(self.keys.apps, stored=b"zstd frame")
+        self.assertEqual(nbt_files.read_package(self.write(packed), apps)["format"], "NBTMGR2")
+        self.assertEqual(nbt_files.read_package(self.write(package(self.keys.apps)), apps)["format"], "NBTMGR1")
+        for data, reason in ((packed[:-1] + b"X", "payload digest"), (packed + b"X", "header"),
+                             (b"NBTMGR3\n" + packed[8:], "header")):
+            with self.assertRaises(nbt_files.Invalid) as caught:
+                nbt_files.read_package(self.write(data), apps)
+            self.assertEqual(str(caught.exception), reason)
+        info = nbt_files.read_release(self.write(release(self.keys.manager, compressed=True)), manager)
+        self.assertEqual(info["format"], "NBTRLS4")
+        with self.assertRaises(nbt_files.Invalid):
+            nbt_files.read_release(self.write(release(self.keys.manager, compressed=True)[:-1] + b"X"), manager)
 
 
 class FakeGitHub:
@@ -257,7 +284,8 @@ class CatalogTest(unittest.TestCase):
         self.allow([{"id": "manager", "repo": "NBTFoundry/manager"}])
         self.github.add("NBTFoundry/manager", "v0.3.1", release(self.keys.manager), True, name="nbt-manager-0.3.1.nbtr")
         files = self.build()["apps"][0]["releases"][0]["files"]
-        self.assertEqual([(f["name"], f["version"]) for f in files], [("nbt-manager-0.3.1.nbtr", "0.3.1")])
+        self.assertEqual([(f["name"], f["version"], f["format"]) for f in files],
+                         [("nbt-manager-0.3.1.nbtr", "0.3.1", "NBTRLS3")])
 
     def test_allowlist_checks(self):
         for entry in ({"id": "Doom", "repo": "a/b"}, {"id": "doom", "repo": "a"},

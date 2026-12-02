@@ -1,8 +1,11 @@
 # SPDX-License-Identifier: MPL-2.0
 """Reads and verifies NBT Manager's signed files: an application package (.nbt,
-NBTMGR1) against the apps key, a manager release (.nbtr, NBTRLS1-3) against the
+NBTMGR1-2) against the apps key, a manager release (.nbtr, NBTRLS1-4) against the
 manager key. The layouts are NBTFoundry/manager's tools/package.py and
-tools/package_release.py; the car's checks (nbt-verify) remain the authority."""
+tools/package_release.py; the car's checks (nbt-verify) remain the authority.
+Compressed files (NBTMGR2, NBTRLS4) are checked by their signed stored digest:
+nothing here decompresses them. Each file's format is what a car must read
+(/v1/manager lists the formats a car takes)."""
 
 import hashlib
 import re
@@ -24,6 +27,7 @@ BRIDGE = re.compile(r"[0-9]{1,3}\.[0-9]{1,3}\Z")
 CAPS = re.compile(r"[a-z][a-z0-9-]{0,23}(,[a-z][a-z0-9-]{0,23})*\Z")
 PRINTABLE = re.compile(r"[ -~]*\Z")
 PACKAGE_ORDER = ("app", "package", "version", "sequence", "platform", "compat", "size", "sha256")
+STORED_ORDER = ("stored_size", "stored_sha256")  # NBTMGR2: the zstd bytes after the executable's
 COMPONENTS_V1 = ("launcher", "gui", "worker", "plugin_lib", "plugin_manifest", "plugin_xml",
                  "plugin_text", "plugin_images")
 COMPONENT = re.compile(r"([a-z][a-z0-9_]{0,23})_size=")
@@ -78,26 +82,35 @@ def read_package(path, apps_key):
         header = stream.read(24)
         _require(len(header) == 24, "truncated")
         magic, manifest_size, signature_size, payload_size = struct.unpack(">8sIIQ", header)
-        _require(magic == b"NBTMGR1\n" and 0 < manifest_size <= PACKAGE_MANIFEST_MAX
-                 and signature_size == SIGNATURE and 52 <= payload_size <= PAYLOAD_MAX
+        compressed = magic == b"NBTMGR2\n"
+        _require(magic in (b"NBTMGR1\n", b"NBTMGR2\n") and 0 < manifest_size <= PACKAGE_MANIFEST_MAX
+                 and signature_size == SIGNATURE and (1 if compressed else 52) <= payload_size <= PAYLOAD_MAX
                  and size == 24 + manifest_size + SIGNATURE + payload_size, "header")
         raw = stream.read(manifest_size)
         signature = stream.read(SIGNATURE)
         _require(len(raw) == manifest_size and len(signature) == SIGNATURE, "truncated")
         _verify_signature(header + raw, signature, apps_key)
         lines = _manifest(raw)
-        _require(len(lines) >= len(PACKAGE_ORDER), "manifest")
+        order = PACKAGE_ORDER + (STORED_ORDER if compressed else ())
+        _require(len(lines) >= len(order), "manifest")
         values = {}
-        for name, line in zip(PACKAGE_ORDER, lines):
+        for name, line in zip(order, lines):
             _require(line.startswith(name + "="), "manifest")
             values[name] = line[len(name) + 1:]
+        unpacked = values["size"]
         _require(APP.fullmatch(values["app"]) and values["app"] != "manager"
                  and VERSION.fullmatch(values["version"]) and SEQUENCE.fullmatch(values["sequence"])
                  and int(values["sequence"]) < 2**64 and values["platform"] == "qnx6.5-armv7le"
-                 and TOKEN.fullmatch(values["compat"]) and values["size"] == str(payload_size)
-                 and HEX64.fullmatch(values["sha256"]), "manifest")
-        _require(_sha256(stream, payload_size) == values["sha256"], "payload digest")
-    rest = lines[len(PACKAGE_ORDER):]
+                 and TOKEN.fullmatch(values["compat"]) and re.fullmatch(r"[1-9][0-9]{0,8}", unpacked)
+                 and 52 <= int(unpacked) <= PAYLOAD_MAX and HEX64.fullmatch(values["sha256"]), "manifest")
+        if compressed:
+            _require(values["stored_size"] == str(payload_size) and HEX64.fullmatch(values["stored_sha256"]),
+                     "manifest")
+        else:
+            _require(unpacked == str(payload_size), "manifest")
+        _require(_sha256(stream, payload_size) == values["stored_sha256" if compressed else "sha256"],
+                 "payload digest")
+    rest = lines[len(order):]
     bridge = next((line[7:] for line in rest if line.startswith("bridge=")), None)
     uses = []
     for name in ("bridge-uses=", "bridge-optional="):
@@ -119,6 +132,7 @@ def read_package(path, apps_key):
         "properties": properties[:8],
         "text": [line[5:] for line in rest if line.startswith("text=")][:20],
         "uses": uses[:24],
+        "format": magic[:7].decode("ascii"),
     }
 
 
@@ -130,7 +144,7 @@ def read_release(path, manager_key):
         header = stream.read(16)
         _require(len(header) == 16, "truncated")
         magic, manifest_size, signature_size = struct.unpack(">8sII", header)
-        formats = {b"NBTRLS1\n": 1, b"NBTRLS2\n": 2, b"NBTRLS3\n": 3}
+        formats = {b"NBTRLS1\n": 1, b"NBTRLS2\n": 2, b"NBTRLS3\n": 3, b"NBTRLS4\n": 4}
         _require(magic in formats and 0 < manifest_size <= RELEASE_MANIFEST_MAX
                  and signature_size == SIGNATURE, "header")
         release_format = formats[magic]
@@ -149,21 +163,30 @@ def read_release(path, manager_key):
                  and platform == "qnx6.5-armv7le" and TOKEN.fullmatch(compat), "manifest")
         while lines and lines[0].startswith("bridge="):
             lines.pop(0)
+        compressed = release_format == 4  # each component its own zstd frame
+        stored_digest = field("stored_sha256") if compressed else None
+        _require(not compressed or HEX64.fullmatch(stored_digest), "manifest")
         names = list(COMPONENTS_V1) + (["capture_lib"] if release_format == 2 else [])
         components = []
         index = 0
-        while index < len(names) or (release_format == 3 and lines):
+        while index < len(names) or (release_format >= 3 and lines):
             if index == len(names):
                 match = COMPONENT.match(lines[0])
                 _require(match and match.group(1) not in names and len(names) < len(COMPONENTS_V1) + 8, "manifest")
                 names.append(match.group(1))
             name = names[index]
             length, digest = field(f"{name}_size"), field(f"{name}_sha256")
+            stored = field(f"{name}_stored_size") if compressed else length
             _require(re.fullmatch(r"0|[1-9][0-9]{0,8}", length) and int(length) <= PAYLOAD_MAX
-                     and HEX64.fullmatch(digest), "manifest")
-            components.append((int(length), digest))
+                     and re.fullmatch(r"[1-9][0-9]{0,8}" if compressed else r"0|[1-9][0-9]{0,8}", stored)
+                     and int(stored) <= PAYLOAD_MAX and HEX64.fullmatch(digest), "manifest")
+            components.append((int(stored), digest))
             index += 1
         _require(not lines and size == 16 + manifest_size + SIGNATURE + sum(c[0] for c in components), "manifest")
-        for length, digest in components:
-            _require(_sha256(stream, length) == digest, "component digest")
-    return {"app": "manager", "version": version, "sequence": sequence, "compat": compat, "format": release_format}
+        if compressed:
+            _require(_sha256(stream, sum(c[0] for c in components)) == stored_digest, "payload digest")
+        else:
+            for length, digest in components:
+                _require(_sha256(stream, length) == digest, "component digest")
+    return {"app": "manager", "version": version, "sequence": sequence, "compat": compat,
+            "format": f"NBTRLS{release_format}"}

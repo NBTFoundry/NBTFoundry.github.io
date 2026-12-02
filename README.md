@@ -52,7 +52,9 @@ python3 -I tools/render_site.py --catalog out/catalog.json --output _site
 newest stable one, which stays however many came after it: a phone without betas installs it): `version`, `sequence` (a string), `prerelease`, `date`, `page`, `compat`,
 `bridge`, `properties`, `text`, `uses` (the package's capabilities, `bridge-uses` then
 `bridge-optional`; null for NBT Manager), `notes`, `files[]` (`name`, `url`, `size`, `sha256`,
-`version`, `sequence`), one per release. `notes` is what the release's page
+`version`, `sequence`, `format`: the file's magic, `NBTMGR1`, `NBTMGR2` (compressed), or
+`NBTRLS1` to `NBTRLS4`, which the phone compares with the formats the car's `/v1/manager`
+lists), one per release. `notes` is what the release's page
 says before its rule, as plain lines (`### Heading`, `- item` or a sentence; at most 24 of 300
 characters, empty for a page without notes): the phone app shows them as what is new.
 

@@ -239,7 +239,8 @@ def verify_release(entry, release, keys, cached, work):
         return None
     hit = [cached.get(a["id"]) for a in assets]
     if (all(h and h[0] == a["updated_at"] for h, a in zip(hit, assets)) and len({id(h[1]) for h in hit}) == 1
-            and len(hit[0][1].get("files", [])) == len(assets) and "uses" in hit[0][1]):
+            and len(hit[0][1].get("files", [])) == len(assets) and "uses" in hit[0][1]
+            and all("format" in item for item in hit[0][1]["files"])):
         record = dict(hit[0][1])
     else:
         files = []
@@ -253,7 +254,8 @@ def verify_release(entry, release, keys, cached, work):
             target.unlink()
             item = {"name": asset["name"], "url": asset["browser_download_url"], "size": asset["size"],
                     "sha256": digest, "asset": asset["id"], "updated": asset["updated_at"],
-                    "version": info["version"], "sequence": info["sequence"]}
+                    "version": info["version"], "sequence": info["sequence"],
+                    "format": info["format"]}  # what the car must read (/v1/manager formats)
             files.append((info, item))
         files.sort(key=lambda pair: int(pair[0]["sequence"]), reverse=True)
         main = files[0][0]

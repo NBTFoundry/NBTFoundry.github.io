@@ -24,7 +24,7 @@ AGENT = "nbtfoundry-catalog"
 TRACKS = ("production", "beta", "alpha")
 LIVE = {"completed", "inProgress"}
 BUILDS = """query($app: String!) { app { byId(appId: $app) {
-  builds(offset: 0, limit: 50, filter: {platform: ANDROID, status: FINISHED}) {
+  builds(offset: 0, limit: 50, filter: {platform: PLATFORM, status: FINISHED}) {
     appBuildVersion appVersion runtime { version } } } } }"""
 
 
@@ -84,8 +84,10 @@ def play_tracks(token):
         call(f"{PLAY}/edits/{edit}", None, auth, "DELETE")
 
 
-def expo_builds(token):
-    body = json.dumps({"query": BUILDS, "variables": {"app": EXPO_PROJECT}}).encode()
+def expo_builds(token, platform="ANDROID"):
+    """Expo's newest finished builds of `platform` (ANDROID or IOS)."""
+    query = BUILDS.replace("PLATFORM", {"ANDROID": "ANDROID", "IOS": "IOS"}[platform])
+    body = json.dumps({"query": query, "variables": {"app": EXPO_PROJECT}}).encode()
     answer = call(EXPO, body, {"Authorization": f"Bearer {token}", "Content-Type": "application/json"})
     return answer["data"]["app"]["byId"]["builds"]
 

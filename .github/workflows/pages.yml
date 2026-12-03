@@ -44,13 +44,16 @@ jobs:
           sparse-checkout-cone-mode: false
       - name: Test
         run: python3 -I -m unittest discover -s tests
-      # The phone app's newest Google Play build (tools/play_build.py). Pull requests go without:
-      # their catalog keeps the published one.
+      # The phone app's newest Google Play and TestFlight builds (tools/play_build.py,
+      # tools/testflight_build.py). Pull requests go without: their catalog keeps the published ones.
       - name: Catalog
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PLAY_SERVICE_ACCOUNT: ${{ github.event_name != 'pull_request' && secrets.PLAY_SERVICE_ACCOUNT || '' }}
           EXPO_TOKEN: ${{ github.event_name != 'pull_request' && secrets.EXPO_TOKEN || '' }}
+          ASC_KEY_ID: ${{ github.event_name != 'pull_request' && secrets.ASC_KEY_ID || '' }}
+          ASC_ISSUER_ID: ${{ github.event_name != 'pull_request' && secrets.ASC_ISSUER_ID || '' }}
+          ASC_PRIVATE_KEY: ${{ github.event_name != 'pull_request' && secrets.ASC_PRIVATE_KEY || '' }}
         run: >-
           python3 -I tools/build_catalog.py --keys manager/release
           --previous https://nbtfoundry.github.io/catalog.json --output out/catalog.json

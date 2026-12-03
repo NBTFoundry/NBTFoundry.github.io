@@ -22,6 +22,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import nbt_files  # noqa: E402
 import play_build  # noqa: E402
+import testflight_build  # noqa: E402
 
 SCHEMA = 1
 API = "https://api.github.com"
@@ -141,6 +142,14 @@ def choose_phone(listed, previous, found, now):
     if now - seen >= PHONE_HOLD:
         return dict(found), None
     return phone, {**found, "seen": stamp(seen)}
+
+
+def choose_ios(previous, found):
+    """`ios`: the newer of the published catalog's iPhone build and the one TestFlight gives
+    external testers (`found`, testflight_build.lookup), never going back. No hold: Apple says
+    when a build reached the testers."""
+    known = [p for p in ((previous or {}).get("ios") if isinstance(previous, dict) else None, found) if valid_phone(p)]
+    return dict(max(known, key=lambda p: p["build"])) if known else None
 
 
 def load_crash_intake(path):
@@ -339,10 +348,11 @@ def catalog_entry(entry, keys, token, cached, work, log):
     return out
 
 
-def build(apps_path, keys, token, previous=None, log=print, play=None):
+def build(apps_path, keys, token, previous=None, log=print, play=None, testflight=None):
     cached = previous_files(previous)
     crash_intake = load_crash_intake(apps_path)
     phone, phone_next = choose_phone(load_phone(apps_path), previous, play, time.time())
+    ios = choose_ios(previous, testflight)
     apps = []
     with tempfile.TemporaryDirectory() as work:
         for entry in load_allowlist(apps_path):
@@ -355,6 +365,8 @@ def build(apps_path, keys, token, previous=None, log=print, play=None):
         out["phone"] = phone
     if phone_next is not None:
         out["phoneNext"] = phone_next
+    if ios is not None:
+        out["ios"] = ios
     return out
 
 
@@ -381,7 +393,10 @@ def main():
     token = os.environ.get("GITHUB_TOKEN")
     play, said = play_build.lookup()
     print(said)
-    catalog = build(args.apps, args.keys, token, load_previous(args.previous, token), play=play)
+    testflight, said = testflight_build.lookup()
+    print(said)
+    catalog = build(args.apps, args.keys, token, load_previous(args.previous, token), play=play,
+                    testflight=testflight)
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, indent=1, ensure_ascii=True) + "\n", encoding="ascii")
 

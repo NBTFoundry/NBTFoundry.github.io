@@ -1,6 +1,7 @@
 # SPDX-License-Identifier: MPL-2.0
 """The verifier and the catalog builder, against files signed here with throwaway keys."""
 
+import base64
 import hashlib
 import io
 import json
@@ -18,6 +19,7 @@ import build_catalog  # noqa: E402
 import nbt_files  # noqa: E402
 import play_build  # noqa: E402
 import render_site  # noqa: E402
+import testflight_build  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -431,6 +433,56 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(play_build.described(builds, 1014)["runtime"], None)
         self.assertIsNone(play_build.described(builds, 1013))
         self.assertEqual(play_build.lookup({})[0], None)
+
+    def test_testflight_builds(self):
+        answer = {"data": [
+            {"attributes": {"version": "6"}, "relationships": {"buildBetaDetail": {"data": {"id": "b6"}}}},
+            {"attributes": {"version": "5"}, "relationships": {"buildBetaDetail": {"data": {"id": "b5"}}}},
+            {"attributes": {"version": "4"}, "relationships": {"buildBetaDetail": {"data": {"id": "b4"}}}},
+            {"attributes": {"version": "x"}, "relationships": {"buildBetaDetail": {"data": {"id": "bx"}}}}],
+            "included": [{"type": "buildBetaDetails", "id": "b6", "attributes": {"externalBuildState": "IN_BETA_REVIEW"}},
+                         {"type": "buildBetaDetails", "id": "b5", "attributes": {"externalBuildState": "IN_BETA_TESTING"}},
+                         {"type": "buildBetaDetails", "id": "b4", "attributes": {"externalBuildState": "IN_BETA_TESTING"}},
+                         {"type": "buildBetaDetails", "id": "bx", "attributes": {"externalBuildState": "IN_BETA_TESTING"}}]}
+        # Build 6 is still in review: 5, the newest external testers get.
+        self.assertEqual(testflight_build.in_testing(answer), 5)
+        self.assertIsNone(testflight_build.in_testing({"data": answer["data"][:1], "included": answer["included"]}))
+        self.assertIsNone(testflight_build.in_testing({}))
+        self.assertEqual(testflight_build.lookup({})[0], None)
+        # Newer of the published and the found build, never going back.
+        five = {"version": "0.6.3", "build": 5, "runtime": "0.6.3-9f2a71cc1825"}
+        six = {**five, "build": 6}
+        self.assertEqual(build_catalog.choose_ios({"ios": five}, six), six)
+        self.assertEqual(build_catalog.choose_ios({"ios": six}, five), six)
+        self.assertEqual(build_catalog.choose_ios(None, {**six, "runtime": None}), None)
+        self.assertEqual(build_catalog.choose_ios({"ios": "x"}, five), five)
+
+    def test_testflight_token(self):
+        with tempfile.TemporaryDirectory() as work:
+            key = Path(work) / "key.p8"
+            subprocess.run(["openssl", "genpkey", "-algorithm", "EC", "-pkeyopt", "ec_paramgen_curve:P-256",
+                            "-out", str(key)], check=True, capture_output=True)
+            token = testflight_build.asc_token("KEY123", "issuer", key.read_text(), now=1_000)
+            head, claims, signature = token.split(".")
+            pad = lambda part: base64.urlsafe_b64decode(part + "=" * (-len(part) % 4))  # noqa: E731
+            self.assertEqual(json.loads(pad(head)), {"alg": "ES256", "kid": "KEY123", "typ": "JWT"})
+            self.assertEqual(json.loads(pad(claims)),
+                             {"iss": "issuer", "iat": 1_000, "exp": 1_600, "aud": "appstoreconnect-v1"})
+            raw = pad(signature)
+            self.assertEqual(len(raw), 64)
+            # Back to DER, then openssl verifies it with the public key.
+            def integer(value):
+                value = value.lstrip(b"\0") or b"\0"
+                value = b"\0" + value if value[0] & 0x80 else value
+                return bytes([2, len(value)]) + value
+            body = integer(raw[:32]) + integer(raw[32:])
+            (Path(work) / "sig").write_bytes(bytes([0x30, len(body)]) + body)
+            subprocess.run(["openssl", "pkey", "-in", str(key), "-pubout", "-out", str(Path(work) / "pub.pem")],
+                           check=True, capture_output=True)
+            verified = subprocess.run(["openssl", "dgst", "-sha256", "-verify", str(Path(work) / "pub.pem"),
+                                       "-signature", str(Path(work) / "sig")],
+                                      input=f"{head}.{claims}".encode(), capture_output=True)
+            self.assertEqual(verified.returncode, 0, verified.stdout + verified.stderr)
 
     def test_repository_allowlist(self):
         entries = build_catalog.load_allowlist(ROOT / "apps.json")

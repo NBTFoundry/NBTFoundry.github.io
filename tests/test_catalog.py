@@ -398,6 +398,16 @@ class CatalogTest(unittest.TestCase):
                          build_catalog.stamp(now))
         self.assertEqual(choose(old, {"phoneNext": {**waiting, "seen": "soon"}}, new, now)[1]["seen"],
                          build_catalog.stamp(now))
+        # A newer build while one waits: the waiting one is offered once its hold ran out, even
+        # if no run came at that time; the newer one then waits its own.
+        newer = {"version": "0.6.0", "build": 1016, "runtime": "0.6.0-0123456789ab"}
+        self.assertEqual(choose(old, {"phone": old, "phoneNext": waiting}, newer, now + hold - 1),
+                         (old, {**newer, "seen": build_catalog.stamp(now + hold - 1)}))
+        self.assertEqual(choose(old, {"phone": old, "phoneNext": waiting}, newer, now + 2 * hold),
+                         (new, {**newer, "seen": build_catalog.stamp(now + 2 * hold)}))
+        self.assertEqual(choose(old, {"phone": old, "phoneNext": waiting}, None, now + hold), (new, None))
+        self.assertEqual(choose(old, {"phone": old, "phoneNext": {**waiting, "runtime": "x"}}, None, now + hold),
+                         (old, None))
         # Malformed answers or published values are left out.
         self.assertEqual(choose(old, {"phone": {**new, "runtime": "0.4.0-e0ba4cead921"}}, None, now), (old, None))
         self.assertEqual(choose(old, None, {**new, "runtime": None}, now), (old, None))

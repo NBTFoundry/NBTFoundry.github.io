@@ -110,22 +110,34 @@ def stamp(seconds):
     return time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(seconds))
 
 
+def waited(waiting, now):
+    """`phoneNext` of the published catalog as (build, seconds when first seen), or (None, None)."""
+    if not isinstance(waiting, dict) or not isinstance(waiting.get("seen"), str):
+        return None, None
+    build = {key: waiting.get(key) for key in ("version", "build", "runtime")}
+    try:
+        seen = min(now, calendar.timegm(time.strptime(waiting["seen"], "%Y-%m-%dT%H:%M:%SZ")))
+    except ValueError:
+        return None, None
+    return (build, seen) if valid_phone(build) else (None, None)
+
+
 def choose_phone(listed, previous, found, now):
     """(`phone`, `phoneNext`): the newest of apps.json's build (`listed`), the published
     catalog's and the one Google Play serves (`found`, play_build.lookup), never going back;
-    `found` only PHONE_HOLD after it was first seen, meanwhile kept in `phoneNext` with `seen`."""
+    `found` only PHONE_HOLD after it was first seen, meanwhile kept in `phoneNext` with `seen`.
+    A waiting build whose hold ran out is offered even when a newer one has come since (runs
+    can be hours apart: GitHub drops scheduled ones); the newer one then waits its own hold."""
     previous = previous if isinstance(previous, dict) else {}
     known = [p for p in (listed, previous.get("phone")) if valid_phone(p)]
+    waiting, seen = waited(previous.get("phoneNext"), now)
+    if waiting and now - seen >= PHONE_HOLD:
+        known.append(waiting)
     phone = dict(max(known, key=lambda p: p["build"])) if known else None
     if not valid_phone(found) or (phone and found["build"] <= phone["build"]):
         return phone, None
-    waiting = previous.get("phoneNext")
-    seen = now
-    if isinstance(waiting, dict) and waiting.get("build") == found["build"] and isinstance(waiting.get("seen"), str):
-        try:
-            seen = min(now, calendar.timegm(time.strptime(waiting["seen"], "%Y-%m-%dT%H:%M:%SZ")))
-        except ValueError:
-            pass
+    if not waiting or waiting["build"] != found["build"]:
+        seen = now
     if now - seen >= PHONE_HOLD:
         return dict(found), None
     return phone, {**found, "seen": stamp(seen)}

@@ -1,9 +1,9 @@
 {
  "crashIntake": "https://crashbgwqr3ey-intake.functions.fnc.fr-par.scw.cloud",
  "phone": {
-  "version": "0.5.0",
-  "build": 1015,
-  "runtime": "0.5.0-e0ba4cead921"
+  "version": "0.6.2",
+  "build": 1018,
+  "runtime": "0.6.2-e5ed09949fe9"
  },
  "apps": [
   {

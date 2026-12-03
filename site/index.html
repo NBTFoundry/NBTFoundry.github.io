@@ -5,7 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>NBTFoundry: free apps and Android Auto for BMW iDrive 6 (NBT Evo)</title>
-<meta name="description" content="Free, open-source apps for BMW NBT Evo (iDrive 6) head units and the Toyota GR Supra: Android Auto, live engine gauges, Doom and retro games. Installed from your Android phone, approved on the car.">
+<meta name="description" content="Free, open-source apps for BMW NBT Evo (iDrive 6) head units and the Toyota GR Supra: Android Auto, live engine gauges, Doom and retro games. Installed from your phone, approved on the car.">
 <link rel="canonical" href="https://nbtfoundry.github.io/">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
@@ -23,14 +23,14 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://nbtfoundry.github.io/#org","name":"NBTFoundry","url":"https://nbtfoundry.github.io/","logo":"https://nbtfoundry.github.io/assets/avatar-512.png","sameAs":["https://github.com/NBTFoundry"]},
-{"@type":"SoftwareApplication","name":"NBT Manager","applicationCategory":"UtilitiesApplication","operatingSystem":"Android; BMW NBT Evo (iDrive 6)","description":"Installs, updates and runs apps on BMW NBT Evo (iDrive 6) head units, as fitted to BMW, MINI and the Toyota GR Supra: Android Auto, live engine gauges, Doom and retro games.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"license":"https://mozilla.org/MPL/2.0/","publisher":{"@id":"https://nbtfoundry.github.io/#org"}},
+{"@type":"SoftwareApplication","name":"NBT Manager","applicationCategory":"UtilitiesApplication","operatingSystem":"Android; iOS; BMW NBT Evo (iDrive 6)","description":"Installs, updates and runs apps on BMW NBT Evo (iDrive 6) head units, as fitted to BMW, MINI and the Toyota GR Supra: Android Auto, live engine gauges, Doom and retro games.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"license":"https://mozilla.org/MPL/2.0/","publisher":{"@id":"https://nbtfoundry.github.io/#org"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"Nothing. NBT Manager and every app are free and open source, with no account, no ads and no tracking. You only buy the cable."}},
 {"@type":"Question","name":"Which cars does it work on?","acceptedAnswer":{"@type":"Answer","text":"Cars with BMW's NBT Evo head unit and iDrive 6, whose home screen shows large tiles side by side: many BMW F and G series from about 2016 to 2019, MINI with navigation and the Toyota GR Supra."}},
 {"@type":"Question","name":"Does it change iDrive?","acceptedAnswer":{"@type":"Answer","text":"It adds one entry, App Manager, to the iDrive menu. Your apps start from there; it replaces nothing BMW put on the screen."}},
 {"@type":"Question","name":"Can I undo it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each app is removed from the phone, and the desktop installer removes NBT Manager itself."}},
-{"@type":"Question","name":"Does it work with an iPhone?","acceptedAnswer":{"@type":"Answer","text":"Not yet. The phone app is for Android today; an iPhone app is planned."}},
-{"@type":"Question","name":"Can I try new versions first?","acceptedAnswer":{"@type":"Answer","text":"Yes. Join the phone app's test on Google Play, open to anyone with a Google account, then turn on Beta releases in the app's settings: new NBT Manager and app versions arrive before everyone else."}}
+{"@type":"Question","name":"Does it work with an iPhone?","acceptedAnswer":{"@type":"Answer","text":"Yes, in testing: the iPhone app is on TestFlight, open to anyone. NBT Manager's first install on the car needs the desktop installer; the iPhone does the rest."}},
+{"@type":"Question","name":"Can I try new versions first?","acceptedAnswer":{"@type":"Answer","text":"Yes. Join the phone app's test on Google Play or, for iPhone, on TestFlight, open to anyone, then turn on Beta releases in the app's settings: new NBT Manager and app versions arrive before everyone else."}}
 ]}]}
 </script>
 </head>
@@ -38,8 +38,8 @@
 <a class="strip" href="beta.html">
   <span class="wrap strip-inner">
     <span class="strip-tag">Beta</span>
-    <span class="strip-text"><b>Testers wanted</b><span class="strip-more">: the phone app is in closed testing on
-      Google Play, open to anyone</span></span>
+    <span class="strip-text"><b>Testers wanted</b><span class="strip-more">: the phone app is in testing for
+      Android and iPhone, open to anyone</span></span>
     <span class="strip-go">Join the test</span>
   </span>
 </a>
@@ -170,7 +170,8 @@
         <li><b>Toyota GR Supra</b><span>The A90 has the same head unit behind Toyota's menus. It works once the
           head unit is <a href="install.html#coding">coded for apps</a>, as an
           <a href="https://github.com/orgs/NBTFoundry/discussions/1">owner reported</a>.</span></li>
-        <li><b>The phone</b><span>An Android phone. An iPhone app is planned.</span></li>
+        <li><b>The phone</b><span>An Android phone, or an iPhone (in testing on
+          <a href="beta.html#iphone">TestFlight</a>).</span></li>
         <li><b>Not sure?</b><span><a href="https://github.com/orgs/NBTFoundry/discussions/categories/q-a">Ask in
           the discussions</a> with your model, year and a photo of the home screen.</span></li>
       </ul>
@@ -195,7 +196,7 @@
       </li>
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM11 18h2"/></svg>
-        <div><b>An Android phone</b><span>For apps, updates and settings, over the car's own Wi-Fi.</span></div>
+        <div><b>An Android phone or an iPhone</b><span>For apps, updates and settings, over the car's own Wi-Fi.</span></div>
       </li>
     </ul>
     <ol class="steps">
@@ -209,7 +210,7 @@
       <li>
         <h3>Pair your phone</h3>
         <p>Open the NBT Manager app, scan the code on the car's screen and compare six digits.</p>
-        <p class="fine">The app is on Google Play in closed testing, open to anyone:
+        <p class="fine">The app is in testing on Google Play and TestFlight, open to anyone:
           <a href="beta.html">join the test</a> or
           <a href="https://github.com/NBTFoundry/mobile-app">build it from source</a>.
           <a href="https://github.com/orgs/NBTFoundry/discussions/categories/announcements">Announcements</a>
@@ -236,7 +237,7 @@
           <img src="assets/hero-light.png" width="1920" height="760" loading="lazy"
                alt="The phone app over Wi-Fi and the desktop installer over the ENET cable reach NBT Manager on the head unit">
         </picture>
-        <figcaption><b>No laptop?</b> The phone app can do the first install too, with a
+        <figcaption><b>No laptop?</b> The Android app can do the first install too, with a
           Wi-Fi ENET adapter or the cable on a USB Ethernet adapter.</figcaption>
       </figure>
     </div>
@@ -247,8 +248,8 @@
       <div class="beta-copy">
         <p class="eyebrow">Beta testing</p>
         <h2>Become a beta tester</h2>
-        <p>The phone app is in closed testing on Google Play, open to anyone with a Google account. Join in three
-          steps, get new versions before everyone else and tell us how they run in your car.</p>
+        <p>The phone app is in testing on Google Play and, for iPhone, on TestFlight, open to anyone. Join in
+          three steps, get new versions before everyone else and tell us how they run in your car.</p>
         <div class="actions">
           <a class="button primary" href="beta.html">Join the test</a>
           <a class="button" href="https://github.com/orgs/NBTFoundry/discussions/2">Compatibility reports</a>
@@ -289,7 +290,7 @@
       <a href="compatibility.html"><b>Does my car have NBT Evo?</b><span>The home screen check, models and years, Supra and MINI.</span></a>
       <a href="android-auto.html"><b>Free Android Auto</b><span>Wireless, on the iDrive screen, updated from the phone. No activation to buy.</span></a>
       <a href="games.html"><b>Doom and retro games</b><span>SNES, PlayStation, Mega Drive, arcade, with a USB gamepad.</span></a>
-      <a href="beta.html"><b>Become a beta tester</b><span>Join the test on Google Play, beta releases, reports from your car.</span></a>
+      <a href="beta.html"><b>Become a beta tester</b><span>Join the test on Google Play or TestFlight, beta releases, reports from your car.</span></a>
       <a href="developers.html"><b>Write an app</b><span>The SDK, the free toolchain, the template and agent skills.</span></a>
     </div>
   </section>
@@ -366,9 +367,11 @@
         <p>Only Doom's shareware episode. For the emulators you bring games you have the right to use, from the
           phone or a USB stick.</p></details>
       <details><summary>Does it work with an iPhone?</summary>
-        <p>Not yet. The phone app is for Android today; an iPhone app is planned.</p></details>
+        <p>Yes, in testing: the iPhone app is on TestFlight, open to anyone
+          (<a href="beta.html#iphone">join on iPhone</a>). NBT Manager's first install on the car needs the
+          desktop installer; the iPhone does the rest.</p></details>
       <details><summary>Can I try new versions first?</summary>
-        <p>Yes. Join the phone app's test on Google Play, open to anyone with a Google account, then turn on
+        <p>Yes. Join the phone app's test on Google Play or, for iPhone, on TestFlight, open to anyone, then turn on
           <b>Beta releases</b> in the app's settings: new NBT Manager and app versions arrive before everyone
           else. <a href="beta.html">Become a beta tester</a>.</p></details>
       <details><summary>Is this from BMW?</summary>
@@ -411,7 +414,8 @@
     <ul class="features">
       <li><h3>Public on Google Play</h3><p>The phone app for everyone. It is in closed testing today: <a href="beta.html">join the test</a> to
         help it get there.</p></li>
-      <li><h3>iPhone</h3><p>The phone app for iPhone. Planned, with no date yet: it is for Android today.</p></li>
+      <li><h3>iPhone on the App Store</h3><p>The iPhone app for everyone. It is in testing on TestFlight today:
+        <a href="beta.html#iphone">join on iPhone</a> to help it get there.</p></li>
     </ul>
   </section>
 
@@ -454,7 +458,7 @@
   <p>Not affiliated with or endorsed by BMW AG, Toyota Motor Corporation or any other trademark owner named
     here. BMW, MINI, iDrive and NBT are trademarks of BMW AG; Toyota and Supra of Toyota Motor Corporation; DOOM of id Software; Super Nintendo of Nintendo; PlayStation of Sony Interactive
     Entertainment Inc.; Mega Drive, Mega-CD, 32X and Master System of Sega Corporation; Android, Android Auto
-    and Google Play of Google LLC; iPhone of Apple Inc.</p>
+    and Google Play of Google LLC; iPhone, App Store and TestFlight of Apple Inc.</p>
   <p>MPL-2.0 · <a href="privacy.html">Privacy</a> · <a href="https://github.com/sponsors/fpoussin">Sponsor</a> · <a href="https://github.com/NBTFoundry/NBTFoundry.github.io">Source</a> ·
     <a href="install.html">Install guide</a> · <a href="compatibility.html">Compatibility</a> ·
     <a href="android-auto.html">Android Auto</a> · <a href="games.html">Games</a> · <a href="developers.html">Developers</a> ·

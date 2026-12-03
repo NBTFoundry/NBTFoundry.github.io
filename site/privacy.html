@@ -33,20 +33,20 @@
 </header>
 <main class="wrap section prose">
   <h1>Privacy</h1>
-  <p class="lede-left">NBT Manager for Android (<code>org.nbtfoundry.manager</code>). Updated November 29, 2026.</p>
+  <p class="lede-left">NBT Manager for Android and iPhone (<code>org.nbtfoundry.manager</code>). Updated December 3, 2026.</p>
 
   <h2>No account, no advertising</h2>
   <p>The app has no account and no advertising. The only data NBTFoundry receives from it is its
     analytics and car crash reports (both below), which one switch each turns off.</p>
-  <p>One thing comes from Google: the QR scanner is Google's ML Kit, which sends Google device information
+  <p>On Android, one thing comes from Google: the QR scanner is Google's ML Kit, which sends Google device information
     (manufacturer, model, Android version) for its diagnostics and usage statistics, over HTTPS. Google does
     not pass it on (<a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit's data
-    disclosure</a>).</p>
+    disclosure</a>). On iPhone, the scanner is part of iOS and sends nothing.</p>
 
   <h2>Analytics, which you can turn off</h2>
   <p>To find and fix problems, the app sends <a href="https://expo.dev">Expo</a> (the service it is built
-    with) how long it takes to start, its errors and its crashes, with the phone's model, the Android
-    version, the app's version and a random number that stands for this installation. NBTFoundry reads
+    with) how long it takes to start, its errors and its crashes, with the phone's model, its Android or
+    iOS version, the app's version and a random number that stands for this installation. NBTFoundry reads
     them there. Nothing about your car, your applications or your files is in them.
     <b>More › Settings › Analytics</b> turns this off at any time, and deletes what was not sent
     yet (<a href="https://expo.dev/privacy">Expo's privacy policy</a>).</p>
@@ -73,13 +73,15 @@
   <h2>Kept on your phone</h2>
   <ul>
     <li>Your paired cars: their names and addresses, and the phone's signing key for each, which stays in
-      the Android Keystore and never leaves the phone.</li>
+      the Android Keystore (on iPhone, the Secure Enclave) and never leaves the phone.</li>
     <li>The application packages you downloaded, and your settings.</li>
     <li>Logs and crash reports you read from a car by hand. They leave the phone only when you share
       them; scrubbed car crash reports collected automatically are deleted once sent or when you turn
       crash reporting off.</li>
   </ul>
-  <p>Uninstalling the app deletes all of it. The app is excluded from Android backups.</p>
+  <p>On Android, uninstalling the app deletes all of it, and the app is excluded from backups. On iPhone, the
+    keys never leave the phone and are left out of backups, but iOS may keep your paired cars in the Keychain
+    after the app is removed, and the iPhone's backups can include them and the downloaded packages.</p>
 
   <h2>Connections</h2>
   <ul>
@@ -90,7 +92,10 @@
     <li><b>Expo</b>, when the app looks for an update of itself, which it does by itself when it opens
       or comes back to the front: the app's version and the random number of this installation, so that Expo can
       answer with the right update. With analytics on, also what is described above.</li>
-    <li><b>Google</b>, after you use the QR scanner: ML Kit's device information, above.</li>
+    <li><b>Google</b>, after you use the QR scanner on Android: ML Kit's device information, above.</li>
+    <li><b>Apple</b>, in test builds from TestFlight on iPhone: crashes, usage and the feedback you send
+      reach us through Apple, without your name when you joined by the public link
+      (<a href="https://www.apple.com/legal/privacy/data/en/test-flight/">TestFlight &amp; Privacy</a>).</li>
     <li><b>Your browser</b>, when you tap a Search button on an application's phone page: it opens a
       Google search for the words the button shows, such as a fault code. The app itself sends nothing.</li>
     <li><b>Scaleway</b> (Paris, France), when automatic car crash reporting is on and an
@@ -106,6 +111,8 @@
     <li><b>Camera:</b> only to scan the Wi-Fi code on the car's screen. No picture is stored or sent.</li>
     <li><b>Wi-Fi and nearby devices:</b> to join the car's Wi-Fi. On Android 12 and earlier, Android
       requires the location permission for this; the app never reads your location.</li>
+    <li><b>iPhone:</b> iOS asks before the app joins the car's Wi-Fi, and <b>Local Network</b> lets the app
+      reach the car on it.</li>
   </ul>
 
   <h2>Contact</h2>

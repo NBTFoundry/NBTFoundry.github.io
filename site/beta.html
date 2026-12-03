@@ -32,63 +32,86 @@
   <p class="eyebrow">Beta testing · Android and iPhone</p>
   <h1>Become a beta tester</h1>
   <p class="lede-left">Get new versions first and tell us how they run in your car. Anyone can join: on
-    <a href="#join">Android</a> with the Google account your phone uses for Play, on
-    <a href="#iphone">iPhone</a> through Apple's TestFlight.</p>
+    Android with the Google account your phone uses for Play, on iPhone through Apple's TestFlight.</p>
 
   <ul class="perks">
     <li><b>New versions first</b><span>NBT Manager and app betas, as soon as they are out.</span></li>
     <li><b>Easy to go back</b><span>Older versions stay one tap away; a bad update rolls back by itself.</span></li>
-    <li><b>Opens Play to everyone</b><span>Play makes the app public only after its closed test: every tester counts.</span></li>
+    <li><b>Opens the app to everyone</b><span>Google Play and the App Store come after the tests: every tester counts.</span></li>
   </ul>
 
-  <h2 id="join">Join on Android</h2>
-  <ol class="steps">
-    <li>
-      <h3>Join the group</h3>
-      <p>Open the testers' group and press <b>Join group</b>. Play lets its members in.</p>
-      <a class="button" href="https://groups.google.com/g/nbtfoundry-testers">Open the group</a>
-    </li>
-    <li>
-      <h3>Become a tester</h3>
-      <p>Open the test's page and press <b>Become a tester</b>. If it says the app is unavailable, wait a few
-        minutes after joining.</p>
-      <a class="button" href="https://play.google.com/apps/testing/org.nbtfoundry.manager">Open the test's page</a>
-    </li>
-    <li>
-      <h3>Install</h3>
-      <p>Install NBT Manager from Google Play. Updates come from Play too.</p>
-      <a class="button primary" href="https://play.google.com/store/apps/details?id=org.nbtfoundry.manager">Get it on Google Play</a>
-    </li>
-  </ol>
+  <h2 id="join">Join the test</h2>
+  <div class="join-tabs" role="group" aria-label="Your phone" hidden>
+    <button type="button" class="is-on" data-show="android" aria-pressed="true">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5a8 8 0 0 1 16 0zM7.3 10.6 5.6 7.9M16.7 10.6l1.7-2.7"/><path class="eye" d="M9.2 14.2h.01M14.8 14.2h.01"/></svg>
+      <span><b>Android</b><span>Google Play</span></span>
+    </button>
+    <button type="button" data-show="iphone" aria-pressed="false">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8.5 2.5h7A2.5 2.5 0 0 1 18 5v14a2.5 2.5 0 0 1-2.5 2.5h-7A2.5 2.5 0 0 1 6 19V5a2.5 2.5 0 0 1 2.5-2.5zM10.5 5.3h3"/></svg>
+      <span><b>iPhone</b><span>TestFlight</span></span>
+    </button>
+  </div>
 
-  <h2 id="iphone">Join on iPhone</h2>
-  <ol class="steps">
-    <li>
-      <h3>Get TestFlight</h3>
-      <p>Apple's app for testing apps, free on the App Store. It needs iOS 16.4 or later.</p>
-      <a class="button" href="https://apps.apple.com/app/testflight/id899247664">TestFlight on the App Store</a>
-    </li>
-    <li>
-      <h3>Accept the invitation</h3>
-      <p>Open the invitation on the iPhone, then press <b>Accept</b> in TestFlight.</p>
-      <a class="button primary" href="https://testflight.apple.com/join/TESTFLIGHT_CODE">Open the invitation</a>
-    </li>
-    <li>
-      <h3>Install</h3>
-      <p>Press <b>Install</b> in TestFlight. Updates come from TestFlight too.</p>
-    </li>
-  </ol>
+  <div class="tab-panel" id="android">
+    <ol class="steps">
+      <li>
+        <h3>Join the group</h3>
+        <p>Open the testers' group and press <b>Join group</b>. Play lets its members in.</p>
+        <a class="button" href="https://groups.google.com/g/nbtfoundry-testers">Open the group</a>
+      </li>
+      <li>
+        <h3>Become a tester</h3>
+        <p>Open the test's page and press <b>Become a tester</b>. If it says the app is unavailable, wait a few
+          minutes after joining.</p>
+        <a class="button" href="https://play.google.com/apps/testing/org.nbtfoundry.manager">Open the test's page</a>
+      </li>
+      <li>
+        <h3>Install</h3>
+        <p>Install NBT Manager from Google Play. Updates come from Play too.</p>
+        <a class="button primary" href="https://play.google.com/store/apps/details?id=org.nbtfoundry.manager">Get it on Google Play</a>
+      </li>
+    </ol>
+    <ul>
+      <li><b>Had the app from a test kit or built from source?</b> Uninstall it first, then pair your cars again:
+        Play's copy is signed with another key.</li>
+      <li><b>Play says "Check your internet connection" or "Something went wrong", or the install fails:</b> Play
+        has not caught up with your tester status yet. Try again in a few hours: it clears by itself.</li>
+      <li><b>Still nothing?</b> Play must use the account that joined the group: check the avatar at the top right
+        of Play.</li>
+      <li><b>"Can't install":</b> a copy from a test kit may remain in a work profile, Private space or Secure
+        Folder. Uninstall it there too.</li>
+      <li><b>To leave,</b> open the test's page again and press <b>Leave the program</b>.</li>
+    </ul>
+  </div>
 
-  <h2>After the install</h2>
-  <ul>
-    <li><b>New here?</b> Follow the <a href="install.html">install guide</a> to set up the car and pair the phone.</li>
-    <li><b>Had the app from a test kit or built from source?</b> Uninstall it first, then pair your cars again:
-      Play's copy is signed with another key.</li>
-    <li><b>On iPhone, NBT Manager's first install needs the computer:</b> the
-      <a href="https://github.com/NBTFoundry/installer/releases">desktop installer</a> and an ENET cable. The
-      iPhone does everything after that, as an Android phone does.</li>
-    <li><b>iPhone and wireless CarPlay at the same time</b> is not tried yet: tell us how it goes.</li>
-  </ul>
+  <div class="tab-panel" id="iphone">
+    <ol class="steps">
+      <li>
+        <h3>Get TestFlight</h3>
+        <p>Apple's app for testing apps, free on the App Store. It needs iOS 16.4 or later.</p>
+        <a class="button" href="https://apps.apple.com/app/testflight/id899247664">TestFlight on the App Store</a>
+      </li>
+      <li>
+        <h3>Accept the invitation</h3>
+        <p>Open the invitation on the iPhone, then press <b>Accept</b> in TestFlight.</p>
+        <a class="button primary" href="https://testflight.apple.com/join/TESTFLIGHT_CODE">Open the invitation</a>
+      </li>
+      <li>
+        <h3>Install</h3>
+        <p>Press <b>Install</b> in TestFlight. Updates come from TestFlight too.</p>
+      </li>
+    </ol>
+    <ul>
+      <li><b>NBT Manager's first install needs a computer:</b> the
+        <a href="https://github.com/NBTFoundry/installer/releases">desktop installer</a> and an ENET cable. The
+        iPhone does everything after that.</li>
+      <li><b>Wireless CarPlay at the same time</b> is not tried yet: tell us how it goes.</li>
+      <li><b>Feedback:</b> TestFlight's <b>Send Beta Feedback</b>, or a screenshot shared to TestFlight, reaches
+        us too.</li>
+      <li><b>To leave,</b> press <b>Stop Testing</b> on NBT Manager's page in TestFlight.</li>
+    </ul>
+  </div>
+  <script src="beta.js"></script>
 
   <h2 id="releases">Get beta releases</h2>
   <ul>
@@ -106,8 +129,6 @@
   <ul>
     <li><b>Check your car:</b> <b>Car › Self test</b> runs NBT Manager's checks; press <b>Share</b> to send the
       result. <b>Car › Logs</b> collects the car's logs in one file.</li>
-    <li><b>On iPhone,</b> TestFlight's <b>Send Beta Feedback</b>, or a screenshot shared to TestFlight, reaches
-      us too.</li>
     <li><b>Crashes</b> reach us by themselves, without personal data, while <b>Send crash reports from the car</b>
       is on (<a href="privacy.html#crash">what they keep</a>).</li>
     <li><b>Something wrong?</b> Open an issue for the
@@ -118,26 +139,17 @@
       year. Supra owners: <a href="https://github.com/orgs/NBTFoundry/discussions/1">help us test</a>.</li>
   </ul>
 
-  <h2>If Play shows an error</h2>
-  <ul>
-    <li><b>"Check your internet connection", "Something went wrong" or the install fails:</b> Play has not caught
-      up with your tester status yet. Try again in a few hours: it clears by itself.</li>
-    <li><b>Still nothing?</b> Play must use the account that joined the group: check the avatar at the top right
-      of Play.</li>
-    <li><b>"Can't install":</b> a copy from a test kit may remain in a work profile, Private space or Secure
-      Folder. Uninstall it there too.</li>
-  </ul>
   <h2>Good to know</h2>
   <ul>
-    <li><b>To leave,</b> on Android open the test's page again and press <b>Leave the program</b>; on iPhone
-      press <b>Stop Testing</b> on NBT Manager's page in TestFlight.</li>
+    <li><b>New here?</b> Follow the <a href="install.html">install guide</a> to set up the car and pair the phone.</li>
     <li><b>Changing a head unit's software is at your own risk:</b> <a href="./#warning">read the warning</a>.</li>
     <li><b>Privacy:</b> <a href="privacy.html">what the app keeps and sends</a>.</li>
   </ul>
 </main>
 <footer class="wrap footer">
   <p>Android and Google Play are trademarks of Google LLC. iPhone, App Store and TestFlight are trademarks of
-    Apple Inc.</p>
+    Apple Inc. The Android robot is reproduced or modified from work created and shared by Google and used
+    according to terms described in the Creative Commons 3.0 Attribution License.</p>
   <p>MPL-2.0 · <a href="./">NBTFoundry</a> · <a href="install.html">Install</a> ·
     <a href="compatibility.html">Compatibility</a> · <a href="privacy.html">Privacy</a></p>
 </footer>

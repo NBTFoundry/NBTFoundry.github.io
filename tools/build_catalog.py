@@ -103,7 +103,7 @@ def load_phone(path):
 
 # A build Google Play lists may still be in review: the catalog offers it this long after it
 # was first seen there.
-PHONE_HOLD = 12 * 3600
+PHONE_HOLD = 3 * 3600
 
 
 def stamp(seconds):

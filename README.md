@@ -61,3 +61,8 @@ characters, empty for a page without notes): the phone app shows them as what is
 ## Licence
 
 MPL-2.0 ([LICENSE](LICENSE)). The artwork is NBTFoundry's, under MPL-2.0.
+
+The catalog also lists phone installer action cores in `installerCore`, separate
+from applications. `tools/installer_cores.py` verifies `.nbtc` files from the
+installer repository with `keys/installer-core-public.pem`, then retains the
+newest stable and newer beta versions for each native interface version.

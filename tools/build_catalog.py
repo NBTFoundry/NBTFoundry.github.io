@@ -20,7 +20,8 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
-import nbt_files  # noqa: E402
+import nbt_files
+import installer_cores  # noqa: E402
 import play_build  # noqa: E402
 import testflight_build  # noqa: E402
 
@@ -354,11 +355,15 @@ def build(apps_path, keys, token, previous=None, log=print, play=None, testfligh
     phone, phone_next = choose_phone(load_phone(apps_path), previous, play, time.time())
     ios = choose_ios(previous, testflight)
     apps = []
+    config = json.loads(Path(apps_path).read_text(encoding="utf-8")).get("installer")
     with tempfile.TemporaryDirectory() as work:
+        cores = installer_cores.catalog(config, token, work, releases, download, log)
         for entry in load_allowlist(apps_path):
             apps.append(catalog_entry(entry, Path(keys), token, cached, work, log))
             log(f"{entry['id']}: " + (", ".join(r["version"] for r in apps[-1]["releases"]) or "no release"))
     out = {"schema": SCHEMA, "generated": stamp(time.time()), "apps": apps}
+    if config is not None:
+        out["installerCore"] = cores
     if crash_intake is not None:
         out["crashIntake"] = crash_intake
     if phone is not None:

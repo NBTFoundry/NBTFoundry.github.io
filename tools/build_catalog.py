@@ -357,7 +357,8 @@ def build(apps_path, keys, token, previous=None, log=print, play=None, testfligh
     apps = []
     config = json.loads(Path(apps_path).read_text(encoding="utf-8")).get("installer")
     with tempfile.TemporaryDirectory() as work:
-        cores = installer_cores.catalog(config, token, work, releases, download, log)
+        cores = installer_cores.catalog(config, token, work, releases, download, log,
+                                        (previous or {}).get("installerCore"))
         for entry in load_allowlist(apps_path):
             apps.append(catalog_entry(entry, Path(keys), token, cached, work, log))
             log(f"{entry['id']}: " + (", ".join(r["version"] for r in apps[-1]["releases"]) or "no release"))

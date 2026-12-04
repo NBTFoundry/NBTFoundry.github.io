@@ -80,9 +80,14 @@
 
       <figure class="display" id="display" data-slides="9000">
         <div class="display-screen">
-          <picture class="slide is-on" data-slide="gauges">
+          <picture class="slide is-on" data-slide="apps">
+            <source srcset="screens/apps.webp" media="(prefers-reduced-motion: reduce)">
+            <img src="screens/apps-live.webp" width="960" height="360"
+                 alt="NBT Manager on the iDrive screen: the apps as icons; Gauges is picked up with the controller and moved to the first place">
+          </picture>
+          <picture class="slide" data-slide="gauges">
             <source srcset="screens/gauges-drive.webp" media="(prefers-reduced-motion: reduce)">
-            <img src="screens/gauges-live.webp" width="960" height="360"
+            <img data-src="screens/gauges-live.webp" src="screens/gauges-drive.webp" width="960" height="360"
                  alt="Gauges on the iDrive screen: torque and power curves, wheel speeds, the gear and the xDrive torque split">
           </picture>
           <picture class="slide" data-slide="engine">
@@ -98,11 +103,12 @@
         </div>
         <figcaption>
           <span class="display-tabs" role="group" aria-label="On the screen">
-            <button type="button" class="is-on" data-show="gauges" aria-pressed="true">Drivetrain</button>
+            <button type="button" class="is-on" data-show="apps" aria-pressed="true">Apps</button>
+            <button type="button" data-show="gauges" aria-pressed="false">Drivetrain</button>
             <button type="button" data-show="engine" aria-pressed="false">Engine</button>
             <button type="button" data-show="doom" aria-pressed="false">Doom</button>
           </span>
-          <span class="display-note">Screen captures of the apps. Gauges with simulated readings.</span>
+          <span class="display-note">Screen captures of NBT Manager and the apps. Gauges with simulated readings.</span>
         </figcaption>
       </figure>
     </div>
@@ -226,7 +232,7 @@
       <picture>
         <source srcset="assets/phone-install-still.webp" media="(prefers-reduced-motion: reduce)">
         <img src="assets/phone-install.webp" width="1200" height="450" loading="lazy"
-             alt="The phone app sends an install; the car's screen asks to review and confirm it, installs it and checks it; the phone then shows it as done">
+             alt="The phone app sends an install; the car's screen goes from its app icons to the review, the driver confirms, the car installs and checks it; the phone then shows it as done">
       </picture>
       <figcaption>Tap Install on the phone, then confirm on the car's screen.</figcaption>
     </figure>
@@ -307,21 +313,21 @@
       <li><h3>Live settings</h3><p>Change an app's settings from the phone while it runs.</p></li>
       <li><h3>A page on your phone</h3><p>An app can bring its own page to the phone app: Diagnostics lists and clears fault codes there.</p></li>
       <li><h3>Seven languages</h3><p>English, French, German, Italian, Spanish, Chinese and Japanese.</p></li>
-      <li><h3>Your car's look</h3><p>BMW, MINI and Supra themes on the car's screen, after each make's own iDrive. The phone app follows the car.</p></li>
+      <li><h3>Your car's look</h3><p>BMW, MINI and Supra themes on the car's screen, after each make's own iDrive. Your apps as icons or a list, in your order.</p></li>
     </ul>
     <figure class="switch" data-slides="5000">
       <div class="switch-stage">
         <picture class="slide is-on" data-slide="bmw">
           <img src="assets/theme-bmw.webp" width="1800" height="675" loading="lazy"
-               alt="BMW theme: the phone app in blue beside the car's screen, its selected row a red tile">
+               alt="BMW theme: the phone app in blue beside the car's screen, its apps as icons, the selected one a red tile">
         </picture>
         <picture class="slide" data-slide="mini">
           <img src="assets/theme-mini.webp" width="1800" height="675" loading="lazy"
-               alt="MINI theme: the phone app and the car's screen in blue, with the round display's rings">
+               alt="MINI theme: the phone app and the car's screen in blue, the app icons over the round display's rings">
         </picture>
         <picture class="slide" data-slide="supra">
           <img src="assets/theme-supra.webp" width="1800" height="675" loading="lazy"
-               alt="Supra theme: the phone app and the car's screen with an orange-red glow line">
+               alt="Supra theme: the phone app and the car's screen with an orange-red glow line, the selected app icon in orange">
         </picture>
       </div>
       <figcaption>
@@ -330,7 +336,7 @@
           <button type="button" data-show="mini" aria-pressed="false">MINI</button>
           <button type="button" data-show="supra" aria-pressed="false">Supra</button>
         </span>
-        <span>The phone app beside the car's screen, in each theme.</span>
+        <span>The phone app beside the car's screen, in each theme: the phone follows the car.</span>
       </figcaption>
     </figure>
   </section>

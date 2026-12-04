@@ -3,14 +3,15 @@
 """The landing page's phone-beside-car images, composed from the two repositories' captures.
 
     python3 -I tools/phone_car.py themes <phone folder> <car folder>
-    python3 -I tools/phone_car.py install <mobile-install.webp> <manager-install.gif>
+    python3 -I tools/phone_car.py install <mobile-install.webp> <car folder>/install.webp
 
 themes   site/assets/theme-{bmw,mini,supra}.webp from <phone folder>/theme-<name>.png (the phone
-         app's `scripts/capture_screens.py --themes`) and <car folder>/<name>-settings.png (the
-         manager's simulator with NBT_THEME=<name>, a 1280x480 still of Settings).
-install  site/assets/phone-install.webp and its still from the two repositories' install clips
-         (`docs/assets/`), each warped in time so that both show the same moment. After a new
-         recording, set PHONE and CAR again: --sheet <png> lays a clip out over time.
+         app's `scripts/capture_screens.py --themes`) and <car folder>/<name>-apps.png (the
+         manager's `tools/capture_ui.py --site`: its menu, the catalog's apps, in that theme).
+install  site/assets/phone-install.webp and its still from the phone app's install clip
+         (`docs/assets/`) and the manager's (`tools/capture_ui.py --site`), each warped in time
+         so that both show the same moment. After a new recording, set PHONE and CAR again:
+         --sheet <png> lays a clip out over time.
 
 Needs Pillow.
 """
@@ -27,7 +28,7 @@ BACKGROUND = (10, 13, 18)
 # (two cuts in its recording).
 PHONE = [(0, 2.2), (1.6, 3.8), (2.3, 4.5), (4.9, 7.0), (9.0, 9.2), (9.3, 9.5), (10.7, 10.9), (10.701, 14.8),
          (11.7, 15.8), (11.701, 18.3), (13.5, 20.1)]
-CAR = [(0, 0.0), (2.3, 1.25), (2.4, 1.35), (4.9, 3.9), (9.0, 8.0), (10.7, 9.7), (13.5, 11.0)]
+CAR = [(0, 0.0), (2.3, 1.5), (2.4, 1.6), (4.9, 3.7), (9.0, 7.7), (10.7, 9.4), (13.5, 10.9)]
 STILL_AT = 10.4
 
 
@@ -36,7 +37,7 @@ def themes(phone, car):
     for theme in ('bmw', 'mini', 'supra'):
         shot = Image.open(phone / f'theme-{theme}.png').convert('RGBA')
         shot = shot.resize((shot.width * phone_h // shot.height, phone_h), Image.LANCZOS)
-        screen = Image.open(car / f'{theme}-settings.png').convert('RGB').resize(car_size, Image.LANCZOS)
+        screen = Image.open(car / f'{theme}-apps.png').convert('RGB').resize(car_size, Image.LANCZOS)
         slide = Image.new('RGB', (width, height), BACKGROUND)
         slide.paste(shot, (111, (height - phone_h) // 2), shot)
         slide.paste(screen, (474, (height - car_size[1]) // 2))

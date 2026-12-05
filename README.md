@@ -66,3 +66,11 @@ The catalog also lists phone installer action cores in `installerCore`, separate
 from applications. `tools/installer_cores.py` verifies `.nbtc` files from the
 installer repository with `keys/installer-core-public.pem`, then retains the
 newest stable and newer beta versions for each native interface version.
+
+App-owned icons use `iconSource: "release/icon.png"` in `apps.json`. The catalog
+builder fetches that path directly from the application's release tag, writes a
+content-addressed PNG beside the catalog, and publishes `icon` and `iconSha256`
+on each release and the application. Rendering copies these PNGs into `icons/`.
+The website does not extract artwork from `.nbt` packages. Historical releases
+without that repository path keep the fallback artwork. Phones use per-release
+artwork to avoid showing another version's icon.

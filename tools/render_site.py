@@ -15,7 +15,7 @@ HOOKS = ('id="app-grid"', 'id="manager-release"', 'id="catalog-generated"', 'src
 VERSIONED = (("apps.js", 'src="{}"'), ("style.css", 'href="{}"'))
 
 
-def render(catalog, site, output):
+def render(catalog, site, output, icons=None):
     page = (site / "index.html").read_text(encoding="utf-8")
     for hook in HOOKS:
         if hook not in page:
@@ -25,6 +25,8 @@ def render(catalog, site, output):
     if output.exists():
         shutil.rmtree(output)
     shutil.copytree(site, output, ignore=shutil.ignore_patterns("*.license"))
+    if icons and icons.is_dir():
+        shutil.copytree(icons, output / "icons", dirs_exist_ok=True)
     for page in output.glob("*.html"):
         text = page.read_text(encoding="utf-8")
         for name, attribute in VERSIONED:
@@ -41,7 +43,7 @@ def main():
     parser.add_argument("--site", default="site", type=Path)
     parser.add_argument("--output", required=True, type=Path)
     args = parser.parse_args()
-    render(json.loads(args.catalog.read_text(encoding="utf-8")), args.site, args.output)
+    render(json.loads(args.catalog.read_text(encoding="utf-8")), args.site, args.output, args.catalog.parent / "icons")
 
 
 if __name__ == "__main__":

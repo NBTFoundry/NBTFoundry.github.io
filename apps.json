@@ -1,5 +1,8 @@
 {
- "installer": { "repo": "NBTFoundry/installer", "withdrawn": [] },
+ "installer": {
+  "repo": "NBTFoundry/installer",
+  "withdrawn": []
+ },
  "crashIntake": "https://crashbgwqr3ey-intake.functions.fnc.fr-par.scw.cloud",
  "phone": {
   "version": "0.6.2",
@@ -31,7 +34,8 @@
    "icon": "icons/android-auto.svg",
    "cover": "screens/android-auto.webp",
    "guide": "android-auto.html",
-   "featured": true
+   "featured": true,
+   "iconSource": "release/icon.png"
   },
   {
    "id": "gauges",
@@ -43,7 +47,8 @@
    "category": "tool",
    "icon": "icons/gauges.svg",
    "cover": "screens/gauges.webp",
-   "featured": true
+   "featured": true,
+   "iconSource": "release/icon.png"
   },
   {
    "id": "diagnostics",
@@ -53,7 +58,8 @@
    "summary": "Read and clear the fault codes of the car's main control units, on the iDrive screen or the phone.",
    "license": "MPL-2.0",
    "category": "tool",
-   "icon": "icons/diagnostics.svg"
+   "icon": "icons/diagnostics.svg",
+   "iconSource": "release/icon.png"
   },
   {
    "id": "doom",
@@ -70,7 +76,8 @@
     "1.0.20",
     "1.0.21",
     "1.0.28"
-   ]
+   ],
+   "iconSource": "release/icon.png"
   },
   {
    "id": "snes9x",
@@ -80,7 +87,8 @@
    "summary": "Super Nintendo games you own, from the phone or a USB stick.",
    "license": "MPL-2.0; Snes9x non-commercial",
    "category": "emulator",
-   "icon": "icons/snes9x.svg"
+   "icon": "icons/snes9x.svg",
+   "iconSource": "release/icon.png"
   },
   {
    "id": "fbneo",
@@ -90,7 +98,8 @@
    "summary": "Arcade games from zipped romsets.",
    "license": "MPL-2.0; FinalBurn Neo non-commercial",
    "category": "emulator",
-   "icon": "icons/fbneo.svg"
+   "icon": "icons/fbneo.svg",
+   "iconSource": "release/icon.png"
   },
   {
    "id": "pcsx",
@@ -100,7 +109,8 @@
    "summary": "PlayStation games you own, from a USB stick.",
    "license": "GPL-2.0-or-later",
    "category": "emulator",
-   "icon": "icons/pcsx.svg"
+   "icon": "icons/pcsx.svg",
+   "iconSource": "release/icon.png"
   },
   {
    "id": "picodrive",
@@ -110,7 +120,8 @@
    "summary": "Mega Drive, Mega-CD, 32X and Master System games you own.",
    "license": "MPL-2.0; PicoDrive non-commercial",
    "category": "emulator",
-   "icon": "icons/picodrive.svg"
+   "icon": "icons/picodrive.svg",
+   "iconSource": "release/icon.png"
   }
  ]
 }

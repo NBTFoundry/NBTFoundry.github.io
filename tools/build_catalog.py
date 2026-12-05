@@ -20,6 +20,7 @@ import urllib.request
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import catalog_icons
 import nbt_files
 import installer_cores  # noqa: E402
 import play_build  # noqa: E402
@@ -62,6 +63,8 @@ def load_allowlist(path):
                 fail(f"{app}: {field} must be 1 to {limit} characters")
         if entry.get("icon") is not None and not (isinstance(entry["icon"], str) and ICON.fullmatch(entry["icon"])):
             fail(f"{app}: icon must be icons/<name>.png|svg|webp")
+        if entry.get("iconSource") is not None and not (isinstance(entry["iconSource"], str) and catalog_icons.SOURCE.fullmatch(entry["iconSource"])):
+            fail(f"{app}: iconSource must be release/<name>.png")
         if entry.get("cover") is not None and not (isinstance(entry["cover"], str) and COVER.fullmatch(entry["cover"])):
             fail(f"{app}: cover must be screens/<name>.png|webp")
         if entry.get("guide") is not None and not (isinstance(entry["guide"], str) and GUIDE.fullmatch(entry["guide"])):
@@ -74,7 +77,7 @@ def load_allowlist(path):
         withdrawn = entry.get("withdrawn", [])
         if not isinstance(withdrawn, list) or not all(isinstance(v, str) for v in withdrawn):
             fail(f"{app}: withdrawn must list versions")
-        unknown = set(entry) - {"id", "repo", "icon", "cover", "guide", "title", "featured", "withdrawn", *TEXT_LIMITS}
+        unknown = set(entry) - {"id", "repo", "icon", "iconSource", "cover", "guide", "title", "featured", "withdrawn", *TEXT_LIMITS}
         if unknown:
             fail(f"{app}: unknown fields {sorted(unknown)}")
     return entries
@@ -312,7 +315,7 @@ def verify_release(entry, release, keys, cached, work):
     return record
 
 
-def catalog_entry(entry, keys, token, cached, work, log):
+def catalog_entry(entry, keys, token, cached, work, log, icons=None):
     """The application's newest verified releases, newest first, at most KEEP: the stable ones,
     and the pre-releases newer than the newest stable one (the phone can go back to any). The
     newest stable release stays however many pre-releases came after it: betas are the phone's
@@ -333,13 +336,25 @@ def catalog_entry(entry, keys, token, cached, work, log):
             log(f"::warning::{entry['repo']} {release['tag_name']}: left out ({error})")
             continue
         if record is not None:
+            # Keep artwork matched to the release ref even when package verification was cached.
+            record.pop("icon", None)
+            record.pop("iconSha256", None)
+            try:
+                artwork = catalog_icons.copy(entry, release, icons, request, token)
+                if artwork:
+                    record.update(artwork)
+            except (OSError, ValueError) as error:
+                log(f"::warning::{entry['repo']} {release['tag_name']}: icon unavailable ({error})")
             chosen.append(record)
     while len(chosen) > KEEP:
         del chosen[max(i for i, r in enumerate(chosen) if r["prerelease"])]
     stable = [int(r["sequence"]) for r in chosen if not r["prerelease"]]
     chosen = [r for r in chosen if not r["prerelease"] or not stable or int(r["sequence"]) > max(stable)]
     out = {k: entry[k] for k in ("id", "name", "summary", "repo", "license", "category")}
-    out["icon"] = entry.get("icon")
+    artwork = next((r for r in chosen if r.get("icon")), {})
+    out["icon"] = artwork.get("icon", entry.get("icon"))
+    if artwork:
+        out["iconSha256"] = artwork["iconSha256"]
     # For the landing page; the phone app ignores them.
     out["title"] = entry.get("title")
     out["cover"] = entry.get("cover")
@@ -349,7 +364,7 @@ def catalog_entry(entry, keys, token, cached, work, log):
     return out
 
 
-def build(apps_path, keys, token, previous=None, log=print, play=None, testflight=None):
+def build(apps_path, keys, token, previous=None, log=print, play=None, testflight=None, icons=None):
     cached = previous_files(previous)
     crash_intake = load_crash_intake(apps_path)
     phone, phone_next = choose_phone(load_phone(apps_path), previous, play, time.time())
@@ -360,7 +375,7 @@ def build(apps_path, keys, token, previous=None, log=print, play=None, testfligh
         cores = installer_cores.catalog(config, token, work, releases, download, log,
                                         (previous or {}).get("installerCore"))
         for entry in load_allowlist(apps_path):
-            apps.append(catalog_entry(entry, Path(keys), token, cached, work, log))
+            apps.append(catalog_entry(entry, Path(keys), token, cached, work, log, icons))
             log(f"{entry['id']}: " + (", ".join(r["version"] for r in apps[-1]["releases"]) or "no release"))
     out = {"schema": SCHEMA, "generated": stamp(time.time()), "apps": apps}
     if config is not None:
@@ -402,7 +417,7 @@ def main():
     testflight, said = testflight_build.lookup()
     print(said)
     catalog = build(args.apps, args.keys, token, load_previous(args.previous, token), play=play,
-                    testflight=testflight)
+                    testflight=testflight, icons=args.output.parent / "icons")
     args.output.parent.mkdir(parents=True, exist_ok=True)
     args.output.write_text(json.dumps(catalog, indent=1, ensure_ascii=True) + "\n", encoding="ascii")
 

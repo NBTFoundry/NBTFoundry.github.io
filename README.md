@@ -31,6 +31,7 @@ Add an entry to `apps.json`:
 | `name`, `summary`, `license`, `category` | Shown as is (`category`: `game`, `emulator`, `tool`, `system`) |
 | `title` | Optional, what the app gives ("PlayStation games"): the card's title, `name` under it |
 | `icon` | Optional, `icons/<name>.svg` (or `.png`, `.webp`) in `site/` |
+| `iconSource` | Optional, `release/<name>.png` in the app source repository; copied for each release |
 | `cover` | Optional, `screens/<name>.webp` (or `.png`) in `site/`, 8:3: a featured card's capture |
 | `guide` | Optional, `<name>.html` in `site/`: the application's page on this site, where its card leads |
 | `featured` | Optional, `true`: a large card before the others, in `apps.json` order |
@@ -71,6 +72,11 @@ App-owned icons use `iconSource: "release/icon.png"` in `apps.json`. The catalog
 builder fetches that path directly from the application's release tag, writes a
 content-addressed PNG beside the catalog, and publishes `icon` and `iconSha256`
 on each release and the application. Rendering copies these PNGs into `icons/`.
+For community apps, keep `repo: "NBTFoundry/community-apps"`: the builder reads
+`apps/<id>.json` at the `<id>-vX.Y.Z` release tag and fetches `iconSource` from
+that entry's author repository and pinned commit. The entry's version must match
+the release. Authors can follow the community
+[app icon guide](https://github.com/NBTFoundry/community-apps/blob/main/docs/app-icons.md).
 The website does not extract artwork from `.nbt` packages. Historical releases
 without that repository path keep the fallback artwork. Phones use per-release
 artwork to avoid showing another version's icon.

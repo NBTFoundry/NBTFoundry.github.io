@@ -32,7 +32,8 @@ class CatalogIconsTest(unittest.TestCase):
             self.assertEqual(seen, ["https://raw.githubusercontent.com/NBTFoundry/nf-gauges/v0.9.0/release/icon.png"])
 
     def test_bad_path_size_and_dimensions(self):
-        for path in ("../icon.png", "release/../icon.png", "https://evil/icon.png"):
+        for path in ("../icon.png", "release/../icon.png", "release/icons/../icon.png",
+                     "release/other/icon.png", "release/icons/nested/icon.png", "https://evil/icon.png"):
             self.assertIsNone(icons.SOURCE.fullmatch(path))
         with tempfile.TemporaryDirectory() as folder:
             for data in (bytes(100), icons.HEADER + bytes(icons.MAX)):
@@ -51,13 +52,14 @@ class CatalogIconsTest(unittest.TestCase):
             return io.BytesIO(json.dumps(source).encode() if accept == "application/json" else data)
 
         with tempfile.TemporaryDirectory() as folder:
-            record = icons.copy(self.community_entry, self.community_release, folder, request)
+            entry = {**self.community_entry, "iconSource": "release/icons/clock.png"}
+            record = icons.copy(entry, self.community_release, folder, request)
             digest = hashlib.sha256(data).hexdigest()
             self.assertEqual(record["iconSha256"], digest)
             self.assertEqual(Path(folder, f"clock-{digest}.png").read_bytes(), data)
         self.assertEqual(seen, [
             "https://raw.githubusercontent.com/NBTFoundry/community-apps/clock-v1.2.3/apps/clock.json",
-            "https://raw.githubusercontent.com/someone/nf-clock/" + "a" * 40 + "/release/icon.png",
+            "https://raw.githubusercontent.com/someone/nf-clock/" + "a" * 40 + "/release/icons/clock.png",
         ])
 
     def test_community_source_is_bounded_and_matches_the_release(self):

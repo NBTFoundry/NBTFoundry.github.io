@@ -7,7 +7,7 @@ import re
 import urllib.error
 import urllib.parse
 
-SOURCE = re.compile(r"release/[A-Za-z0-9_+-][A-Za-z0-9._+-]{0,63}\.png\Z")
+SOURCE = re.compile(r"release/(?:icons/)?[A-Za-z0-9_+-][A-Za-z0-9._+-]{0,63}\.png\Z")
 PATH = re.compile(r"icons/[a-z0-9_-]{1,48}-[0-9a-f]{64}\.png\Z")
 MAX = 128 * 1024
 HEADER = bytes.fromhex("89504e470d0a1a0a0000000d4948445200000100000001000806000000")

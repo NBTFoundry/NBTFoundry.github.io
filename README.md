@@ -31,7 +31,7 @@ Add an entry to `apps.json`:
 | `name`, `summary`, `license`, `category` | Shown as is (`category`: `game`, `emulator`, `tool`, `system`) |
 | `title` | Optional, what the app gives ("PlayStation games"): the card's title, `name` under it |
 | `icon` | Optional, `icons/<name>.svg` (or `.png`, `.webp`) in `site/` |
-| `iconSource` | Optional, `release/<name>.png` in the app source repository; copied for each release |
+| `iconSource` | Optional, `release/<name>.png` or `release/icons/<name>.png` in the app source repository; copied for each release |
 | `cover` | Optional, `screens/<name>.webp` (or `.png`) in `site/`, 8:3: a featured card's capture |
 | `guide` | Optional, `<name>.html` in `site/`: the application's page on this site, where its card leads |
 | `featured` | Optional, `true`: a large card before the others, in `apps.json` order |
@@ -61,7 +61,8 @@ characters, empty for a page without notes): the phone app shows them as what is
 
 ## Licence
 
-MPL-2.0 ([LICENSE](LICENSE)). The artwork is NBTFoundry's, under MPL-2.0.
+MPL-2.0 ([LICENSE](LICENSE)). NBTFoundry artwork is under MPL-2.0;
+third-party artwork notices are in `site/notices/`.
 
 The catalog also lists phone installer action cores in `installerCore`, separate
 from applications. `tools/installer_cores.py` verifies `.nbtc` files from the
@@ -77,6 +78,7 @@ For community apps, keep `repo: "NBTFoundry/community-apps"`: the builder reads
 that entry's author repository and pinned commit. The entry's version must match
 the release. Authors can follow the community
 [app icon guide](https://github.com/NBTFoundry/community-apps/blob/main/docs/app-icons.md).
-The website does not extract artwork from `.nbt` packages. Historical releases
+Include the relevant copyright and licence notices on the website when listing
+third-party icons; see `site/notices/`. The website does not extract artwork from `.nbt` packages. Historical releases
 without that repository path keep the fallback artwork. Phones use per-release
 artwork to avoid showing another version's icon.

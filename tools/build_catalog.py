@@ -64,7 +64,7 @@ def load_allowlist(path):
         if entry.get("icon") is not None and not (isinstance(entry["icon"], str) and ICON.fullmatch(entry["icon"])):
             fail(f"{app}: icon must be icons/<name>.png|svg|webp")
         if entry.get("iconSource") is not None and not (isinstance(entry["iconSource"], str) and catalog_icons.SOURCE.fullmatch(entry["iconSource"])):
-            fail(f"{app}: iconSource must be release/<name>.png")
+            fail(f"{app}: iconSource must be release/<name>.png or release/icons/<name>.png")
         if entry.get("cover") is not None and not (isinstance(entry["cover"], str) and COVER.fullmatch(entry["cover"])):
             fail(f"{app}: cover must be screens/<name>.png|webp")
         if entry.get("guide") is not None and not (isinstance(entry["guide"], str) and GUIDE.fullmatch(entry["guide"])):

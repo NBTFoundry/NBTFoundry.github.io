@@ -33,7 +33,7 @@
 </header>
 <main class="wrap section prose">
   <h1>Privacy</h1>
-  <p class="lede-left">NBT Manager for Android and iPhone (<code>org.nbtfoundry.manager</code>). Updated December 4, 2026.</p>
+  <p class="lede-left">NBT Manager for Android and iPhone (<code>org.nbtfoundry.manager</code>). Updated December 5, 2026.</p>
 
   <h2>No account, no advertising</h2>
   <p>The app has no account and no advertising. The only data NBTFoundry receives from it is its
@@ -72,7 +72,7 @@
 
   <h2>Kept on your phone</h2>
   <ul>
-    <li>Your paired cars: their names and addresses, and the phone's signing key for each, which stays in
+    <li>Your paired cars: their names, selected USB/Wi-Fi connection and car address or random USB identity, and the phone's signing key for each, which stays in
       the Android Keystore (on iPhone, the Secure Enclave) and never leaves the phone.</li>
     <li>The application packages you downloaded, and your settings.</li>
     <li>Logs and crash reports you read from a car by hand. They leave the phone only when you share
@@ -85,7 +85,7 @@
 
   <h2>Connections</h2>
   <ul>
-    <li><b>Your car</b>, over its own Wi-Fi, when you pair, read, install or change something.</li>
+    <li><b>Your car</b>, over its own Wi-Fi or a USB cable on compatible Android phones and head units, when you pair, read, install or change something. The connection is saved per car; a USB car never joins Wi-Fi.</li>
     <li><b>GitHub</b>, when the app opens, when you check for new versions in Apps or download one, and when you open the installer: the catalog from
       <code>nbtfoundry.github.io</code> and packages and signed installer actions from <code>github.com</code>. GitHub sees your IP
       address, as for any web request (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>).</li>
@@ -112,6 +112,7 @@
 
   <h2>Permissions</h2>
   <ul>
+    <li><b>USB on Android:</b> the system asks before the app uses the car’s accessory connection. USB pairing uses the cable and a Yes/No prompt on the car.</li>
     <li><b>Camera:</b> only to scan the Wi-Fi code on the car's screen. No picture is stored or sent.</li>
     <li><b>Wi-Fi and nearby devices:</b> to join the car's Wi-Fi. On Android 12 and earlier, Android
       requires the location permission for this; the app never reads your location.</li>

@@ -129,7 +129,7 @@
   {
    "id": "fbneo",
    "repo": "NBTFoundry/nf-fbneo",
-   "name": "FinalBurn Neo",
+   "name": "FBNeo",
    "title": "Arcade games",
    "summary": "Arcade games from zipped romsets.",
    "license": "MPL-2.0; FinalBurn Neo non-commercial",
@@ -140,7 +140,7 @@
   {
    "id": "pcsx",
    "repo": "NBTFoundry/nf-pcsx-rearmed",
-   "name": "PCSX ReARMed",
+   "name": "PCSX",
    "title": "PlayStation games",
    "summary": "PlayStation games you own, from a USB stick.",
    "license": "GPL-2.0-or-later",

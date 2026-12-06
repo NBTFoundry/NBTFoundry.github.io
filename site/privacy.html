@@ -33,7 +33,7 @@
 </header>
 <main class="wrap section prose">
   <h1>Privacy</h1>
-  <p class="lede-left">NBT Manager for Android and iPhone (<code>org.nbtfoundry.manager</code>). Updated December 5, 2026.</p>
+  <p class="lede-left">NBT Manager for Android and iPhone (<code>org.nbtfoundry.manager</code>). Updated December 6, 2026.</p>
 
   <h2>No account, no advertising</h2>
   <p>The app has no account and no advertising. The only data NBTFoundry receives from it is its
@@ -79,9 +79,10 @@
       them; scrubbed car crash reports collected automatically are deleted once sent or when you turn
       crash reporting off.</li>
   </ul>
-  <p>On Android, uninstalling the app deletes all of it, and the app is excluded from backups. On iPhone, the
-    keys never leave the phone and are left out of backups, but iOS may keep your paired cars in the Keychain
-    after the app is removed, and the iPhone's backups can include them and the downloaded packages.</p>
+  <p>On Android, uninstalling the app deletes all of it, and the app is excluded from backups. On iPhone,
+    signing keys and paired cars stay on the device, are excluded from backups, and leftover Keychain entries
+    are cleared when the app is reinstalled; downloaded packages and app storage are excluded from backups
+    (earlier test builds may still include downloaded packages in backups until updated).</p>
 
   <h2>Connections</h2>
   <ul>

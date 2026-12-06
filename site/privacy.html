@@ -36,8 +36,9 @@
   <p class="lede-left">NBT Manager for Android and iPhone (<code>org.nbtfoundry.manager</code>). Updated December 6, 2026.</p>
 
   <h2>No account, no advertising</h2>
-  <p>The app has no account and no advertising. The only data NBTFoundry receives from it is its
-    analytics and car crash reports (both below), which one switch each turns off.</p>
+  <p>The app has no account and no advertising. NBTFoundry receives basic app launch counts
+    (app version, platform, OS version and the random installation number below, with no switch),
+    plus analytics and car crash reports, which one switch each turns off.</p>
   <p>On Android, one thing comes from Google: the QR scanner is Google's ML Kit, which sends Google device information
     (manufacturer, model, Android version) for its diagnostics and usage statistics, over HTTPS. Google does
     not pass it on (<a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit's data
@@ -90,9 +91,10 @@
     <li><b>GitHub</b>, when the app opens, when you check for new versions in Apps or download one, and when you open the installer: the catalog from
       <code>nbtfoundry.github.io</code> and packages and signed installer actions from <code>github.com</code>. GitHub sees your IP
       address, as for any web request (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>).</li>
-    <li><b>Expo</b>, when the app looks for an update of itself, which it does by itself when it opens
-      or comes back to the front: the app's version and the random number of this installation, so that Expo can
-      answer with the right update. With analytics on, also what is described above.</li>
+    <li><b>Expo</b>, when the app looks for an update of itself (when it opens or comes back to the front)
+      and once on a cold start for basic launch counts: the app's version, platform, Android or iOS
+      version and the random number of this installation, with no switch. With analytics on, also what is
+      described above.</li>
     <li><b>Google</b>, after you use the QR scanner on Android: ML Kit's device information, above.</li>
     <li><b>Google Play</b>, on Android, when the app opens or comes back to the front: the app asks the Play Store
       app on your phone whether Google Play has a newer version of it for you. The Play Store answers from what it

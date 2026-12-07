@@ -4,17 +4,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Become a beta tester · NBT Manager</title>
-<meta name="description" content="Test NBT Manager before everyone else: join the phone app's test on Google Play or, for iPhone, on TestFlight, open to anyone, get beta releases first and report from your car.">
+<title data-i18n="beta.meta.title">Become a beta tester · NBT Manager</title>
+<meta name="description" data-i18n-content="beta.meta.description" content="Test NBT Manager before everyone else: join the phone app's test on Google Play or, for iPhone, on TestFlight, open to anyone, get beta releases first and report from your car.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://nbtfoundry.github.io/beta.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Become an NBT Manager beta tester">
-<meta property="og:description" content="Three steps on Google Play or TestFlight, open to anyone. New versions first, for BMW, MINI and the Toyota GR Supra.">
+<meta property="og:title" data-i18n-content="beta.og.title" content="Become an NBT Manager beta tester">
+<meta property="og:description" data-i18n-content="beta.og.description" content="Three steps on Google Play or TestFlight, open to anyone. New versions first, for BMW, MINI and the Toyota GR Supra.">
 <meta property="og:image" content="https://nbtfoundry.github.io/assets/share.png">
 <link rel="icon" href="assets/mark-light.svg" media="(prefers-color-scheme: light)">
 <link rel="icon" href="assets/mark-dark.svg" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="style.css">
+<script src="lang.js" defer></script>
 </head>
 <body>
 <header class="bar">
@@ -25,23 +26,26 @@
         <img src="assets/logo-light.svg" alt="NBTFoundry" height="32">
       </picture>
     </a>
-    <nav><a href="./#apps">Apps</a><a href="./#guides">Guides</a><a href="https://github.com/NBTFoundry">GitHub</a></nav>
+    <div class="bar-end">
+      <nav><a href="./#apps" data-i18n="common.nav.apps">Apps</a><a href="./#guides" data-i18n="common.nav.guides">Guides</a><a href="https://github.com/NBTFoundry" data-i18n="common.nav.github">GitHub</a></nav>
+      <!-- lang-picker -->
+    </div>
   </div>
 </header>
 <main class="wrap section prose">
-  <p class="eyebrow">Beta testing · Android and iPhone</p>
-  <h1>Become a beta tester</h1>
-  <p class="lede-left">Get new versions first and tell us how they run in your car. Anyone can join: on
+  <p class="eyebrow" data-i18n="beta.eyebrow">Beta testing · Android and iPhone</p>
+  <h1 data-i18n="index.beta.title">Become a beta tester</h1>
+  <p class="lede-left" data-i18n="beta.lede">Get new versions first and tell us how they run in your car. Anyone can join: on
     Android with the Google account your phone uses for Play, on iPhone through Apple's TestFlight.</p>
 
   <ul class="perks">
-    <li><b>New versions first</b><span>NBT Manager and app betas, as soon as they are out.</span></li>
-    <li><b>Easy to go back</b><span>Older versions stay one tap away; a bad update rolls back by itself.</span></li>
-    <li><b>Opens the app to everyone</b><span>Google Play and the App Store come after the tests: every tester counts.</span></li>
+    <li><b data-i18n="index.beta.perk1Title">New versions first</b><span data-i18n="beta.perks.p1Body">NBT Manager and app betas, as soon as they are out.</span></li>
+    <li><b data-i18n="index.beta.perk2Title">Easy to go back</b><span data-i18n="beta.perks.p2Body">Older versions stay one tap away; a bad update rolls back by itself.</span></li>
+    <li><b data-i18n="beta.perks.p3Title">Opens the app to everyone</b><span data-i18n="beta.perks.p3Body">Google Play and the App Store come after the tests: every tester counts.</span></li>
   </ul>
 
-  <h2 id="join">Join the test</h2>
-  <div class="join-tabs" role="group" aria-label="Your phone" hidden>
+  <h2 id="join" data-i18n="common.strip.go">Join the test</h2>
+  <div class="join-tabs" role="group" data-i18n-aria-label="beta.join.tabsAria" aria-label="Your phone" hidden>
     <button type="button" class="is-on" data-show="android" aria-pressed="true">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5a8 8 0 0 1 16 0zM7.3 10.6 5.6 7.9M16.7 10.6l1.7-2.7"/><path class="eye" d="M9.2 14.2h.01M14.8 14.2h.01"/></svg>
       <span><b>Android</b><span>Google Play</span></span>
@@ -55,114 +59,114 @@
   <div class="tab-panel" id="android">
     <ol class="steps">
       <li>
-        <h3>Join the group</h3>
-        <p>Open the testers' group and press <b>Join group</b>. Play lets its members in.</p>
-        <a class="button" href="https://groups.google.com/g/nbtfoundry-testers">Open the group</a>
+        <h3 data-i18n="beta.android.s1Title">Join the group</h3>
+        <p data-i18n-html="beta.android.s1Body">Open the testers' group and press <b>Join group</b>. Play lets its members in.</p>
+        <a class="button" href="https://groups.google.com/g/nbtfoundry-testers" data-i18n="beta.android.s1Btn">Open the group</a>
       </li>
       <li>
-        <h3>Become a tester</h3>
-        <p>Open the test's page and press <b>Become a tester</b>. If it says the app is unavailable, wait a few
+        <h3 data-i18n="beta.android.s2Title">Become a tester</h3>
+        <p data-i18n-html="beta.android.s2Body">Open the test's page and press <b>Become a tester</b>. If it says the app is unavailable, wait a few
           minutes after joining.</p>
-        <a class="button" href="https://play.google.com/apps/testing/org.nbtfoundry.manager">Open the test's page</a>
+        <a class="button" href="https://play.google.com/apps/testing/org.nbtfoundry.manager" data-i18n="beta.android.s2Btn">Open the test's page</a>
       </li>
       <li>
-        <h3>Install</h3>
-        <p>Install NBT Manager from Google Play. Updates come from Play too.</p>
-        <a class="button primary" href="https://play.google.com/store/apps/details?id=org.nbtfoundry.manager">Get it on Google Play</a>
+        <h3 data-i18n="beta.android.s3Title">Install</h3>
+        <p data-i18n="beta.android.s3Body">Install NBT Manager from Google Play. Updates come from Play too.</p>
+        <a class="button primary" href="https://play.google.com/store/apps/details?id=org.nbtfoundry.manager" data-i18n="beta.android.s3Btn">Get it on Google Play</a>
       </li>
       <li>
-        <h3>Join Discord (optional)</h3>
-        <p>Ask questions and share beta feedback with the community.</p>
-        <a class="button" href="https://discord.gg/tYKTaZn9wB">Join the NBTFoundry Discord</a>
+        <h3 data-i18n="beta.discord.title">Join Discord (optional)</h3>
+        <p data-i18n="beta.discord.body">Ask questions and share beta feedback with the community.</p>
+        <a class="button" href="https://discord.gg/tYKTaZn9wB" data-i18n="beta.discord.btn">Join the NBTFoundry Discord</a>
       </li>
     </ol>
     <ul>
-      <li><b>Had the app from a test kit or built from source?</b> Uninstall it first, then pair your cars again:
+      <li data-i18n-html="beta.android.li1"><b>Had the app from a test kit or built from source?</b> Uninstall it first, then pair your cars again:
         Play's copy is signed with another key.</li>
-      <li><b>Play says "Check your internet connection" or "Something went wrong", or the install fails:</b> Play
+      <li data-i18n-html="beta.android.li2"><b>Play says "Check your internet connection" or "Something went wrong", or the install fails:</b> Play
         has not caught up with your tester status yet. Try again in a few hours: it clears by itself.</li>
-      <li><b>Still nothing?</b> Play must use the account that joined the group: check the avatar at the top right
+      <li data-i18n-html="beta.android.li3"><b>Still nothing?</b> Play must use the account that joined the group: check the avatar at the top right
         of Play.</li>
-      <li><b>"Can't install":</b> a copy from a test kit may remain in a work profile, Private space or Secure
+      <li data-i18n-html="beta.android.li4"><b>"Can't install":</b> a copy from a test kit may remain in a work profile, Private space or Secure
         Folder. Uninstall it there too.</li>
-      <li><b>To leave,</b> open the test's page again and press <b>Leave the program</b>.</li>
+      <li data-i18n-html="beta.android.li5"><b>To leave,</b> open the test's page again and press <b>Leave the program</b>.</li>
     </ul>
   </div>
 
   <div class="tab-panel" id="iphone">
     <ol class="steps">
       <li>
-        <h3>Get TestFlight</h3>
-        <p>Apple's app for testing apps, free on the App Store. It needs iOS 16.4 or later.</p>
-        <a class="button" href="https://apps.apple.com/app/testflight/id899247664">TestFlight on the App Store</a>
+        <h3 data-i18n="beta.iphone.s1Title">Get TestFlight</h3>
+        <p data-i18n="beta.iphone.s1Body">Apple's app for testing apps, free on the App Store. It needs iOS 16.4 or later.</p>
+        <a class="button" href="https://apps.apple.com/app/testflight/id899247664" data-i18n="beta.iphone.s1Btn">TestFlight on the App Store</a>
       </li>
       <li>
-        <h3>Accept the invitation</h3>
-        <p>Open the invitation on the iPhone, then press <b>Accept</b> in TestFlight.</p>
-        <a class="button primary" href="https://testflight.apple.com/join/qFBAC9W4">Open the invitation</a>
+        <h3 data-i18n="beta.iphone.s2Title">Accept the invitation</h3>
+        <p data-i18n-html="beta.iphone.s2Body">Open the invitation on the iPhone, then press <b>Accept</b> in TestFlight.</p>
+        <a class="button primary" href="https://testflight.apple.com/join/qFBAC9W4" data-i18n="beta.iphone.s2Btn">Open the invitation</a>
       </li>
       <li>
-        <h3>Install</h3>
-        <p>Press <b>Install</b> in TestFlight. Updates come from TestFlight too.</p>
+        <h3 data-i18n="beta.android.s3Title">Install</h3>
+        <p data-i18n-html="beta.iphone.s3Body">Press <b>Install</b> in TestFlight. Updates come from TestFlight too.</p>
       </li>
       <li>
-        <h3>Join Discord (optional)</h3>
-        <p>Ask questions and share beta feedback with the community.</p>
-        <a class="button" href="https://discord.gg/tYKTaZn9wB">Join the NBTFoundry Discord</a>
+        <h3 data-i18n="beta.discord.title">Join Discord (optional)</h3>
+        <p data-i18n="beta.discord.body">Ask questions and share beta feedback with the community.</p>
+        <a class="button" href="https://discord.gg/tYKTaZn9wB" data-i18n="beta.discord.btn">Join the NBTFoundry Discord</a>
       </li>
     </ol>
     <ul>
-      <li><b>NBT Manager's first install needs a computer:</b> the
+      <li data-i18n-html="beta.iphone.li1"><b>NBT Manager's first install needs a computer:</b> the
         <a href="https://github.com/NBTFoundry/installer/releases">desktop installer</a> and an ENET cable. The
         iPhone does everything after that.</li>
-      <li><b>Wireless CarPlay at the same time</b> is not tried yet: tell us how it goes.</li>
-      <li><b>Feedback:</b> TestFlight's <b>Send Beta Feedback</b>, or a screenshot shared to TestFlight, reaches
+      <li data-i18n-html="beta.iphone.li2"><b>Wireless CarPlay at the same time</b> is not tried yet: tell us how it goes.</li>
+      <li data-i18n-html="beta.iphone.li3"><b>Feedback:</b> TestFlight's <b>Send Beta Feedback</b>, or a screenshot shared to TestFlight, reaches
         us too.</li>
-      <li><b>To leave,</b> press <b>Stop Testing</b> on NBT Manager's page in TestFlight.</li>
+      <li data-i18n-html="beta.iphone.li4"><b>To leave,</b> press <b>Stop Testing</b> on NBT Manager's page in TestFlight.</li>
     </ul>
   </div>
   <script src="beta.js"></script>
 
-  <h2 id="releases">Get beta releases</h2>
+  <h2 id="releases" data-i18n="beta.releases.title">Get beta releases</h2>
   <ul>
-    <li><b>Turn them on:</b> in the phone app, <b>More › Settings › Beta releases</b>. New NBT Manager and app
+    <li data-i18n-html="beta.releases.li1"><b>Turn them on:</b> in the phone app, <b>More › Settings › Beta releases</b>. New NBT Manager and app
       versions then show in <b>Apps</b>, marked <span class="chip beta">Beta</span>.</li>
-    <li><b>From a computer:</b> the <a href="https://github.com/NBTFoundry/installer/releases">desktop
+    <li data-i18n-html="beta.releases.li2"><b>From a computer:</b> the <a href="https://github.com/NBTFoundry/installer/releases">desktop
       installer</a> installs the newest NBT Manager, betas included, while <b>Beta releases</b> is ticked.</li>
-    <li><b>Go back:</b> an app's <b>Versions</b> installs an older release and keeps its data. NBT Manager only
+    <li data-i18n-html="beta.releases.li3"><b>Go back:</b> an app's <b>Versions</b> installs an older release and keeps its data. NBT Manager only
       moves forward.</li>
-    <li><b>Betas can break.</b> A new version must start and stay healthy on the car, or the previous one comes
+    <li data-i18n-html="beta.releases.li4"><b>Betas can break.</b> A new version must start and stay healthy on the car, or the previous one comes
       back.</li>
   </ul>
 
-  <h2 id="report">Tell us what you find</h2>
+  <h2 id="report" data-i18n="beta.report.title">Tell us what you find</h2>
   <ul>
-    <li><b>Check your car:</b> <b>Car › Self test</b> runs NBT Manager's checks; press <b>Share</b> to send the
+    <li data-i18n-html="beta.report.li1"><b>Check your car:</b> <b>Car › Self test</b> runs NBT Manager's checks; press <b>Share</b> to send the
       result. <b>Car › Logs</b> collects the car's logs in one file.</li>
-    <li><b>Crashes</b> reach us by themselves, without personal data, while <b>Send crash reports from the car</b>
+    <li data-i18n-html="beta.report.li2"><b>Crashes</b> reach us by themselves, without personal data, while <b>Send crash reports from the car</b>
       is on (<a href="privacy.html#crash">what they keep</a>).</li>
-    <li><b>Something wrong?</b> Open an issue for the
+    <li data-i18n-html="beta.report.li3"><b>Something wrong?</b> Open an issue for the
       <a href="https://github.com/NBTFoundry/mobile-app/issues">phone app</a> or
       <a href="https://github.com/NBTFoundry/manager/issues">NBT Manager</a>.</li>
-    <li><b>Works on your car?</b> Say so in the
+    <li data-i18n-html="beta.report.li4"><b>Works on your car?</b> Say so in the
       <a href="https://github.com/orgs/NBTFoundry/discussions/2">compatibility reports</a>, with the model and
       year. Supra owners: <a href="https://github.com/orgs/NBTFoundry/discussions/1">help us test</a>.</li>
   </ul>
 
-  <h2>Good to know</h2>
+  <h2 data-i18n="beta.goodToKnow.title">Good to know</h2>
   <ul>
-    <li><b>New here?</b> Follow the <a href="install.html">install guide</a> to set up the car and pair the phone.</li>
-    <li><b>Changing a head unit's software is at your own risk:</b> <a href="./#warning">read the warning</a>.</li>
-    <li><b>Privacy:</b> <a href="privacy.html">what the app keeps and sends</a>.</li>
+    <li data-i18n-html="beta.goodToKnow.li1"><b>New here?</b> Follow the <a href="install.html">install guide</a> to set up the car and pair the phone.</li>
+    <li data-i18n-html="beta.goodToKnow.li2"><b>Changing a head unit's software is at your own risk:</b> <a href="./#warning">read the warning</a>.</li>
+    <li data-i18n-html="beta.goodToKnow.li3"><b>Privacy:</b> <a href="privacy.html">what the app keeps and sends</a>.</li>
   </ul>
 </main>
 <footer class="wrap footer">
-  <p>Android and Google Play are trademarks of Google LLC. Apple, the Apple logo, iPhone, App Store and TestFlight are
+  <p data-i18n="beta.footer.trademarks">Android and Google Play are trademarks of Google LLC. Apple, the Apple logo, iPhone, App Store and TestFlight are
     trademarks of Apple Inc. The Android robot is reproduced or modified from work created and shared by Google and used
     according to terms described in the Creative Commons 3.0 Attribution License.</p>
-  <p>MPL-2.0 · <a href="./">NBTFoundry</a> · <a href="install.html">Install</a> ·
-    <a href="compatibility.html">Compatibility</a> · <a href="privacy.html">Privacy</a> ·
-    <a href="https://discord.gg/tYKTaZn9wB">Discord</a></p>
+  <p>MPL-2.0 · <a href="./" data-i18n="common.footer.nbtfoundry">NBTFoundry</a> · <a href="install.html" data-i18n="common.footer.install">Install</a> ·
+    <a href="compatibility.html" data-i18n="common.footer.compatibility">Compatibility</a> · <a href="privacy.html" data-i18n="common.footer.privacy">Privacy</a> ·
+    <a href="https://discord.gg/tYKTaZn9wB" data-i18n="common.footer.discord">Discord</a></p>
 </footer>
 </body>
 </html>

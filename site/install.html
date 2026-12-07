@@ -4,25 +4,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Install apps on a BMW NBT Evo (iDrive 6), step by step · NBTFoundry</title>
-<meta name="description" content="How to install NBT Manager and apps on a BMW NBT Evo (iDrive 6) head unit: an ENET cable, the desktop installer, SSH enabled for you, then everything from your phone. No command line.">
+<title data-i18n="install.meta.title">Install apps on a BMW NBT Evo (iDrive 6), step by step · NBTFoundry</title>
+<meta name="description" data-i18n-content="install.meta.description" content="How to install NBT Manager and apps on a BMW NBT Evo (iDrive 6) head unit: an ENET cable, the desktop installer, SSH enabled for you, then everything from your phone. No command line.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://nbtfoundry.github.io/install.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Install apps on a BMW NBT Evo (iDrive 6), step by step">
-<meta property="og:description" content="One cable install, then apps, updates and settings from your phone. No command line.">
+<meta property="og:title" data-i18n-content="install.og.title" content="Install apps on a BMW NBT Evo (iDrive 6), step by step">
+<meta property="og:description" data-i18n-content="install.og.description" content="One cable install, then apps, updates and settings from your phone. No command line.">
 <meta property="og:image" content="https://nbtfoundry.github.io/assets/share.png">
 <link rel="icon" href="assets/mark-light.svg" media="(prefers-color-scheme: light)">
 <link rel="icon" href="assets/mark-dark.svg" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="style.css">
+<script src="lang.js" defer></script>
 </head>
 <body>
 <a class="strip" href="beta.html">
   <span class="wrap strip-inner">
-    <span class="strip-tag">Beta</span>
-    <span class="strip-text"><b>Testers wanted</b><span class="strip-more">: the phone app is in testing, open to
+    <span class="strip-tag" data-i18n="common.strip.tag">Beta</span>
+    <span class="strip-text" data-i18n-html="common.strip.text"><b>Testers wanted</b><span class="strip-more">: the phone app is in testing, open to
       anyone</span></span>
-    <span class="strip-go">Join the test</span>
+    <span class="strip-go" data-i18n="common.strip.go">Join the test</span>
   </span>
 </a>
 <header class="bar">
@@ -33,108 +34,111 @@
         <img src="assets/logo-light.svg" alt="NBTFoundry" height="32">
       </picture>
     </a>
-    <nav><a href="./#apps">Apps</a><a href="./#guides">Guides</a><a href="https://github.com/NBTFoundry">GitHub</a></nav>
+    <div class="bar-end">
+      <nav><a href="./#apps" data-i18n="common.nav.apps">Apps</a><a href="./#guides" data-i18n="common.nav.guides">Guides</a><a href="https://github.com/NBTFoundry" data-i18n="common.nav.github">GitHub</a></nav>
+      <!-- lang-picker -->
+    </div>
   </div>
 </header>
 <main class="wrap section prose">
-  <p class="eyebrow">Guide</p>
-  <h1>Install apps on a BMW NBT Evo, step by step</h1>
-  <p class="lede-left">One cable install with a computer, then apps, updates and settings from your phone,
+  <p class="eyebrow" data-i18n="common.eyebrow.guide">Guide</p>
+  <h1 data-i18n="install.title">Install apps on a BMW NBT Evo, step by step</h1>
+  <p class="lede-left" data-i18n="install.lede">One cable install with a computer, then apps, updates and settings from your phone,
     Android or iPhone. No command line, no SSH client, no files to copy by hand.</p>
 
-  <h2>What you need</h2>
+  <h2 data-i18n="install.need.title">What you need</h2>
   <ul>
-    <li><b>A car with NBT Evo and iDrive 6:</b> the home screen shows large tiles side by side.
+    <li data-i18n-html="install.need.li1"><b>A car with NBT Evo and iDrive 6:</b> the home screen shows large tiles side by side.
       <a href="compatibility.html">Check your car</a>. The Toyota GR Supra (A90) has the same head unit and
       <a href="https://github.com/orgs/NBTFoundry/discussions/1">works too</a>, once its head unit is coded for
       apps (<a href="#coding">below</a>).</li>
-    <li><b>An ENET cable</b> (OBD to Ethernet, about 15 to 25 €). To do it from an Android phone instead: a
+    <li data-i18n-html="install.need.li2"><b>An ENET cable</b> (OBD to Ethernet, about 15 to 25 €). To do it from an Android phone instead: a
       Wi-Fi ENET adapter, or the cable on a USB Ethernet adapter (phone app 0.4.0 and later).</li>
-    <li><b>A computer, once:</b> Windows, macOS or Linux, with an internet connection.</li>
-    <li><b>An Android phone or an iPhone</b> with the NBT Manager app.</li>
-    <li><b>A battery charger</b> on the car, recommended: the ignition stays on for a while.</li>
+    <li data-i18n-html="install.need.li3"><b>A computer, once:</b> Windows, macOS or Linux, with an internet connection.</li>
+    <li data-i18n-html="install.need.li4"><b>An Android phone or an iPhone</b> with the NBT Manager app.</li>
+    <li data-i18n-html="install.need.li5"><b>A battery charger</b> on the car, recommended: the ignition stays on for a while.</li>
   </ul>
 
-  <h2 id="prerequisites">The head unit: four checks</h2>
+  <h2 id="prerequisites" data-i18n="install.prereq.title">The head unit: four checks</h2>
   <ul>
-    <li><b>NBT Evo, not the earlier NBT:</b> software build <code>NBTevo_…</code>. The installer reads it on
+    <li data-i18n-html="install.prereq.li1"><b>NBT Evo, not the earlier NBT:</b> software build <code>NBTevo_…</code>. The installer reads it on
       <b>Connect</b> and stops on an earlier NBT (<code>NBT_…</code>).</li>
-    <li><b>iDrive 6:</b> tiles side by side on the home screen (<a href="compatibility.html">check</a>).</li>
-    <li><b>Coded for apps:</b> <code>REMOTE_HMI</code>, <code>A4A</code>, <code>A4A_REMOTE_APPS</code> aktiv.
+    <li data-i18n-html="install.prereq.li2"><b>iDrive 6:</b> tiles side by side on the home screen (<a href="compatibility.html">check</a>).</li>
+    <li data-i18n-html="install.prereq.li3"><b>Coded for apps:</b> <code>REMOTE_HMI</code>, <code>A4A</code>, <code>A4A_REMOTE_APPS</code> aktiv.
       <b>Connect</b> says so, and offers to code it (<a href="#coding">below</a>).</li>
-    <li><b>Wi-Fi Direct, for the phone:</b> most units have it; the earliest software has none. <b>Connect</b>
+    <li data-i18n-html="install.prereq.li4"><b>Wi-Fi Direct, for the phone:</b> most units have it; the earliest software has none. <b>Connect</b>
       says when it is missing: an Android phone then pairs over a USB cable (beta, <a href="#usb">below</a>).</li>
   </ul>
 
-  <h2>1. Connect</h2>
+  <h2 data-i18n="install.step1.title">1. Connect</h2>
   <ul>
-    <li>Park, engine off, ignition on. Wait for iDrive to finish starting.</li>
-    <li>Plug the ENET cable into the OBD socket under the dashboard and into the computer.</li>
-    <li>Download the <a href="https://github.com/NBTFoundry/installer/releases">desktop installer</a> and
+    <li data-i18n="install.step1.li1">Park, engine off, ignition on. Wait for iDrive to finish starting.</li>
+    <li data-i18n="install.step1.li2">Plug the ENET cable into the OBD socket under the dashboard and into the computer.</li>
+    <li data-i18n-html="install.step1.li3">Download the <a href="https://github.com/NBTFoundry/installer/releases">desktop installer</a> and
       press <b>Connect</b>. It downloads the newest NBT Manager (untick <b>Beta releases</b> for stable
       releases only) and finds the head unit on the cable by itself.</li>
   </ul>
 
-  <h2>2. Enable SSH, if asked</h2>
-  <p>Most head units do not accept SSH out of the box. When the connection is refused, the installer offers to
+  <h2 data-i18n="install.step2.title">2. Enable SSH, if asked</h2>
+  <p data-i18n="install.step2.body">Most head units do not accept SSH out of the box. When the connection is refused, the installer offers to
     enable it: it finds the car's gateway and relays an activation service's diagnostic commands to it. This
     needs the computer's internet connection and your agreement; then it connects again. SSH is needed only for
     this first install: afterwards the phone does everything.</p>
 
-  <h2>3. Install NBT Manager</h2>
+  <h2 data-i18n="install.step3.title">3. Install NBT Manager</h2>
   <ul>
-    <li>Press <b>Install</b>. The installer checks the signed release, shows what it will change and asks first.</li>
-    <li>When it asks <b>Restart the head unit?</b>, accept: iDrive restarts, like after switching the car off and on.</li>
-    <li><b>App Manager</b> now appears in the iDrive menu, next to the other apps.</li>
+    <li data-i18n-html="install.step3.li1">Press <b>Install</b>. The installer checks the signed release, shows what it will change and asks first.</li>
+    <li data-i18n-html="install.step3.li2">When it asks <b>Restart the head unit?</b>, accept: iDrive restarts, like after switching the car off and on.</li>
+    <li data-i18n-html="install.step3.li3"><b>App Manager</b> now appears in the iDrive menu, next to the other apps.</li>
   </ul>
 
-  <p id="coding"><b>App Manager does not appear?</b> iDrive loads apps only on a head unit coded for them. Some cars are not, the Supra among them: the install
+  <p id="coding" data-i18n-html="install.coding.intro"><b>App Manager does not appear?</b> iDrive loads apps only on a head unit coded for them. Some cars are not, the Supra among them: the install
     succeeds and nothing shows. On <b>Connect</b>, the installer (0.6.0 and later) says whether the head unit is coded for apps:</p>
   <ul>
-    <li>Not coded: press <b>Code for apps</b>. After asking, it sets <code>REMOTE_HMI</code>, <code>A4A</code> and
+    <li data-i18n-html="install.coding.li1">Not coded: press <b>Code for apps</b>. After asking, it sets <code>REMOTE_HMI</code>, <code>A4A</code> and
       <code>A4A_REMOTE_APPS</code> to <b>aktiv</b> and keeps the values it found: <b>Restore coding</b> puts them back.</li>
-    <li>Restart the head unit when asked. Nothing needs installing again.</li>
-    <li>Or code it yourself with BimmerCode (expert mode) or E-Sys: module <b>HU_NBT</b>, the same three values.</li>
+    <li data-i18n="install.coding.li2">Restart the head unit when asked. Nothing needs installing again.</li>
+    <li data-i18n-html="install.coding.li3">Or code it yourself with BimmerCode (expert mode) or E-Sys: module <b>HU_NBT</b>, the same three values.</li>
   </ul>
-  <p>Coding is at your own risk too.</p>
+  <p data-i18n="install.coding.risk">Coding is at your own risk too.</p>
 
-  <h2>4. Pair your phone</h2>
+  <h2 data-i18n="install.step4.title">4. Pair your phone</h2>
   <ul>
-    <li>In iDrive, open <b>App Manager</b>, then the cog (<b>Settings</b>) › <b>Phone</b> › <b>Pair a phone</b>. The car shows a Wi-Fi code.</li>
-    <li>In the NBT Manager phone app, press <b>Pair a car</b>, scan the code and compare the six digits on both screens.</li>
-    <li id="usb"><b>No Wi-Fi, or a cable instead</b> (Android, NBT Manager beta): on the car choose <b>Add Phone</b> › <b>USB</b>,
+    <li data-i18n-html="install.step4.li1">In iDrive, open <b>App Manager</b>, then the cog (<b>Settings</b>) › <b>Phone</b> › <b>Pair a phone</b>. The car shows a Wi-Fi code.</li>
+    <li data-i18n-html="install.step4.li2">In the NBT Manager phone app, press <b>Pair a car</b>, scan the code and compare the six digits on both screens.</li>
+    <li id="usb" data-i18n-html="install.step4.li3"><b>No Wi-Fi, or a cable instead</b> (Android, NBT Manager beta): on the car choose <b>Add Phone</b> › <b>USB</b>,
       plug in the unlocked phone with a data cable, press <b>Pair via USB</b> in the app and answer <b>Yes</b> on the car.</li>
   </ul>
-  <p>The phone app is in testing on Google Play and, for iPhone, on TestFlight, open to anyone:
+  <p data-i18n-html="install.step4.beta">The phone app is in testing on Google Play and, for iPhone, on TestFlight, open to anyone:
     <a href="beta.html">join the test</a> or
     <a href="https://github.com/NBTFoundry/mobile-app">build it from source</a>.</p>
 
-  <h2>5. Install apps</h2>
+  <h2 data-i18n="install.step5.title">5. Install apps</h2>
   <ul>
-    <li>Open <b>Apps</b> on the phone, pick an app, press Install.</li>
-    <li>The car checks the package and asks you to confirm on iDrive. Nothing installs without that.</li>
-    <li>Start it from App Manager. Use apps only while parked.</li>
+    <li data-i18n-html="install.step5.li1">Open <b>Apps</b> on the phone, pick an app, press Install.</li>
+    <li data-i18n="install.step5.li2">The car checks the package and asks you to confirm on iDrive. Nothing installs without that.</li>
+    <li data-i18n="install.step5.li3">Start it from App Manager. Use apps only while parked.</li>
   </ul>
 
-  <h2>Later: updates and removal</h2>
+  <h2 data-i18n="install.later.title">Later: updates and removal</h2>
   <ul>
-    <li><b>Updates</b> of apps and of NBT Manager itself come from the phone, without the cable. A version that
+    <li data-i18n-html="install.later.li1"><b>Updates</b> of apps and of NBT Manager itself come from the phone, without the cable. A version that
       does not start and stay healthy is replaced by the previous one.</li>
-    <li><b>Logs and crash reports</b> are read from the phone, to share when something goes wrong.</li>
-    <li><b>Removal:</b> each app from the phone; NBT Manager itself with the desktop installer.</li>
+    <li data-i18n-html="install.later.li2"><b>Logs and crash reports</b> are read from the phone, to share when something goes wrong.</li>
+    <li data-i18n-html="install.later.li3"><b>Removal:</b> each app from the phone; NBT Manager itself with the desktop installer.</li>
   </ul>
 
-  <h2>Something went wrong?</h2>
-  <p>Ask in the <a href="https://github.com/orgs/NBTFoundry/discussions/categories/q-a">discussions</a> with your
+  <h2 data-i18n="install.help.title">Something went wrong?</h2>
+  <p data-i18n-html="install.help.body">Ask in the <a href="https://github.com/orgs/NBTFoundry/discussions/categories/q-a">discussions</a> with your
     model, year and what the installer said. Before you start, read the
     <a href="./#warning">warning</a>: changing a head unit's software is at your own risk.</p>
 </main>
 <footer class="wrap footer">
-  <p>Not affiliated with or endorsed by BMW AG. BMW, iDrive and NBT are trademarks of BMW AG; Android and Google
+  <p data-i18n="install.footer.trademarks">Not affiliated with or endorsed by BMW AG. BMW, iDrive and NBT are trademarks of BMW AG; Android and Google
     Play of Google LLC; iPhone and TestFlight of Apple Inc.</p>
-  <p>MPL-2.0 · <a href="./">NBTFoundry</a> · <a href="compatibility.html">Compatibility</a> ·
-    <a href="android-auto.html">Android Auto</a> · <a href="games.html">Games</a> ·
-    <a href="developers.html">Developers</a> · <a href="https://discord.gg/tYKTaZn9wB">Discord</a></p>
+  <p>MPL-2.0 · <a href="./" data-i18n="common.footer.nbtfoundry">NBTFoundry</a> · <a href="compatibility.html" data-i18n="common.footer.compatibility">Compatibility</a> ·
+    <a href="android-auto.html" data-i18n="common.footer.androidAuto">Android Auto</a> · <a href="games.html" data-i18n="common.footer.games">Games</a> ·
+    <a href="developers.html" data-i18n="common.footer.developers">Developers</a> · <a href="https://discord.gg/tYKTaZn9wB" data-i18n="common.footer.discord">Discord</a></p>
 </footer>
 </body>
 </html>

@@ -11,10 +11,14 @@ The landing page and the application catalog the phone app reads:
 - `site/`: the landing page. `site/apps.js` reads `catalog.json` in the browser and renders the
   application cards (the featured ones first, the others A to Z), NBT Manager's release and the
   update date: the same file as the phone app.
+- `i18n/`: translations for the website (`fr`, `de`, `it`, `es`, `zh`, `ja`). `tools/i18n_site.py`
+  builds static HTML pages for English at the root and each language under `/<lang>/`, plus
+  `sitemap.xml`. `site/lang.js` drives the header language picker and prompts non-English visitors
+  in their own language to switch.
 - `tools/share-card.html`: the link preview, `site/assets/share.png` (the command is in the file).
 - `tools/phone_car.py`: the phone beside the car's screen (`theme-*.webp`, `phone-install.webp`),
   from the phone app's and the manager's captures.
-- `tools/render_site.py`: `site/` plus `catalog.json`.
+- `tools/render_site.py`: `site/` plus `i18n/` and `catalog.json`.
 - `.github/workflows/pages.yml`: on push, after each release (the release workflows of the manager
   and the applications start it: `NBTFoundry/manager`, `.github/actions/update-catalog`), every 30
   minutes and by hand. GitHub pauses the schedule after 60 days without a commit here: re-enable

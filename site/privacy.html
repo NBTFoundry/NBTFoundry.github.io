@@ -4,20 +4,22 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Privacy · NBT Manager</title>
-<meta name="description" content="What the NBT Manager phone app keeps, sends and asks for.">
+<title data-i18n="privacy.meta.title">Privacy · NBT Manager</title>
+<meta name="description" data-i18n-content="privacy.meta.description" content="What the NBT Manager phone app keeps, sends and asks for.">
 <meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://nbtfoundry.github.io/privacy.html">
 <link rel="icon" href="assets/mark-light.svg" media="(prefers-color-scheme: light)">
 <link rel="icon" href="assets/mark-dark.svg" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="style.css">
+<script src="lang.js" defer></script>
 </head>
 <body>
 <a class="strip" href="beta.html">
   <span class="wrap strip-inner">
-    <span class="strip-tag">Beta</span>
-    <span class="strip-text"><b>Testers wanted</b><span class="strip-more">: the phone app is in testing, open to
+    <span class="strip-tag" data-i18n="common.strip.tag">Beta</span>
+    <span class="strip-text" data-i18n-html="common.strip.text"><b>Testers wanted</b><span class="strip-more">: the phone app is in testing, open to
       anyone</span></span>
-    <span class="strip-go">Join the test</span>
+    <span class="strip-go" data-i18n="common.strip.go">Join the test</span>
   </span>
 </a>
 <header class="bar">
@@ -28,37 +30,40 @@
         <img src="assets/logo-light.svg" alt="NBTFoundry" height="32">
       </picture>
     </a>
-    <nav><a href="./#apps">Apps</a><a href="https://github.com/NBTFoundry">GitHub</a></nav>
+    <div class="bar-end">
+      <nav><a href="./#apps" data-i18n="common.nav.apps">Apps</a><a href="https://github.com/NBTFoundry" data-i18n="common.nav.github">GitHub</a></nav>
+      <!-- lang-picker -->
+    </div>
   </div>
 </header>
 <main class="wrap section prose">
-  <h1>Privacy</h1>
-  <p class="lede-left">NBT Manager for Android and iPhone (<code>org.nbtfoundry.manager</code>). Updated December 6, 2026.</p>
+  <h1 data-i18n="common.footer.privacy">Privacy</h1>
+  <p class="lede-left" data-i18n-html="privacy.lede">NBT Manager for Android and iPhone (<code>org.nbtfoundry.manager</code>). Updated December 6, 2026.</p>
 
-  <h2>No account, no advertising</h2>
-  <p>The app has no account and no advertising. NBTFoundry receives basic app launch counts
+  <h2 data-i18n="privacy.noAccount.title">No account, no advertising</h2>
+  <p data-i18n="privacy.noAccount.p1">The app has no account and no advertising. NBTFoundry receives basic app launch counts
     (app version, platform, OS version and the random installation number below, with no switch),
     plus analytics and car crash reports, which one switch each turns off.</p>
-  <p>On Android, one thing comes from Google: the QR scanner is Google's ML Kit, which sends Google device information
+  <p data-i18n-html="privacy.noAccount.p2">On Android, one thing comes from Google: the QR scanner is Google's ML Kit, which sends Google device information
     (manufacturer, model, Android version) for its diagnostics and usage statistics, over HTTPS. Google does
     not pass it on (<a href="https://developers.google.com/ml-kit/android-data-disclosure">ML Kit's data
     disclosure</a>). On iPhone, the scanner is part of iOS and sends nothing.</p>
 
-  <h2>Analytics, which you can turn off</h2>
-  <p>To find and fix problems, the app sends <a href="https://expo.dev">Expo</a> (the service it is built
+  <h2 data-i18n="privacy.analytics.title">Analytics, which you can turn off</h2>
+  <p data-i18n-html="privacy.analytics.p1">To find and fix problems, the app sends <a href="https://expo.dev">Expo</a> (the service it is built
     with) how long it takes to start, its errors and its crashes, with the phone's model, its Android or
     iOS version, the app's version and a random number that stands for this installation. NBTFoundry reads
     them there. Nothing about your car, your applications or your files is in them.
     <b>More › Settings › Analytics</b> turns this off at any time, and deletes what was not sent
     yet (<a href="https://expo.dev/privacy">Expo's privacy policy</a>).</p>
 
-  <h2 id="crash">Car crash reports, which you can turn off</h2>
-  <p>When an application or NBT Manager crashes on the car, the phone reads that crash report
+  <h2 id="crash" data-i18n="privacy.crash.title">Car crash reports, which you can turn off</h2>
+  <p data-i18n="privacy.crash.p1">When an application or NBT Manager crashes on the car, the phone reads that crash report
     during the next car session, removes identifying text on the phone (such as VINs, Wi-Fi SSIDs,
     MAC and IP addresses, serial numbers and file paths), and sends the scrubbed report over HTTPS
     once the phone has an Internet connection. Automatic collection starts only after the crash-report
     explanation has been shown and acknowledged, on new and existing installations.</p>
-  <p>Each sent report contains only the application name and version, phone app version, timing, exit
+  <p data-i18n="privacy.crash.p2">Each sent report contains only the application name and version, phone app version, timing, exit
     signal or status, the stage the application had reached, CPU registers, the program or library and
     function where it failed, NBT Manager's start and end notes for that run, and the system log's lines
     about the fault (process names and addresses), each in a fixed diagnostic format. Everything else the
@@ -68,66 +73,66 @@
     car, replaced when you turn crash reports off). It is never made from the VIN, the car's network
     addresses or anything else about the car or you. Reports carry no account, no analytics ID and no
     location. Stored reports are deleted automatically after 90 days (7 days for test uploads).</p>
-  <p><b>More › Settings › Send crash reports from the car</b> turns this off at any time and
+  <p data-i18n-html="privacy.crash.p3"><b>More › Settings › Send crash reports from the car</b> turns this off at any time and
     cancels ongoing collection, aborts active uploads and deletes pending reports. Data already sent cannot be recalled.</p>
 
-  <h2>Kept on your phone</h2>
+  <h2 data-i18n="privacy.kept.title">Kept on your phone</h2>
   <ul>
-    <li>Your paired cars: their names, selected USB/Wi-Fi connection and car address or random USB identity, and the phone's signing key for each, which stays in
+    <li data-i18n="privacy.kept.li1">Your paired cars: their names, selected USB/Wi-Fi connection and car address or random USB identity, and the phone's signing key for each, which stays in
       the Android Keystore (on iPhone, the Secure Enclave) and never leaves the phone.</li>
-    <li>The application packages you downloaded, and your settings.</li>
-    <li>Logs and crash reports you read from a car by hand. They leave the phone only when you share
+    <li data-i18n="privacy.kept.li2">The application packages you downloaded, and your settings.</li>
+    <li data-i18n="privacy.kept.li3">Logs and crash reports you read from a car by hand. They leave the phone only when you share
       them; scrubbed car crash reports collected automatically are deleted once sent or when you turn
       crash reporting off.</li>
   </ul>
-  <p>On Android, uninstalling the app deletes all of it, and the app is excluded from backups. On iPhone,
+  <p data-i18n="privacy.kept.note">On Android, uninstalling the app deletes all of it, and the app is excluded from backups. On iPhone,
     signing keys and paired cars stay on the device, are excluded from backups, and leftover Keychain entries
     are cleared when the app is reinstalled; downloaded packages and app storage are excluded from backups
     (earlier test builds may still include downloaded packages in backups until updated).</p>
 
-  <h2>Connections</h2>
+  <h2 data-i18n="privacy.connections.title">Connections</h2>
   <ul>
-    <li><b>Your car</b>, over its own Wi-Fi or a USB cable on compatible Android phones and head units, when you pair, read, install or change something. The connection is saved per car; a USB car never joins Wi-Fi.</li>
-    <li><b>GitHub</b>, when the app opens, when you check for new versions in Apps or download one, and when you open the installer: the catalog from
+    <li data-i18n-html="privacy.connections.li1"><b>Your car</b>, over its own Wi-Fi or a USB cable on compatible Android phones and head units, when you pair, read, install or change something. The connection is saved per car; a USB car never joins Wi-Fi.</li>
+    <li data-i18n-html="privacy.connections.li2"><b>GitHub</b>, when the app opens, when you check for new versions in Apps or download one, and when you open the installer: the catalog from
       <code>nbtfoundry.github.io</code> and packages and signed installer actions from <code>github.com</code>. GitHub sees your IP
       address, as for any web request (<a href="https://docs.github.com/site-policy/privacy-policies/github-general-privacy-statement">GitHub's privacy statement</a>).</li>
-    <li><b>Expo</b>, when the app looks for an update of itself (when it opens or comes back to the front)
+    <li data-i18n-html="privacy.connections.li3"><b>Expo</b>, when the app looks for an update of itself (when it opens or comes back to the front)
       and once on a cold start for basic launch counts: the app's version, platform, Android or iOS
       version and the random number of this installation, with no switch. With analytics on, also what is
       described above.</li>
-    <li><b>Google</b>, after you use the QR scanner on Android: ML Kit's device information, above.</li>
-    <li><b>Google Play</b>, on Android, when the app opens or comes back to the front: the app asks the Play Store
+    <li data-i18n-html="privacy.connections.li4"><b>Google</b>, after you use the QR scanner on Android: ML Kit's device information, above.</li>
+    <li data-i18n-html="privacy.connections.li5"><b>Google Play</b>, on Android, when the app opens or comes back to the front: the app asks the Play Store
       app on your phone whether Google Play has a newer version of it for you. The Play Store answers from what it
       already knows (<a href="https://policies.google.com/privacy">Google's privacy policy</a>); the app sends
       nothing of its own.</li>
-    <li><b>Apple</b>, in test builds from TestFlight on iPhone: crashes, usage and the feedback you send
+    <li data-i18n-html="privacy.connections.li6"><b>Apple</b>, in test builds from TestFlight on iPhone: crashes, usage and the feedback you send
       reach us through Apple, without your name when you joined by the public link
       (<a href="https://www.apple.com/legal/privacy/data/en/test-flight/">TestFlight &amp; Privacy</a>).</li>
-    <li><b>Your browser</b>, when you tap a Search button on an application's phone page: it opens a
+    <li data-i18n-html="privacy.connections.li7"><b>Your browser</b>, when you tap a Search button on an application's phone page: it opens a
       Google search for the words the button shows, such as a fault code. The app itself sends nothing.</li>
-    <li><b>Scaleway</b> (Paris, France), when automatic car crash reporting is on and an
+    <li data-i18n-html="privacy.connections.li8"><b>Scaleway</b> (Paris, France), when automatic car crash reporting is on and an
       application or NBT Manager crashes: the scrubbed crash report described above (<a href="https://www.scaleway.com/en/privacy-policy/">Scaleway's privacy policy</a>).</li>
   </ul>
-  <p>The app makes no other connection. It keeps itself up to date: it downloads its own updates and
+  <p data-i18n="privacy.connections.note">The app makes no other connection. It keeps itself up to date: it downloads its own updates and
     starts them the next time it opens, with no switch. When it opens, it also looks for new versions of
     your applications. Connecting to your car when it opens is off until you turn it on. Everything
     else, apart from analytics, follows something you do.</p>
 
-  <h2>Permissions</h2>
+  <h2 data-i18n="privacy.permissions.title">Permissions</h2>
   <ul>
-    <li><b>USB on Android:</b> the system asks before the app uses the car’s accessory connection. USB pairing uses the cable and a Yes/No prompt on the car.</li>
-    <li><b>Camera:</b> only to scan the Wi-Fi code on the car's screen. No picture is stored or sent.</li>
-    <li><b>Wi-Fi and nearby devices:</b> to join the car's Wi-Fi. On Android 12 and earlier, Android
+    <li data-i18n-html="privacy.permissions.li1"><b>USB on Android:</b> the system asks before the app uses the car’s accessory connection. USB pairing uses the cable and a Yes/No prompt on the car.</li>
+    <li data-i18n-html="privacy.permissions.li2"><b>Camera:</b> only to scan the Wi-Fi code on the car's screen. No picture is stored or sent.</li>
+    <li data-i18n-html="privacy.permissions.li3"><b>Wi-Fi and nearby devices:</b> to join the car's Wi-Fi. On Android 12 and earlier, Android
       requires the location permission for this; the app never reads your location.</li>
-    <li><b>iPhone:</b> iOS asks before the app joins the car's Wi-Fi, and <b>Local Network</b> lets the app
+    <li data-i18n-html="privacy.permissions.li4"><b>iPhone:</b> iOS asks before the app joins the car's Wi-Fi, and <b>Local Network</b> lets the app
       reach the car on it.</li>
   </ul>
 
-  <h2>Contact</h2>
-  <p>Questions: <a href="https://github.com/NBTFoundry/mobile-app/issues">github.com/NBTFoundry/mobile-app/issues</a>.</p>
+  <h2 data-i18n="privacy.contact.title">Contact</h2>
+  <p data-i18n-html="privacy.contact.body">Questions: <a href="https://github.com/NBTFoundry/mobile-app/issues">github.com/NBTFoundry/mobile-app/issues</a>.</p>
 </main>
 <footer class="wrap footer">
-  <p>MPL-2.0 · <a href="./">NBTFoundry</a></p>
+  <p>MPL-2.0 · <a href="./" data-i18n="common.footer.nbtfoundry">NBTFoundry</a></p>
 </footer>
 </body>
 </html>

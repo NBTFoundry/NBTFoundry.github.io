@@ -4,14 +4,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NBTFoundry: free apps and Android Auto for BMW iDrive 6 (NBT Evo)</title>
-<meta name="description" content="Free, open-source apps for BMW NBT Evo (iDrive 6) head units and the Toyota GR Supra: Android Auto, live engine gauges, Doom and retro games. Installed from your phone, approved on the car.">
+<title data-i18n="index.meta.title">NBTFoundry: free apps and Android Auto for BMW iDrive 6 (NBT Evo)</title>
+<meta name="description" data-i18n-content="index.meta.description" content="Free, open-source apps for BMW NBT Evo (iDrive 6) head units and the Toyota GR Supra: Android Auto, live engine gauges, Doom and retro games. Installed from your phone, approved on the car.">
 <link rel="canonical" href="https://nbtfoundry.github.io/">
 <meta name="color-scheme" content="light dark">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://nbtfoundry.github.io/">
-<meta property="og:title" content="New apps for your iDrive screen">
-<meta property="og:description" content="Android Auto, live engine gauges and classic games on BMW iDrive 6 and the Toyota GR Supra. Free and open source: installed from your phone, approved on the car.">
+<meta property="og:title" data-i18n-content="index.og.title" content="New apps for your iDrive screen">
+<meta property="og:description" data-i18n-content="index.og.description" content="Android Auto, live engine gauges and classic games on BMW iDrive 6 and the Toyota GR Supra. Free and open source: installed from your phone, approved on the car.">
 <meta property="og:image" content="https://nbtfoundry.github.io/assets/share.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -20,6 +20,7 @@
 <link rel="icon" href="assets/mark-dark.svg" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="style.css">
 <script src="apps.js" defer></script>
+<script src="lang.js" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://nbtfoundry.github.io/#org","name":"NBTFoundry","url":"https://nbtfoundry.github.io/","logo":"https://nbtfoundry.github.io/assets/avatar-512.png","sameAs":["https://github.com/NBTFoundry"]},
@@ -38,10 +39,10 @@
 <body>
 <a class="strip" href="beta.html">
   <span class="wrap strip-inner">
-    <span class="strip-tag">Beta</span>
-    <span class="strip-text"><b>Testers wanted</b><span class="strip-more">: the phone app is in testing, open to
+    <span class="strip-tag" data-i18n="common.strip.tag">Beta</span>
+    <span class="strip-text" data-i18n-html="common.strip.text"><b>Testers wanted</b><span class="strip-more">: the phone app is in testing, open to
       anyone</span></span>
-    <span class="strip-go">Join the test</span>
+    <span class="strip-go" data-i18n="common.strip.go">Join the test</span>
   </span>
 </a>
 <header class="bar">
@@ -52,31 +53,34 @@
         <img src="assets/logo-light.svg" alt="NBTFoundry" height="32">
       </picture>
     </a>
-    <nav>
-      <a href="#apps">Apps</a>
-      <a href="#car">My car</a>
-      <a href="#start">Get started</a>
-      <a href="#beta" class="nav-beta">Beta</a>
-      <a href="#guides">Guides</a>
-      <a href="#faq">FAQ</a>
-      <a href="#build">Developers</a>
-      <a href="#community">Community</a>
-      <a href="#support" class="nav-sponsor"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 14.2C3.6 11.1 1.2 8.5 1.2 5.7a3.4 3.4 0 0 1 3.4-3.4c1.4 0 2.6.8 3.4 2 .8-1.2 2-2 3.4-2a3.4 3.4 0 0 1 3.4 3.4c0 2.8-2.4 5.4-6.8 8.5z"/></svg>Sponsor</a>
-      <a href="https://github.com/NBTFoundry">GitHub</a>
-    </nav>
+    <div class="bar-end">
+      <nav>
+        <a href="#apps" data-i18n="common.nav.apps">Apps</a>
+        <a href="#car" data-i18n="index.nav.car">My car</a>
+        <a href="#start" data-i18n="index.nav.start">Get started</a>
+        <a href="#beta" class="nav-beta" data-i18n="index.nav.beta">Beta</a>
+        <a href="#guides" data-i18n="common.nav.guides">Guides</a>
+        <a href="#faq" data-i18n="index.nav.faq">FAQ</a>
+        <a href="#build" data-i18n="index.nav.developers">Developers</a>
+        <a href="#community" data-i18n="index.nav.community">Community</a>
+        <a href="#support" class="nav-sponsor"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 14.2C3.6 11.1 1.2 8.5 1.2 5.7a3.4 3.4 0 0 1 3.4-3.4c1.4 0 2.6.8 3.4 2 .8-1.2 2-2 3.4-2a3.4 3.4 0 0 1 3.4 3.4c0 2.8-2.4 5.4-6.8 8.5z"/></svg><span data-i18n="index.nav.sponsor">Sponsor</span></a>
+        <a href="https://github.com/NBTFoundry" data-i18n="common.nav.github">GitHub</a>
+      </nav>
+      <!-- lang-picker -->
+    </div>
   </div>
 </header>
 
 <main id="top">
   <section class="hero">
     <div class="wrap hero-inner">
-      <p class="eyebrow">BMW · MINI · Toyota GR Supra</p>
-      <h1>New apps for your iDrive screen.</h1>
-      <p class="lede">Android Auto, live engine gauges and classic games, on the iDrive 6 display your car already
+      <p class="eyebrow" data-i18n="common.makes">BMW · MINI · Toyota GR Supra</p>
+      <h1 data-i18n="index.hero.title">New apps for your iDrive screen.</h1>
+      <p class="lede" data-i18n="index.hero.lede">Android Auto, live engine gauges and classic games, on the iDrive 6 display your car already
         has. Pick them on your phone, approve them on the car. Free and open source.</p>
       <div class="actions">
-        <a class="button primary" href="#apps">See the apps</a>
-        <a class="button ghost" href="#car">Will it work on my car?</a>
+        <a class="button primary" href="#apps" data-i18n="index.hero.ctaApps">See the apps</a>
+        <a class="button ghost" href="#car" data-i18n="index.hero.ctaCar">Will it work on my car?</a>
       </div>
 
       <figure class="display" id="display" data-slides="9000">
@@ -84,102 +88,106 @@
           <picture class="slide is-on" data-slide="apps">
             <source srcset="screens/apps.webp" media="(prefers-reduced-motion: reduce)">
             <img src="screens/apps-live.webp" width="960" height="360"
+                 data-i18n-alt="index.display.slide1Alt"
                  alt="NBT Manager on the iDrive screen: the apps as icons; Gauges is picked up with the controller and moved to the first place">
           </picture>
           <picture class="slide" data-slide="gauges">
             <source srcset="screens/gauges-drive.webp" media="(prefers-reduced-motion: reduce)">
             <img data-src="screens/gauges-live.webp" src="screens/gauges-drive.webp" width="960" height="360"
+                 data-i18n-alt="index.display.slide2Alt"
                  alt="Gauges on the iDrive screen: torque and power curves, wheel speeds, the gear and the xDrive torque split">
           </picture>
           <picture class="slide" data-slide="engine">
             <source srcset="screens/engine-drive.webp" media="(prefers-reduced-motion: reduce)">
             <img data-src="screens/engine-live.webp" src="screens/engine-drive.webp" width="960" height="360"
+                 data-i18n-alt="index.display.slide3Alt"
                  alt="Gauges on the iDrive screen: boost pressure, lambda and ignition timing dials">
           </picture>
           <picture class="slide" data-slide="doom">
             <source srcset="screens/doom.webp" media="(prefers-reduced-motion: reduce)">
             <img data-src="screens/doom-live.webp" src="screens/doom.webp" width="960" height="360"
+                 data-i18n-alt="index.display.slide4Alt"
                  alt="Doom on the iDrive screen">
           </picture>
         </div>
         <figcaption>
-          <span class="display-tabs" role="group" aria-label="On the screen">
-            <button type="button" class="is-on" data-show="apps" aria-pressed="true">Apps</button>
-            <button type="button" data-show="gauges" aria-pressed="false">Drivetrain</button>
-            <button type="button" data-show="engine" aria-pressed="false">Engine</button>
-            <button type="button" data-show="doom" aria-pressed="false">Doom</button>
+          <span class="display-tabs" role="group" data-i18n-aria-label="index.display.tabsAria" aria-label="On the screen">
+            <button type="button" class="is-on" data-show="apps" aria-pressed="true" data-i18n="index.display.tabApps">Apps</button>
+            <button type="button" data-show="gauges" aria-pressed="false" data-i18n="index.display.tabDrivetrain">Drivetrain</button>
+            <button type="button" data-show="engine" aria-pressed="false" data-i18n="index.display.tabEngine">Engine</button>
+            <button type="button" data-show="doom" aria-pressed="false" data-i18n="index.display.tabDoom">Doom</button>
           </span>
-          <span class="display-note">Screen captures of NBT Manager and the apps. Gauges with simulated readings.</span>
+          <span class="display-note" data-i18n="index.display.note">Screen captures of NBT Manager and the apps. Gauges with simulated readings.</span>
         </figcaption>
       </figure>
     </div>
   </section>
 
-  <section class="wrap fork" aria-label="Where to start">
+  <section class="wrap fork" data-i18n-aria-label="index.fork.aria" aria-label="Where to start">
     <a class="fork-tile" href="#apps">
-      <span class="eyebrow">Drivers</span>
-      <b>Put apps on my car</b>
-      <span>See what is available, check your car and install from your phone.</span>
+      <span class="eyebrow" data-i18n="index.fork.driversEyebrow">Drivers</span>
+      <b data-i18n="index.fork.driversTitle">Put apps on my car</b>
+      <span data-i18n="index.fork.driversDesc">See what is available, check your car and install from your phone.</span>
     </a>
     <a class="fork-tile" href="#build">
-      <span class="eyebrow">Developers</span>
-      <b>Write an app</b>
-      <span>A C++ SDK, a free compiler and a template. No car needed to start.</span>
+      <span class="eyebrow" data-i18n="index.fork.devsEyebrow">Developers</span>
+      <b data-i18n="index.fork.devsTitle">Write an app</b>
+      <span data-i18n="index.fork.devsDesc">A C++ SDK, a free compiler and a template. No car needed to start.</span>
     </a>
   </section>
 
   <section id="apps" class="wrap section">
     <div class="section-head">
-      <p class="eyebrow">Apps</p>
-      <h2>What you can run</h2>
-      <p>All free. Install them from the phone app's <b>Apps</b> tab: <a href="#start">how to get started</a>.</p>
+      <p class="eyebrow" data-i18n="common.nav.apps">Apps</p>
+      <h2 data-i18n="index.apps.title">What you can run</h2>
+      <p data-i18n-html="index.apps.desc">All free. Install them from the phone app's <b>Apps</b> tab: <a href="#start">how to get started</a>.</p>
     </div>
-    <div class="featured" id="app-featured" aria-label="Featured applications"></div>
-    <h3 class="sub-head" id="app-more-head" hidden>More apps</h3>
-    <div class="app-grid" id="app-grid" role="region" aria-label="Applications" aria-busy="true">
-      <p class="note">Loading applications…</p>
-      <noscript><p class="note">The list needs JavaScript: see <a href="catalog.json">catalog.json</a>.</p></noscript>
+    <div class="featured" id="app-featured" data-i18n-aria-label="index.apps.featuredAria" aria-label="Featured applications"></div>
+    <h3 class="sub-head" id="app-more-head" hidden data-i18n="index.apps.moreTitle">More apps</h3>
+    <div class="app-grid" id="app-grid" role="region" data-i18n-aria-label="index.apps.gridAria" aria-label="Applications" aria-busy="true">
+      <p class="note" data-i18n="index.apps.loading">Loading applications…</p>
+      <noscript><p class="note" data-i18n-html="index.apps.noscript">The list needs JavaScript: see <a href="catalog.json">catalog.json</a>.</p></noscript>
     </div>
-    <p class="note">No game, ROM or BIOS is included, apart from Doom's shareware episode: use only games
+    <p class="note" data-i18n="index.apps.disclaimer">No game, ROM or BIOS is included, apart from Doom's shareware episode: use only games
       you have the right to use.</p>
   </section>
 
   <section id="car" class="wrap section">
     <div class="section-head">
-      <p class="eyebrow">Compatibility</p>
-      <h2>Will it work on my car?</h2>
-      <p>It needs BMW's NBT Evo head unit with iDrive 6, also fitted to MINIs and the Toyota GR Supra. The home
+      <p class="eyebrow" data-i18n="common.footer.compatibility">Compatibility</p>
+      <h2 data-i18n="index.car.title">Will it work on my car?</h2>
+      <p data-i18n="index.car.desc">It needs BMW's NBT Evo head unit with iDrive 6, also fitted to MINIs and the Toyota GR Supra. The home
         screen tells you.</p>
     </div>
     <div class="compat">
       <figure class="compat-screen ok">
-        <svg viewBox="0 0 320 120" role="img" aria-label="A home screen of large tiles side by side">
+        <svg viewBox="0 0 320 120" role="img" data-i18n-aria-label="index.car.okSvgAria" aria-label="A home screen of large tiles side by side">
           <rect width="320" height="120" fill="#0a0d12"/>
           <g fill="#1a2230" stroke="#2c3850"><rect x="14" y="16" width="92" height="88" rx="2"/><rect x="114" y="16" width="92" height="88" rx="2" stroke="#e9eef4" stroke-width="1.5"/><rect x="214" y="16" width="92" height="88" rx="2"/></g>
           <g fill="#8fa0b8"><rect x="22" y="24" width="40" height="5" rx="1"/><rect x="122" y="24" width="52" height="5" rx="1" fill="#e9eef4"/><rect x="222" y="24" width="34" height="5" rx="1"/></g>
           <g fill="#2a3648"><rect x="22" y="40" width="76" height="38" rx="1"/><rect x="122" y="40" width="76" height="38" rx="1"/><rect x="222" y="40" width="76" height="38" rx="1"/><rect x="22" y="86" width="50" height="4" rx="1"/><rect x="122" y="86" width="58" height="4" rx="1"/><rect x="222" y="86" width="44" height="4" rx="1"/></g>
         </svg>
-        <figcaption><b>Supported.</b> Large tiles side by side: iDrive 6.</figcaption>
+        <figcaption data-i18n-html="index.car.okCaption"><b>Supported.</b> Large tiles side by side: iDrive 6.</figcaption>
       </figure>
       <figure class="compat-screen no">
-        <svg viewBox="0 0 320 120" role="img" aria-label="A home screen with a vertical list of entries">
+        <svg viewBox="0 0 320 120" role="img" data-i18n-aria-label="index.car.noSvgAria" aria-label="A home screen with a vertical list of entries">
           <rect width="320" height="120" fill="#0a0d12"/>
           <rect x="14" y="30" width="130" height="14" rx="1" fill="#1a2230" stroke="#e9eef4"/>
           <g fill="#8fa0b8"><rect x="20" y="17" width="60" height="5" rx="1"/><rect x="20" y="35" width="74" height="5" rx="1" fill="#e9eef4"/><rect x="20" y="53" width="52" height="5" rx="1"/><rect x="20" y="69" width="66" height="5" rx="1"/><rect x="20" y="85" width="44" height="5" rx="1"/><rect x="20" y="101" width="58" height="5" rx="1"/></g>
           <rect x="170" y="16" width="136" height="88" rx="2" fill="#141a24"/>
         </svg>
-        <figcaption><b>Not yet.</b> A vertical list: the earlier NBT and older.</figcaption>
+        <figcaption data-i18n-html="index.car.noCaption"><b>Not yet.</b> A vertical list: the earlier NBT and older.</figcaption>
       </figure>
       <ul class="checks">
-        <li><b>The car</b><span>BMWs built from about 2016 to 2019 with the tile home screen, many F and G series,
+        <li><b data-i18n="index.car.check1Title">The car</b><span data-i18n-html="index.car.check1Body">BMWs built from about 2016 to 2019 with the tile home screen, many F and G series,
           and MINI with navigation. Years vary by model: the menu is the reliable check.
           <a href="compatibility.html">Models and details</a>.</span></li>
-        <li><b>Toyota GR Supra</b><span>The A90 has the same head unit behind Toyota's menus. It works once the
+        <li><b data-i18n="index.car.check2Title">Toyota GR Supra</b><span data-i18n-html="index.car.check2Body">The A90 has the same head unit behind Toyota's menus. It works once the
           head unit is <a href="install.html#coding">coded for apps</a>, as an
           <a href="https://github.com/orgs/NBTFoundry/discussions/1">owner reported</a>.</span></li>
-        <li><b>The phone</b><span>An Android phone, or an iPhone (in testing on
+        <li><b data-i18n="index.car.check3Title">The phone</b><span data-i18n-html="index.car.check3Body">An Android phone, or an iPhone (in testing on
           <a href="beta.html#iphone">TestFlight</a>).</span></li>
-        <li><b>Not sure?</b><span><a href="https://github.com/orgs/NBTFoundry/discussions/categories/q-a">Ask in
+        <li><b data-i18n="index.car.check4Title">Not sure?</b><span data-i18n-html="index.car.check4Body"><a href="https://github.com/orgs/NBTFoundry/discussions/categories/q-a">Ask in
           the discussions</a> with your model, year and a photo of the home screen.</span></li>
       </ul>
     </div>
@@ -187,46 +195,46 @@
 
   <section id="start" class="wrap section">
     <div class="section-head">
-      <p class="eyebrow">Get started</p>
-      <h2>One cable install, then everything from the phone</h2>
-      <p>Read the <a href="#warning">warning</a> first: changing a head unit's software is at your own risk.</p>
+      <p class="eyebrow" data-i18n="common.eyebrow.getStarted">Get started</p>
+      <h2 data-i18n="index.start.title">One cable install, then everything from the phone</h2>
+      <p data-i18n-html="index.start.desc">Read the <a href="#warning">warning</a> first: changing a head unit's software is at your own risk.</p>
     </div>
     <ul class="needs">
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 3v5M15 3v5M6.5 8h11v4a5.5 5.5 0 0 1-11 0zM12 17.5V21"/></svg>
-        <div><b>An ENET cable</b><span>It joins the car's diagnostic socket, under the dashboard, to a computer's
+        <div><b data-i18n="index.start.need1Title">An ENET cable</b><span data-i18n="index.start.need1Body">It joins the car's diagnostic socket, under the dashboard, to a computer's
           network port. About 15 to 25 € online.</span></div>
       </li>
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v10H5zM2.5 19h19"/></svg>
-        <div><b>A computer, once</b><span>Windows, macOS or Linux, for the first install only.</span></div>
+        <div><b data-i18n="index.start.need2Title">A computer, once</b><span data-i18n="index.start.need2Body">Windows, macOS or Linux, for the first install only.</span></div>
       </li>
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM11 18h2"/></svg>
-        <div><b>An Android phone or an iPhone</b><span>For apps, updates and settings, over the car's own Wi-Fi, or a USB cable on Android (beta).</span></div>
+        <div><b data-i18n="index.start.need3Title">An Android phone or an iPhone</b><span data-i18n="index.start.need3Body">For apps, updates and settings, over the car's own Wi-Fi, or a USB cable on Android (beta).</span></div>
       </li>
     </ul>
     <ol class="steps">
       <li>
-        <h3>Install NBT Manager</h3>
-        <p>Once per car. Plug in the cable, open the
+        <h3 data-i18n="index.start.step1Title">Install NBT Manager</h3>
+        <p data-i18n-html="index.start.step1Body">Once per car. Plug in the cable, open the
           <a href="https://github.com/NBTFoundry/installer/releases">desktop installer</a>, press Connect, then
           Install. It asks before it changes anything on the car.</p>
         <div id="manager-release"></div>
       </li>
       <li>
-        <h3>Pair your phone</h3>
-        <p>Open the NBT Manager app, scan the code on the car's screen and compare six digits.
+        <h3 data-i18n="index.start.step2Title">Pair your phone</h3>
+        <p data-i18n="index.start.step2Body">Open the NBT Manager app, scan the code on the car's screen and compare six digits.
           No Wi-Fi in the head unit? An Android phone pairs over a USB cable (beta).</p>
-        <p class="fine">The app is in testing on Google Play and, for iPhone, on TestFlight, open to anyone:
+        <p class="fine" data-i18n-html="index.start.step2Fine">The app is in testing on Google Play and, for iPhone, on TestFlight, open to anyone:
           <a href="beta.html">join the test</a> or
           <a href="https://github.com/NBTFoundry/mobile-app">build it from source</a>.
           <a href="https://github.com/orgs/NBTFoundry/discussions/categories/announcements">Announcements</a>
           will say when it opens to everyone.</p>
       </li>
       <li>
-        <h3>Install apps</h3>
-        <p>Open <b>Apps</b>, pick one, install. The car checks it and asks you to confirm on iDrive.
+        <h3 data-i18n="index.start.step3Title">Install apps</h3>
+        <p data-i18n-html="index.start.step3Body">Open <b>Apps</b>, pick one, install. The car checks it and asks you to confirm on iDrive.
           A bad update rolls back by itself.</p>
       </li>
     </ol>
@@ -234,18 +242,20 @@
       <picture>
         <source srcset="assets/phone-install-still.webp" media="(prefers-reduced-motion: reduce)">
         <img src="assets/phone-install.webp" width="1200" height="450" loading="lazy"
+             data-i18n-alt="index.start.pairAlt"
              alt="The phone app sends an install; the car's screen goes from its app icons to the review, the driver confirms, the car installs and checks it; the phone then shows it as done">
       </picture>
-      <figcaption>Tap Install on the phone, then confirm on the car's screen.</figcaption>
+      <figcaption data-i18n="index.start.pairCaption">Tap Install on the phone, then confirm on the car's screen.</figcaption>
     </figure>
     <div class="flow">
       <figure>
         <picture>
           <source srcset="assets/hero-dark.png" media="(prefers-color-scheme: dark)">
           <img src="assets/hero-light.png" width="1920" height="760" loading="lazy"
+               data-i18n-alt="index.start.flowAlt"
                alt="The phone app over Wi-Fi and the desktop installer over the ENET cable reach NBT Manager on the head unit">
         </picture>
-        <figcaption><b>No laptop?</b> The Android app can do the first install too, with a
+        <figcaption data-i18n-html="index.start.flowCaption"><b>No laptop?</b> The Android app can do the first install too, with a
           Wi-Fi ENET adapter or the cable on a USB Ethernet adapter.</figcaption>
       </figure>
     </div>
@@ -254,33 +264,33 @@
   <section id="beta" class="wrap section">
     <div class="beta-panel">
       <div class="beta-copy">
-        <p class="eyebrow">Beta testing</p>
-        <h2>Become a beta tester</h2>
-        <p>The phone app is in testing, open to anyone. Join in three steps, get new versions before everyone else and tell us how they run in your car.</p>
+        <p class="eyebrow" data-i18n="index.beta.eyebrow">Beta testing</p>
+        <h2 data-i18n="index.beta.title">Become a beta tester</h2>
+        <p data-i18n="index.beta.desc">The phone app is in testing, open to anyone. Join in three steps, get new versions before everyone else and tell us how they run in your car.</p>
         <div class="actions">
-          <a class="button primary" href="beta.html">Join the test</a>
-          <a class="button" href="https://github.com/orgs/NBTFoundry/discussions/2">Compatibility reports</a>
+          <a class="button primary" href="beta.html" data-i18n="common.strip.go">Join the test</a>
+          <a class="button" href="https://github.com/orgs/NBTFoundry/discussions/2" data-i18n="index.beta.compatReports">Compatibility reports</a>
         </div>
       </div>
       <ul class="needs">
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9.5 3h5M10 3v6l-5.2 9.2A1.9 1.9 0 0 0 6.5 21h11a1.9 1.9 0 0 0 1.7-2.8L14 9V3M7.4 15h9.2"/></svg>
-          <div><b>New versions first</b><span>Turn on <b>Beta releases</b> in the phone app: NBT Manager and app
+          <div><b data-i18n="index.beta.perk1Title">New versions first</b><span data-i18n-html="index.beta.perk1Body">Turn on <b>Beta releases</b> in the phone app: NBT Manager and app
             betas arrive as soon as they are out.</span></div>
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5v5h5M4.6 14.5A8 8 0 1 0 6 7.6L4 10"/></svg>
-          <div><b>Easy to go back</b><span>An app's <b>Versions</b> installs an older release, and a bad update
+          <div><b data-i18n="index.beta.perk2Title">Easy to go back</b><span data-i18n-html="index.beta.perk2Body">An app's <b>Versions</b> installs an older release, and a bad update
             rolls back by itself.</span></div>
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16.5V12l1.8-4.6A2 2 0 0 1 8.7 6h6.6a2 2 0 0 1 1.9 1.4L19 12v4.5zM5 12h14M7 16.5V19M17 16.5V19M8 14h.1M16 14h.1"/></svg>
-          <div><b>Your car counts</b><span>A self test and the car's logs are one tap away in the app. Supra
+          <div><b data-i18n="index.beta.perk3Title">Your car counts</b><span data-i18n="index.beta.perk3Body">A self test and the car's logs are one tap away in the app. Supra
             owners especially welcome.</span></div>
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg>
-          <div><b>Open it to everyone</b><span>Google Play makes the app public only after its closed test: every
+          <div><b data-i18n="index.beta.perk4Title">Open it to everyone</b><span data-i18n="index.beta.perk4Body">Google Play makes the app public only after its closed test: every
             tester counts.</span></div>
         </li>
       </ul>
@@ -289,106 +299,109 @@
 
   <section id="guides" class="wrap section">
     <div class="section-head">
-      <p class="eyebrow">Guides</p>
-      <h2>Step by step</h2>
+      <p class="eyebrow" data-i18n="common.nav.guides">Guides</p>
+      <h2 data-i18n="index.guides.title">Step by step</h2>
     </div>
     <div class="links">
-      <a href="install.html"><b>Install apps on NBT Evo</b><span>The cable, SSH enabled for you, pairing, the Apps tab. No command line.</span></a>
-      <a href="compatibility.html"><b>Does my car have NBT Evo?</b><span>The home screen check, models and years, Supra and MINI.</span></a>
-      <a href="android-auto.html"><b>Free Android Auto</b><span>Wireless, on the iDrive screen, updated from the phone. No activation to buy.</span></a>
-      <a href="games.html"><b>Doom and retro games</b><span>SNES, PlayStation, Mega Drive, arcade, with a USB gamepad.</span></a>
-      <a href="beta.html"><b>Become a beta tester</b><span>Join the test on Google Play or TestFlight, beta releases, reports from your car.</span></a>
-      <a href="developers.html"><b>Write an app</b><span>The SDK, the free toolchain, the template and agent skills.</span></a>
+      <a href="install.html"><b data-i18n="index.guides.g1Title">Install apps on NBT Evo</b><span data-i18n="index.guides.g1Desc">The cable, SSH enabled for you, pairing, the Apps tab. No command line.</span></a>
+      <a href="compatibility.html"><b data-i18n="index.guides.g2Title">Does my car have NBT Evo?</b><span data-i18n="index.guides.g2Desc">The home screen check, models and years, Supra and MINI.</span></a>
+      <a href="android-auto.html"><b data-i18n="index.guides.g3Title">Free Android Auto</b><span data-i18n="index.guides.g3Desc">Wireless, on the iDrive screen, updated from the phone. No activation to buy.</span></a>
+      <a href="games.html"><b data-i18n="index.guides.g4Title">Doom and retro games</b><span data-i18n="index.guides.g4Desc">SNES, PlayStation, Mega Drive, arcade, with a USB gamepad.</span></a>
+      <a href="beta.html"><b data-i18n="index.guides.g5Title">Become a beta tester</b><span data-i18n="index.guides.g5Desc">Join the test on Google Play or TestFlight, beta releases, reports from your car.</span></a>
+      <a href="developers.html"><b data-i18n="index.guides.g6Title">Write an app</b><span data-i18n="index.guides.g6Desc">The SDK, the free toolchain, the template and agent skills.</span></a>
     </div>
   </section>
 
   <section class="wrap section">
     <div class="section-head">
-      <p class="eyebrow">Why it is safe to try</p>
-      <h2>You stay in control</h2>
+      <p class="eyebrow" data-i18n="index.control.eyebrow">Why it is safe to try</p>
+      <h2 data-i18n="index.control.title">You stay in control</h2>
     </div>
     <ul class="features">
-      <li><h3>Approved on the car</h3><p>The phone only asks. Every install and removal is confirmed on iDrive.</p></li>
-      <li><h3>Safe updates</h3><p>A new version must start and stay healthy, or the previous one comes back.</p></li>
-      <li><h3>Your files</h3><p>Send games and files from the phone, or import them from a USB stick.</p></li>
-      <li><h3>The car's controls</h3><p>The iDrive controller, a USB gamepad and the car's speakers.</p></li>
-      <li><h3>Live settings</h3><p>Change an app's settings from the phone while it runs.</p></li>
-      <li><h3>A page on your phone</h3><p>An app can bring its own page to the phone app: Diagnostics lists and clears fault codes there.</p></li>
-      <li><h3>Seven languages</h3><p>English, French, German, Italian, Spanish, Chinese and Japanese.</p></li>
-      <li><h3>Your car's look</h3><p>BMW, MINI and Supra themes on the car's screen, after each make's own iDrive. Your apps as icons or a list, in your order.</p></li>
+      <li><h3 data-i18n="index.control.f1Title">Approved on the car</h3><p data-i18n="index.control.f1Body">The phone only asks. Every install and removal is confirmed on iDrive.</p></li>
+      <li><h3 data-i18n="index.control.f2Title">Safe updates</h3><p data-i18n="index.control.f2Body">A new version must start and stay healthy, or the previous one comes back.</p></li>
+      <li><h3 data-i18n="index.control.f3Title">Your files</h3><p data-i18n="index.control.f3Body">Send games and files from the phone, or import them from a USB stick.</p></li>
+      <li><h3 data-i18n="index.control.f4Title">The car's controls</h3><p data-i18n="index.control.f4Body">The iDrive controller, a USB gamepad and the car's speakers.</p></li>
+      <li><h3 data-i18n="index.control.f5Title">Live settings</h3><p data-i18n="index.control.f5Body">Change an app's settings from the phone while it runs.</p></li>
+      <li><h3 data-i18n="index.control.f6Title">A page on your phone</h3><p data-i18n="index.control.f6Body">An app can bring its own page to the phone app: Diagnostics lists and clears fault codes there.</p></li>
+      <li><h3 data-i18n="index.control.f7Title">Seven languages</h3><p data-i18n="index.control.f7Body">English, French, German, Italian, Spanish, Chinese and Japanese.</p></li>
+      <li><h3 data-i18n="index.control.f8Title">Your car's look</h3><p data-i18n="index.control.f8Body">BMW, MINI and Supra themes on the car's screen, after each make's own iDrive. Your apps as icons or a list, in your order.</p></li>
     </ul>
     <figure class="switch" data-slides="5000">
       <div class="switch-stage">
         <picture class="slide is-on" data-slide="bmw">
           <img src="assets/theme-bmw.webp" width="1800" height="675" loading="lazy"
+               data-i18n-alt="index.themes.bmwAlt"
                alt="BMW theme: the phone app in blue beside the car's screen, its apps as icons, the selected one a red tile">
         </picture>
         <picture class="slide" data-slide="mini">
           <img src="assets/theme-mini.webp" width="1800" height="675" loading="lazy"
+               data-i18n-alt="index.themes.miniAlt"
                alt="MINI theme: the phone app and the car's screen in blue, the app icons over the round display's rings">
         </picture>
         <picture class="slide" data-slide="supra">
           <img src="assets/theme-supra.webp" width="1800" height="675" loading="lazy"
+               data-i18n-alt="index.themes.supraAlt"
                alt="Supra theme: the phone app and the car's screen with an orange-red glow line, the selected app icon in orange">
         </picture>
       </div>
       <figcaption>
-        <span class="switch-tabs" role="group" aria-label="Theme">
+        <span class="switch-tabs" role="group" data-i18n-aria-label="index.themes.tabsAria" aria-label="Theme">
           <button type="button" class="is-on" data-show="bmw" aria-pressed="true">BMW</button>
           <button type="button" data-show="mini" aria-pressed="false">MINI</button>
           <button type="button" data-show="supra" aria-pressed="false">Supra</button>
         </span>
-        <span>The phone app beside the car's screen, in each theme: the phone follows the car.</span>
+        <span data-i18n="index.themes.caption">The phone app beside the car's screen, in each theme: the phone follows the car.</span>
       </figcaption>
     </figure>
   </section>
 
   <section id="faq" class="wrap section">
     <div class="section-head">
-      <p class="eyebrow">FAQ</p>
-      <h2>Questions before you start</h2>
+      <p class="eyebrow" data-i18n="index.nav.faq">FAQ</p>
+      <h2 data-i18n="index.faq.title">Questions before you start</h2>
     </div>
     <div class="faq">
-      <details><summary>What does it cost?</summary>
-        <p>Nothing. NBT Manager and every app are free and open source, with no account, no ads and no tracking.
+      <details><summary data-i18n="index.faq.q1">What does it cost?</summary>
+        <p data-i18n="index.faq.a1">Nothing. NBT Manager and every app are free and open source, with no account, no ads and no tracking.
           You only buy the cable.</p></details>
-      <details><summary>Which cars does it work on?</summary>
-        <p>Cars with BMW's NBT Evo head unit and iDrive 6, whose home screen shows large tiles side by side: many
+      <details><summary data-i18n="index.faq.q2">Which cars does it work on?</summary>
+        <p data-i18n-html="index.faq.a2">Cars with BMW's NBT Evo head unit and iDrive 6, whose home screen shows large tiles side by side: many
           BMW F and G series from about 2016 to 2019, MINI with navigation and the Toyota GR Supra.
           <a href="compatibility.html">Models and details</a>.</p></details>
-      <details><summary>Does it change iDrive?</summary>
-        <p>It adds one entry, App Manager, to the iDrive menu. Your apps start from there; it replaces nothing
+      <details><summary data-i18n="index.faq.q3">Does it change iDrive?</summary>
+        <p data-i18n="index.faq.a3">It adds one entry, App Manager, to the iDrive menu. Your apps start from there; it replaces nothing
           BMW put on the screen.</p></details>
-      <details><summary>Can I undo it?</summary>
-        <p>Yes. Each app is removed from the phone, and the desktop installer removes NBT Manager itself.</p></details>
-      <details><summary>Can it damage my car?</summary>
-        <p>It can. Changing a head unit's software can brick it, and recovery may need professional service at
+      <details><summary data-i18n="index.faq.q4">Can I undo it?</summary>
+        <p data-i18n="index.faq.a4">Yes. Each app is removed from the phone, and the desktop installer removes NBT Manager itself.</p></details>
+      <details><summary data-i18n="index.faq.q5">Can it damage my car?</summary>
+        <p data-i18n-html="index.faq.a5">It can. Changing a head unit's software can brick it, and recovery may need professional service at
           your expense. App updates roll back by themselves, but nothing here is risk free:
           <a href="#warning">read the warning</a>.</p></details>
-      <details><summary>What about my warranty?</summary>
-        <p>Modifying the head unit may affect manufacturer support or warranty coverage, depending on where you
+      <details><summary data-i18n="index.faq.q6">What about my warranty?</summary>
+        <p data-i18n="index.faq.a6">Modifying the head unit may affect manufacturer support or warranty coverage, depending on where you
           live. If that matters to you, do not install it.</p></details>
-      <details><summary>Can I use the apps while driving?</summary>
-        <p>No. Use them only while parked.</p></details>
-      <details><summary>Are games included?</summary>
-        <p>Only Doom's shareware episode. For the emulators you bring games you have the right to use, from the
+      <details><summary data-i18n="index.faq.q7">Can I use the apps while driving?</summary>
+        <p data-i18n="index.faq.a7">No. Use them only while parked.</p></details>
+      <details><summary data-i18n="index.faq.q8">Are games included?</summary>
+        <p data-i18n="index.faq.a8">Only Doom's shareware episode. For the emulators you bring games you have the right to use, from the
           phone or a USB stick.</p></details>
-      <details><summary>Does it work with an iPhone?</summary>
-        <p>Yes: the iPhone app is in testing on TestFlight, open to anyone
+      <details><summary data-i18n="index.faq.q9">Does it work with an iPhone?</summary>
+        <p data-i18n-html="index.faq.a9">Yes: the iPhone app is in testing on TestFlight, open to anyone
           (<a href="beta.html#iphone">join on iPhone</a>). NBT Manager's first install on the car needs the
           desktop installer; the iPhone does the rest.</p></details>
-      <details><summary>My car has no Wi-Fi. Can I still use it?</summary>
-        <p>Yes, with an Android phone: pair it over a USB data cable (beta). Installs, updates, files and settings
+      <details><summary data-i18n="index.faq.q10">My car has no Wi-Fi. Can I still use it?</summary>
+        <p data-i18n-html="index.faq.a10">Yes, with an Android phone: pair it over a USB data cable (beta). Installs, updates, files and settings
           then go through the cable. On iPhone the app needs the car's Wi-Fi.
           <a href="install.html#usb">Pair over USB</a>.</p></details>
-      <details><summary>Can I try new versions first?</summary>
-        <p>Yes. Join the phone app's test on Google Play or, for iPhone, on TestFlight, open to anyone, then turn on
+      <details><summary data-i18n="index.faq.q11">Can I try new versions first?</summary>
+        <p data-i18n-html="index.faq.a11">Yes. Join the phone app's test on Google Play or, for iPhone, on TestFlight, open to anyone, then turn on
           <b>Beta releases</b> in the app's settings: new NBT Manager and app versions arrive before everyone
           else. <a href="beta.html">Become a beta tester</a>.</p></details>
-      <details><summary>Is this from BMW?</summary>
-        <p>No. NBTFoundry is an independent open-source project, not affiliated with or endorsed by BMW or Toyota.</p></details>
-      <details><summary>Where do I get help?</summary>
-        <p>In the <a href="https://github.com/orgs/NBTFoundry/discussions">discussions</a>: questions, ideas and
+      <details><summary data-i18n="index.faq.q12">Is this from BMW?</summary>
+        <p data-i18n="index.faq.a12">No. NBTFoundry is an independent open-source project, not affiliated with or endorsed by BMW or Toyota.</p></details>
+      <details><summary data-i18n="index.faq.q13">Where do I get help?</summary>
+        <p data-i18n-html="index.faq.a13">In the <a href="https://github.com/orgs/NBTFoundry/discussions">discussions</a>: questions, ideas and
           photos of your car are welcome.</p></details>
     </div>
   </section>
@@ -396,68 +409,68 @@
   <section id="build" class="band">
     <div class="wrap">
       <div class="section-head">
-        <p class="eyebrow">Developers</p>
-        <h2>Apps in minutes</h2>
-        <p>Open the template, start your coding agent and tell it what you want on the screen. It
+        <p class="eyebrow" data-i18n="index.nav.developers">Developers</p>
+        <h2 data-i18n="index.build.title">Apps in minutes</h2>
+        <p data-i18n="index.build.p1">Open the template, start your coding agent and tell it what you want on the screen. It
           already knows the SDK, the iDrive controller, gamepads and the car's speakers: the skills
           that teach it come with the SDK. The compiler is a free download for Linux, macOS and
           Windows. Your app runs on your desktop first, and the same code builds for the car.</p>
-        <p>Have an old game or emulator you love? Point the agent at its source code. Doom and four
+        <p data-i18n="index.build.p2">Have an old game or emulator you love? Point the agent at its source code. Doom and four
           emulators reached the car this way.</p>
       </div>
       <div class="links">
-        <a href="https://github.com/NBTFoundry/sdk"><b>SDK</b><span>Screen, audio, input, files, settings; a libretro host for emulators.</span></a>
-        <a href="https://github.com/NBTFoundry/template"><b>Template</b><span>The bare minimum to start an application.</span></a>
-        <a href="https://github.com/NBTFoundry/examples"><b>Examples</b><span>Controls, settings, status; an LVGL interface.</span></a>
-        <a href="https://github.com/NBTFoundry/toolchains"><b>Toolchain</b><span>Clang and LLD for Linux, macOS and Windows.</span></a>
-        <a href="https://github.com/NBTFoundry/sdk/blob/main/docs/porting.md"><b>Agent skills</b><span>Porting, controls, tests and packaging, step by step.</span></a>
-        <a href="https://github.com/NBTFoundry/examples#releases"><b>Your own key</b><span>Sign with your own key, add it from the phone, approve it on the car, and run your builds on your car.</span></a>
-        <a href="https://github.com/NBTFoundry/community-apps"><b>Publish it</b><span>Open a pull request: we build your app from its source, sign it and list it in the phone app's Apps tab.</span></a>
+        <a href="https://github.com/NBTFoundry/sdk"><b data-i18n="index.build.l1Title">SDK</b><span data-i18n="index.build.l1Desc">Screen, audio, input, files, settings; a libretro host for emulators.</span></a>
+        <a href="https://github.com/NBTFoundry/template"><b data-i18n="index.build.l2Title">Template</b><span data-i18n="index.build.l2Desc">The bare minimum to start an application.</span></a>
+        <a href="https://github.com/NBTFoundry/examples"><b data-i18n="index.build.l3Title">Examples</b><span data-i18n="index.build.l3Desc">Controls, settings, status; an LVGL interface.</span></a>
+        <a href="https://github.com/NBTFoundry/toolchains"><b data-i18n="index.build.l4Title">Toolchain</b><span data-i18n="index.build.l4Desc">Clang and LLD for Linux, macOS and Windows.</span></a>
+        <a href="https://github.com/NBTFoundry/sdk/blob/main/docs/porting.md"><b data-i18n="index.build.l5Title">Agent skills</b><span data-i18n="index.build.l5Desc">Porting, controls, tests and packaging, step by step.</span></a>
+        <a href="https://github.com/NBTFoundry/examples#releases"><b data-i18n="index.build.l6Title">Your own key</b><span data-i18n="index.build.l6Desc">Sign with your own key, add it from the phone, approve it on the car, and run your builds on your car.</span></a>
+        <a href="https://github.com/NBTFoundry/community-apps"><b data-i18n="index.build.l7Title">Publish it</b><span data-i18n="index.build.l7Desc">Open a pull request: we build your app from its source, sign it and list it in the phone app's Apps tab.</span></a>
       </div>
     </div>
   </section>
 
   <section id="soon" class="wrap section">
     <div class="section-head">
-      <p class="eyebrow">Roadmap</p>
-      <h2>Coming soon</h2>
+      <p class="eyebrow" data-i18n="index.soon.eyebrow">Roadmap</p>
+      <h2 data-i18n="index.soon.title">Coming soon</h2>
     </div>
     <ul class="features">
-      <li><h3>Public on Google Play</h3><p>The phone app for everyone. It is in closed testing today: <a href="beta.html">join the test</a> to
+      <li><h3 data-i18n="index.soon.s1Title">Public on Google Play</h3><p data-i18n-html="index.soon.s1Body">The phone app for everyone. It is in closed testing today: <a href="beta.html">join the test</a> to
         help it get there.</p></li>
-      <li><h3>iPhone on the App Store</h3><p>The iPhone app for everyone. It is in testing on TestFlight today:
+      <li><h3 data-i18n="index.soon.s2Title">iPhone on the App Store</h3><p data-i18n-html="index.soon.s2Body">The iPhone app for everyone. It is in testing on TestFlight today:
         <a href="beta.html#iphone">join on iPhone</a> to help it get there.</p></li>
     </ul>
   </section>
 
   <section id="community" class="wrap section">
     <div class="section-head">
-      <p class="eyebrow">Community</p>
-      <h2>Ask, share, follow</h2>
-      <p><a class="button primary" href="https://discord.gg/tYKTaZn9wB">Join Discord</a></p>
+      <p class="eyebrow" data-i18n="index.nav.community">Community</p>
+      <h2 data-i18n="index.community.title">Ask, share, follow</h2>
+      <p><a class="button primary" href="https://discord.gg/tYKTaZn9wB" data-i18n="index.community.discord">Join Discord</a></p>
     </div>
     <div class="links">
-      <a href="https://github.com/orgs/NBTFoundry/discussions/categories/q-a"><b>Ask a question</b><span>Compatibility, installing, an app that misbehaves.</span></a>
-      <a href="https://github.com/orgs/NBTFoundry/discussions/categories/show-and-tell"><b>Show your car</b><span>Photos and videos of what runs on your screen.</span></a>
-      <a href="https://github.com/orgs/NBTFoundry/discussions/categories/announcements"><b>Follow releases</b><span>New apps, NBT Manager releases and the phone app's arrival.</span></a>
+      <a href="https://github.com/orgs/NBTFoundry/discussions/categories/q-a"><b data-i18n="index.community.c1Title">Ask a question</b><span data-i18n="index.community.c1Desc">Compatibility, installing, an app that misbehaves.</span></a>
+      <a href="https://github.com/orgs/NBTFoundry/discussions/categories/show-and-tell"><b data-i18n="index.community.c2Title">Show your car</b><span data-i18n="index.community.c2Desc">Photos and videos of what runs on your screen.</span></a>
+      <a href="https://github.com/orgs/NBTFoundry/discussions/categories/announcements"><b data-i18n="index.community.c3Title">Follow releases</b><span data-i18n="index.community.c3Desc">New apps, NBT Manager releases and the phone app's arrival.</span></a>
     </div>
   </section>
 
   <section id="support" class="wrap section">
     <div class="section-head">
-      <p class="eyebrow">Support</p>
-      <h2>Support the project</h2>
-      <p>NBTFoundry is free and open source. If it is useful to you, you can support its development.</p>
+      <p class="eyebrow" data-i18n="index.support.eyebrow">Support</p>
+      <h2 data-i18n="index.support.title">Support the project</h2>
+      <p data-i18n="index.support.desc">NBTFoundry is free and open source. If it is useful to you, you can support its development.</p>
     </div>
     <div class="actions">
-      <a class="button sponsor" href="https://github.com/sponsors/fpoussin"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 14.2C3.6 11.1 1.2 8.5 1.2 5.7a3.4 3.4 0 0 1 3.4-3.4c1.4 0 2.6.8 3.4 2 .8-1.2 2-2 3.4-2a3.4 3.4 0 0 1 3.4 3.4c0 2.8-2.4 5.4-6.8 8.5z"/></svg>Sponsor on GitHub</a>
-      <a class="button kofi" href="https://ko-fi.com/fpoussin"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5H11v4a3.5 3.5 0 0 1-3.5 3.5H6A3.5 3.5 0 0 1 2.5 9.5z"/><path d="M11 6.5h1a2 2 0 0 1 0 4h-1.2"/><path d="M5.5 1.8v1.5M8 1.8v1.5"/></svg>Support on Ko-fi</a>
+      <a class="button sponsor" href="https://github.com/sponsors/fpoussin"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path fill="currentColor" d="M8 14.2C3.6 11.1 1.2 8.5 1.2 5.7a3.4 3.4 0 0 1 3.4-3.4c1.4 0 2.6.8 3.4 2 .8-1.2 2-2 3.4-2a3.4 3.4 0 0 1 3.4 3.4c0 2.8-2.4 5.4-6.8 8.5z"/></svg><span data-i18n="index.support.github">Sponsor on GitHub</span></a>
+      <a class="button kofi" href="https://ko-fi.com/fpoussin"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M2.5 5.5H11v4a3.5 3.5 0 0 1-3.5 3.5H6A3.5 3.5 0 0 1 2.5 9.5z"/><path d="M11 6.5h1a2 2 0 0 1 0 4h-1.2"/><path d="M5.5 1.8v1.5M8 1.8v1.5"/></svg><span data-i18n="index.support.kofi">Support on Ko-fi</span></a>
     </div>
-    <p class="note">Donations are optional and buy nothing: every app stays free.</p>
+    <p class="note" data-i18n="index.support.note">Donations are optional and buy nothing: every app stays free.</p>
   </section>
 
   <section id="warning" class="wrap section">
-    <div class="warning">
+    <div class="warning" data-i18n-html="index.warning.text">
       <b>Installing or modifying this software can brick your head unit.</b> Recovery may require professional
       service or replacement, at your expense. Provided as is; use at your own risk, subject to applicable law.
       Use applications only while parked.
@@ -467,15 +480,15 @@
 </main>
 
 <footer class="wrap footer">
-  <p>Not affiliated with or endorsed by BMW AG, Toyota Motor Corporation or any other trademark owner named
+  <p data-i18n="index.footer.trademarks">Not affiliated with or endorsed by BMW AG, Toyota Motor Corporation or any other trademark owner named
     here. BMW, MINI, iDrive and NBT are trademarks of BMW AG; Toyota and Supra of Toyota Motor Corporation; DOOM of id Software; Super Nintendo of Nintendo; PlayStation of Sony Interactive
     Entertainment Inc.; Mega Drive, Mega-CD, 32X and Master System of Sega Corporation; Android, Android Auto
     and Google Play of Google LLC; iPhone, App Store and TestFlight of Apple Inc.</p>
-  <p>MPL-2.0 · <a href="notices/deck-icons.txt">Community icon licence</a> · <a href="privacy.html">Privacy</a> · <a href="https://github.com/sponsors/fpoussin">Sponsor</a> · <a href="https://github.com/NBTFoundry/NBTFoundry.github.io">Source</a> ·
-    <a href="install.html">Install guide</a> · <a href="compatibility.html">Compatibility</a> ·
-    <a href="android-auto.html">Android Auto</a> · <a href="games.html">Games</a> · <a href="developers.html">Developers</a> ·
-    <a href="https://discord.gg/tYKTaZn9wB">Discord</a> ·
-    <a href="catalog.json">catalog.json</a> · Updated <span id="catalog-generated"></span></p>
+  <p>MPL-2.0 · <a href="notices/deck-icons.txt" data-i18n="common.footer.communityIcons">Community icon licence</a> · <a href="privacy.html" data-i18n="common.footer.privacy">Privacy</a> · <a href="https://github.com/sponsors/fpoussin" data-i18n="common.footer.sponsor">Sponsor</a> · <a href="https://github.com/NBTFoundry/NBTFoundry.github.io" data-i18n="common.footer.source">Source</a> ·
+    <a href="install.html" data-i18n="common.footer.installGuide">Install guide</a> · <a href="compatibility.html" data-i18n="common.footer.compatibility">Compatibility</a> ·
+    <a href="android-auto.html" data-i18n="common.footer.androidAuto">Android Auto</a> · <a href="games.html" data-i18n="common.footer.games">Games</a> · <a href="developers.html" data-i18n="common.footer.developers">Developers</a> ·
+    <a href="https://discord.gg/tYKTaZn9wB" data-i18n="common.footer.discord">Discord</a> ·
+    <a href="catalog.json">catalog.json</a> · <span data-i18n="common.footer.updated">Updated</span> <span id="catalog-generated"></span></p>
 </footer>
 </body>
 </html>

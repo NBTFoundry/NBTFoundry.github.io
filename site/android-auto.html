@@ -4,25 +4,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Android Auto on NBT Evo (iDrive 6): BMW, MINI, Toyota GR Supra · NBTFoundry</title>
-<meta name="description" content="Native, wireless Android Auto on the NBT Evo (iDrive 6) head units of BMW, MINI and the Toyota GR Supra, free: NBT-AAD packaged as an app, installed and updated from your phone, no activation to buy.">
+<title data-i18n="androidAuto.meta.title">Android Auto on NBT Evo (iDrive 6): BMW, MINI, Toyota GR Supra · NBTFoundry</title>
+<meta name="description" data-i18n-content="androidAuto.meta.description" content="Native, wireless Android Auto on the NBT Evo (iDrive 6) head units of BMW, MINI and the Toyota GR Supra, free: NBT-AAD packaged as an app, installed and updated from your phone, no activation to buy.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://nbtfoundry.github.io/android-auto.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Android Auto on NBT Evo (iDrive 6)">
-<meta property="og:description" content="Native, wireless Android Auto on the iDrive screen, installed and updated from your phone. No activation to buy.">
+<meta property="og:title" data-i18n-content="androidAuto.og.title" content="Android Auto on NBT Evo (iDrive 6)">
+<meta property="og:description" data-i18n-content="androidAuto.og.description" content="Native, wireless Android Auto on the iDrive screen, installed and updated from your phone. No activation to buy.">
 <meta property="og:image" content="https://nbtfoundry.github.io/assets/share.png">
 <link rel="icon" href="assets/mark-light.svg" media="(prefers-color-scheme: light)">
 <link rel="icon" href="assets/mark-dark.svg" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="style.css">
+<script src="lang.js" defer></script>
 </head>
 <body>
 <a class="strip" href="beta.html">
   <span class="wrap strip-inner">
-    <span class="strip-tag">Beta</span>
-    <span class="strip-text"><b>Testers wanted</b><span class="strip-more">: the phone app is in testing, open to
+    <span class="strip-tag" data-i18n="common.strip.tag">Beta</span>
+    <span class="strip-text" data-i18n-html="common.strip.text"><b>Testers wanted</b><span class="strip-more">: the phone app is in testing, open to
       anyone</span></span>
-    <span class="strip-go">Join the test</span>
+    <span class="strip-go" data-i18n="common.strip.go">Join the test</span>
   </span>
 </a>
 <header class="bar">
@@ -33,30 +34,34 @@
         <img src="assets/logo-light.svg" alt="NBTFoundry" height="32">
       </picture>
     </a>
-    <nav><a href="./#apps">Apps</a><a href="./#guides">Guides</a><a href="https://github.com/NBTFoundry">GitHub</a></nav>
+    <div class="bar-end">
+      <nav><a href="./#apps" data-i18n="common.nav.apps">Apps</a><a href="./#guides" data-i18n="common.nav.guides">Guides</a><a href="https://github.com/NBTFoundry" data-i18n="common.nav.github">GitHub</a></nav>
+      <!-- lang-picker -->
+    </div>
   </div>
 </header>
 <main id="top">
   <section class="hero">
     <div class="wrap hero-inner">
-      <p class="eyebrow">BMW · MINI · Toyota GR Supra</p>
-      <h1>Android Auto on NBT Evo</h1>
-      <p class="lede">Native, wireless Android Auto on the iDrive 6 screen, with the car's controller and
+      <p class="eyebrow" data-i18n="common.makes">BMW · MINI · Toyota GR Supra</p>
+      <h1 data-i18n="androidAuto.hero.title">Android Auto on NBT Evo</h1>
+      <p class="lede" data-i18n="androidAuto.hero.lede">Native, wireless Android Auto on the iDrive 6 screen, with the car's controller and
         speakers. No activation to buy: it is free.</p>
       <div class="actions">
-        <a class="button primary" href="#install">How to install it</a>
-        <a class="button ghost" href="compatibility.html">Will it work on my car?</a>
+        <a class="button primary" href="#install" data-i18n="androidAuto.hero.ctaInstall">How to install it</a>
+        <a class="button ghost" href="compatibility.html" data-i18n="index.hero.ctaCar">Will it work on my car?</a>
       </div>
 
       <figure class="display">
         <div class="display-screen">
           <picture class="slide is-on">
             <img src="screens/android-auto.svg" width="960" height="360"
+                 data-i18n-alt="androidAuto.hero.imgAlt"
                  alt="Illustration of the car's screen with a phone's navigation, music and messages on it">
           </picture>
         </div>
         <figcaption>
-          <span class="display-note">An illustration, not a screen capture: Android Auto shows your phone's own
+          <span class="display-note" data-i18n="androidAuto.hero.note">An illustration, not a screen capture: Android Auto shows your phone's own
             navigation, music and messages.</span>
         </figcaption>
       </figure>
@@ -65,30 +70,30 @@
 
   <section id="features" class="wrap section">
     <div class="section-head">
-      <p class="eyebrow">Android Auto</p>
-      <h2>What you get</h2>
-      <p>The Android Auto app is <a href="https://github.com/Sq00ky/Supra-iDrive6-Android-Auto">NBT-AAD</a>,
+      <p class="eyebrow" data-i18n="common.footer.androidAuto">Android Auto</p>
+      <h2 data-i18n="androidAuto.features.title">What you get</h2>
+      <p data-i18n-html="androidAuto.features.desc">The Android Auto app is <a href="https://github.com/Sq00ky/Supra-iDrive6-Android-Auto">NBT-AAD</a>,
         packaged as an NBT Manager app.</p>
     </div>
     <ul class="needs four">
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 9.5a12 12 0 0 1 17 0M6.8 13a7.3 7.3 0 0 1 10.4 0M10 16.4a2.8 2.8 0 0 1 4 0M12 19.4v.1"/></svg>
-        <div><b>Wireless</b><span>Over the car's Wi-Fi Direct by default, or the CarPlay hotspot. Over USB as a
+        <div><b data-i18n="androidAuto.features.f1Title">Wireless</b><span data-i18n="androidAuto.features.f1Body">Over the car's Wi-Fi Direct by default, or the CarPlay hotspot. Over USB as a
           beta option.</span></div>
       </li>
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.6"/><path d="M12 2.2v1.6M12 20.2v1.6M2.2 12h1.6M20.2 12h1.6"/></svg>
-        <div><b>The car's controls</b><span>The iDrive controller and the buttons around it reach Android
+        <div><b data-i18n="androidAuto.features.f2Title">The car's controls</b><span data-i18n="androidAuto.features.f2Body">The iDrive controller and the buttons around it reach Android
           Auto.</span></div>
       </li>
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9.5h3l4.5-3.5v12L7 14.5H4zM15 9.5a3.5 3.5 0 0 1 0 5M17.6 7a7 7 0 0 1 0 10"/></svg>
-        <div><b>The car's speakers</b><span>Native audio through the car, or Bluetooth audio, as you
+        <div><b data-i18n="androidAuto.features.f3Title">The car's speakers</b><span data-i18n="androidAuto.features.f3Body">Native audio through the car, or Bluetooth audio, as you
           choose.</span></div>
       </li>
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 5.5h17v11h-17zM8.5 20h7M12.5 9.5h5v4h-5z"/></svg>
-        <div><b>Stays out of the way</b><span>The reverse camera, park assist and screens the car opens come
+        <div><b data-i18n="androidAuto.features.f4Title">Stays out of the way</b><span data-i18n="androidAuto.features.f4Body">The reverse camera, park assist and screens the car opens come
           first; calls keep Android Auto on screen.</span></div>
       </li>
     </ul>
@@ -96,13 +101,13 @@
 
   <section id="added" class="wrap section">
     <div class="section-head">
-      <p class="eyebrow">Added by NBTFoundry</p>
-      <h2>More than an install by hand</h2>
-      <p>What running Android Auto under NBT Manager adds to NBT-AAD.</p>
+      <p class="eyebrow" data-i18n="androidAuto.added.eyebrow">Added by NBTFoundry</p>
+      <h2 data-i18n="androidAuto.added.title">More than an install by hand</h2>
+      <p data-i18n="androidAuto.added.desc">What running Android Auto under NBT Manager adds to NBT-AAD.</p>
     </div>
     <div class="compat">
       <figure class="compat-screen no">
-        <svg viewBox="0 0 320 120" role="img" aria-label="A volume bar that stops at 25">
+        <svg viewBox="0 0 320 120" role="img" data-i18n-aria-label="androidAuto.added.volNoAria" aria-label="A volume bar that stops at 25">
           <rect width="320" height="120" fill="#0a0d12"/>
           <path d="M26 53h9l12-9v32l-12-9h-9z" fill="#8fa0b8"/>
           <rect x="66" y="55" width="226" height="10" rx="2" fill="#1a2230" stroke="#2c3850"/>
@@ -113,10 +118,10 @@
             <text x="66" y="98">0</text><text x="128" y="98" fill="#e9eef4">25</text>
           </g>
         </svg>
-        <figcaption><b>The usual input.</b> The volume stops at 25, however far you turn it down.</figcaption>
+        <figcaption data-i18n-html="androidAuto.added.volNoCaption"><b>The usual input.</b> The volume stops at 25, however far you turn it down.</figcaption>
       </figure>
       <figure class="compat-screen ok">
-        <svg viewBox="0 0 320 120" role="img" aria-label="A volume bar that goes down to 0">
+        <svg viewBox="0 0 320 120" role="img" data-i18n-aria-label="androidAuto.added.volOkAria" aria-label="A volume bar that goes down to 0">
           <rect width="320" height="120" fill="#0a0d12"/>
           <path d="M26 53h9l12-9v32l-12-9h-9z" fill="#8fa0b8"/>
           <rect x="66" y="55" width="226" height="10" rx="2" fill="#1a2230" stroke="#2c3850"/>
@@ -126,18 +131,18 @@
             <text x="66" y="98" fill="#e9eef4">0</text><text x="128" y="98">25</text>
           </g>
         </svg>
-        <figcaption><b>Media source.</b> Set NBT Manager's Native audio to Media source: the volume goes all the
+        <figcaption data-i18n-html="androidAuto.added.volOkCaption"><b>Media source.</b> Set NBT Manager's Native audio to Media source: the volume goes all the
           way down, like the radio's. Confirmed in a car.</figcaption>
       </figure>
       <ul class="checks">
-        <li><b>Your phone beside Android Auto</b><span>The NBT Manager app joins the car through Android Auto's
+        <li><b data-i18n="androidAuto.added.c1Title">Your phone beside Android Auto</b><span data-i18n="androidAuto.added.c1Body">The NBT Manager app joins the car through Android Auto's
           own Wi-Fi, so installing or changing settings never drops Android Auto. Confirmed over Wi-Fi
           Direct.</span></li>
-        <li><b>Settings from the phone</b><span>Car make, Wi-Fi network, audio, turn arrows in the cluster and
+        <li><b data-i18n="androidAuto.added.c2Title">Settings from the phone</b><span data-i18n="androidAuto.added.c2Body">Car make, Wi-Fi network, audio, turn arrows in the cluster and
           head-up display, the phone's GPS and the favourites bar.</span></li>
-        <li><b>Safe updates</b><span>New NBT-AAD versions arrive in the Apps tab, checked by the car, and roll
+        <li><b data-i18n="androidAuto.added.c3Title">Safe updates</b><span data-i18n="androidAuto.added.c3Body">New NBT-AAD versions arrive in the Apps tab, checked by the car, and roll
           back by themselves if they do not start.</span></li>
-        <li><b>Logs from the phone</b><span>The app's log and crash reports come back to the NBT Manager
+        <li><b data-i18n="androidAuto.added.c4Title">Logs from the phone</b><span data-i18n="androidAuto.added.c4Body">The app's log and crash reports come back to the NBT Manager
           app.</span></li>
       </ul>
     </div>
@@ -145,52 +150,53 @@
 
   <section id="install" class="wrap section">
     <div class="section-head">
-      <p class="eyebrow">Get started</p>
-      <h2>How to install it</h2>
-      <p>First <a href="compatibility.html">check your car</a>: it needs NBT Evo with iDrive 6.</p>
+      <p class="eyebrow" data-i18n="common.eyebrow.getStarted">Get started</p>
+      <h2 data-i18n="androidAuto.install.title">How to install it</h2>
+      <p data-i18n-html="androidAuto.install.desc">First <a href="compatibility.html">check your car</a>: it needs NBT Evo with iDrive 6.</p>
     </div>
     <ol class="steps">
       <li>
-        <h3>Install NBT Manager</h3>
-        <p>Once per car, with an ENET cable, then pair your phone:
+        <h3 data-i18n="index.start.step1Title">Install NBT Manager</h3>
+        <p data-i18n-html="androidAuto.install.s1Body">Once per car, with an ENET cable, then pair your phone:
           <a href="install.html">the install guide</a>.</p>
       </li>
       <li>
-        <h3>Install Android Auto</h3>
-        <p>In the phone app, open <b>Apps</b> › <b>Android Auto</b> › Install, and confirm on iDrive.</p>
+        <h3 data-i18n="androidAuto.install.s2Title">Install Android Auto</h3>
+        <p data-i18n-html="androidAuto.install.s2Body">In the phone app, open <b>Apps</b> › <b>Android Auto</b> › Install, and confirm on iDrive.</p>
       </li>
       <li>
-        <h3>Connect your phone</h3>
-        <p>Start it from App Manager, then connect your phone as the app's settings say.</p>
+        <h3 data-i18n="androidAuto.install.s3Title">Connect your phone</h3>
+        <p data-i18n="androidAuto.install.s3Body">Start it from App Manager, then connect your phone as the app's settings say.</p>
       </li>
     </ol>
     <figure class="pair">
       <picture>
         <source srcset="assets/phone-install-still.webp" media="(prefers-reduced-motion: reduce)">
         <img src="assets/phone-install.webp" width="1200" height="450" loading="lazy"
+             data-i18n-alt="androidAuto.install.pairAlt"
              alt="The phone app sends an install; the car's screen asks to review and confirm it, installs it and checks it; the phone then shows it as done">
       </picture>
-      <figcaption>Tap Install on the phone, then confirm on the car's screen.</figcaption>
+      <figcaption data-i18n="index.start.pairCaption">Tap Install on the phone, then confirm on the car's screen.</figcaption>
     </figure>
-    <p class="note">Already running NBT-AAD installed by hand? Remove that install first: the app refuses to start
+    <p class="note" data-i18n="androidAuto.install.note">Already running NBT-AAD installed by hand? Remove that install first: the app refuses to start
       while another copy of NBT-AAD runs.</p>
   </section>
 
   <section id="source" class="wrap section">
     <div class="section-head">
-      <p class="eyebrow">Open source</p>
-      <h2>Where it comes from</h2>
-      <p>NBT-AAD's licence allows noncommercial use only: you never need to pay anyone for it.</p>
+      <p class="eyebrow" data-i18n="androidAuto.source.eyebrow">Open source</p>
+      <h2 data-i18n="androidAuto.source.title">Where it comes from</h2>
+      <p data-i18n="androidAuto.source.desc">NBT-AAD's licence allows noncommercial use only: you never need to pay anyone for it.</p>
     </div>
     <div class="links">
-      <a href="https://github.com/Sq00ky/Supra-iDrive6-Android-Auto"><b>NBT-AAD</b><span>The Android Auto app, by nanaisu and its contributors.</span></a>
-      <a href="https://github.com/NBTFoundry/nf-android-auto"><b>nf-android-auto</b><span>NBT-AAD packaged as an NBT Manager app: source, licences and notices.</span></a>
-      <a href="https://github.com/orgs/NBTFoundry/discussions/categories/q-a"><b>Report a problem</b><span>In the discussions, with your model and the app's log, which the phone app reads from the car.</span></a>
+      <a href="https://github.com/Sq00ky/Supra-iDrive6-Android-Auto"><b>NBT-AAD</b><span data-i18n="androidAuto.source.l1Desc">The Android Auto app, by nanaisu and its contributors.</span></a>
+      <a href="https://github.com/NBTFoundry/nf-android-auto"><b>nf-android-auto</b><span data-i18n="androidAuto.source.l2Desc">NBT-AAD packaged as an NBT Manager app: source, licences and notices.</span></a>
+      <a href="https://github.com/orgs/NBTFoundry/discussions/categories/q-a"><b data-i18n="androidAuto.source.l3Title">Report a problem</b><span data-i18n="androidAuto.source.l3Desc">In the discussions, with your model and the app's log, which the phone app reads from the car.</span></a>
     </div>
   </section>
 
   <section id="status" class="wrap section">
-    <div class="warning">
+    <div class="warning" data-i18n-html="androidAuto.warning.text">
       <b>Beta: a test build.</b> Use it only while parked. Installing or modifying this software can brick your
       head unit, at your own risk.
       <a href="https://github.com/NBTFoundry/.github/blob/main/DISCLAIMER.md">Read the disclaimer</a>.
@@ -198,11 +204,11 @@
   </section>
 </main>
 <footer class="wrap footer">
-  <p>Not affiliated with or endorsed by BMW AG, Google or NBT-AAD's authors. Android and Android Auto are
+  <p data-i18n="androidAuto.footer.trademarks">Not affiliated with or endorsed by BMW AG, Google or NBT-AAD's authors. Android and Android Auto are
     trademarks of Google LLC; BMW, iDrive and NBT of BMW AG; CarPlay of Apple Inc.</p>
-  <p>MPL-2.0 · <a href="./">NBTFoundry</a> · <a href="install.html">Install</a> ·
-    <a href="compatibility.html">Compatibility</a> · <a href="games.html">Games</a> ·
-    <a href="developers.html">Developers</a> · <a href="https://discord.gg/tYKTaZn9wB">Discord</a></p>
+  <p>MPL-2.0 · <a href="./" data-i18n="common.footer.nbtfoundry">NBTFoundry</a> · <a href="install.html" data-i18n="common.footer.install">Install</a> ·
+    <a href="compatibility.html" data-i18n="common.footer.compatibility">Compatibility</a> · <a href="games.html" data-i18n="common.footer.games">Games</a> ·
+    <a href="developers.html" data-i18n="common.footer.developers">Developers</a> · <a href="https://discord.gg/tYKTaZn9wB" data-i18n="common.footer.discord">Discord</a></p>
 </footer>
 </body>
 </html>

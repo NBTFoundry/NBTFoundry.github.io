@@ -4,25 +4,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Does my BMW have NBT Evo (iDrive 6)? · NBTFoundry</title>
-<meta name="description" content="How to tell whether your BMW, MINI or Toyota GR Supra has the NBT Evo head unit with iDrive 6, which models have it, and which systems NBTFoundry's apps do not support yet.">
+<title data-i18n="compatibility.meta.title">Does my BMW have NBT Evo (iDrive 6)? · NBTFoundry</title>
+<meta name="description" data-i18n-content="compatibility.meta.description" content="How to tell whether your BMW, MINI or Toyota GR Supra has the NBT Evo head unit with iDrive 6, which models have it, and which systems NBTFoundry's apps do not support yet.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://nbtfoundry.github.io/compatibility.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Does my car have NBT Evo (iDrive 6)?">
-<meta property="og:description" content="The home screen tells you. Models, years and what is not supported yet.">
+<meta property="og:title" data-i18n-content="compatibility.og.title" content="Does my car have NBT Evo (iDrive 6)?">
+<meta property="og:description" data-i18n-content="compatibility.og.description" content="The home screen tells you. Models, years and what is not supported yet.">
 <meta property="og:image" content="https://nbtfoundry.github.io/assets/share.png">
 <link rel="icon" href="assets/mark-light.svg" media="(prefers-color-scheme: light)">
 <link rel="icon" href="assets/mark-dark.svg" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="style.css">
+<script src="lang.js" defer></script>
 </head>
 <body>
 <a class="strip" href="beta.html">
   <span class="wrap strip-inner">
-    <span class="strip-tag">Beta</span>
-    <span class="strip-text"><b>Testers wanted</b><span class="strip-more">: the phone app is in testing, open to
+    <span class="strip-tag" data-i18n="common.strip.tag">Beta</span>
+    <span class="strip-text" data-i18n-html="common.strip.text"><b>Testers wanted</b><span class="strip-more">: the phone app is in testing, open to
       anyone</span></span>
-    <span class="strip-go">Join the test</span>
+    <span class="strip-go" data-i18n="common.strip.go">Join the test</span>
   </span>
 </a>
 <header class="bar">
@@ -33,63 +34,66 @@
         <img src="assets/logo-light.svg" alt="NBTFoundry" height="32">
       </picture>
     </a>
-    <nav><a href="./#apps">Apps</a><a href="./#guides">Guides</a><a href="https://github.com/NBTFoundry">GitHub</a></nav>
+    <div class="bar-end">
+      <nav><a href="./#apps" data-i18n="common.nav.apps">Apps</a><a href="./#guides" data-i18n="common.nav.guides">Guides</a><a href="https://github.com/NBTFoundry" data-i18n="common.nav.github">GitHub</a></nav>
+      <!-- lang-picker -->
+    </div>
   </div>
 </header>
 <main class="wrap section prose">
-  <p class="eyebrow">Guide</p>
-  <h1>Does my car have NBT Evo?</h1>
-  <p class="lede-left">NBTFoundry's apps run on BMW's NBT Evo head unit with iDrive 6. The home screen tells
+  <p class="eyebrow" data-i18n="common.eyebrow.guide">Guide</p>
+  <h1 data-i18n="compatibility.title">Does my car have NBT Evo?</h1>
+  <p class="lede-left" data-i18n="compatibility.lede">NBTFoundry's apps run on BMW's NBT Evo head unit with iDrive 6. The home screen tells
     you in a second.</p>
 
-  <h2>The check</h2>
+  <h2 data-i18n="compatibility.check.title">The check</h2>
   <ul>
-    <li><b>Supported:</b> the home screen shows large tiles side by side (map, media, phone…). That is iDrive 6
+    <li data-i18n-html="compatibility.check.li1"><b>Supported:</b> the home screen shows large tiles side by side (map, media, phone…). That is iDrive 6
       on NBT Evo.</li>
-    <li><b>Not yet:</b> a vertical list of entries with a preview beside it. That is the earlier NBT, CIC or an
+    <li data-i18n-html="compatibility.check.li2"><b>Not yet:</b> a vertical list of entries with a preview beside it. That is the earlier NBT, CIC or an
       NBT Evo still on the older ID4 menu.</li>
-    <li><b>Not supported:</b> the curved or widescreen Live Cockpit of 2019 and later (iDrive 7 and newer, MGU),
+    <li data-i18n-html="compatibility.check.li3"><b>Not supported:</b> the curved or widescreen Live Cockpit of 2019 and later (iDrive 7 and newer, MGU),
       and the smaller entry units without NBT Evo.</li>
   </ul>
-  <p>The head unit's software build tells the rest: on NBT Evo it starts with <code>NBTevo_</code>, for
+  <p data-i18n-html="compatibility.check.build">The head unit's software build tells the rest: on NBT Evo it starts with <code>NBTevo_</code>, for
     example <code>NBTevo_Y21432J</code>. The earlier NBT's starts with <code>NBT_</code>; the installer
     stops there. Once NBT Manager is installed, the phone app shows the build under
     <b>Car › Self test</b>, row <b>Head unit › software build</b>; diagnostic and coding tools show it
     too.</p>
 
-  <h2>Models</h2>
-  <p>NBT Evo with iDrive 6 was fitted from about 2016 to 2019. Years vary by model and market, so the screen
+  <h2 data-i18n="compatibility.models.title">Models</h2>
+  <p data-i18n="compatibility.models.intro">NBT Evo with iDrive 6 was fitted from about 2016 to 2019. Years vary by model and market, so the screen
     check above is the reliable one. NBT Evo is found in, among others:</p>
   <ul>
-    <li><b>BMW F series, facelift years:</b> 1 Series (F20, F21), 2 Series (F22, F23), 3 Series (F30, F31,
+    <li data-i18n-html="compatibility.models.li1"><b>BMW F series, facelift years:</b> 1 Series (F20, F21), 2 Series (F22, F23), 3 Series (F30, F31,
       F34), 4 Series (F32, F33, F36), X5 and X6 (F15, F16).</li>
-    <li><b>BMW G series, early years:</b> 5 Series (G30, G31), 7 Series (G11, G12), X3 (G01).</li>
-    <li><b>MINI</b> with navigation (F54 to F60).</li>
-    <li><b>Toyota GR Supra</b> (A90, J29), which uses the same head unit with Toyota's menus. It works once
+    <li data-i18n-html="compatibility.models.li2"><b>BMW G series, early years:</b> 5 Series (G30, G31), 7 Series (G11, G12), X3 (G01).</li>
+    <li data-i18n-html="compatibility.models.li3"><b>MINI</b> with navigation (F54 to F60).</li>
+    <li data-i18n-html="compatibility.models.li4"><b>Toyota GR Supra</b> (A90, J29), which uses the same head unit with Toyota's menus. It works once
       the head unit is <a href="install.html#coding">coded for apps</a>, as an owner
       <a href="https://github.com/orgs/NBTFoundry/discussions/1">reported</a> from a 2023 Supra.</li>
-    <li><b>Retrofits:</b> an NBT Evo fitted later to an older BMW works the same once it runs iDrive 6.</li>
+    <li data-i18n-html="compatibility.models.li5"><b>Retrofits:</b> an NBT Evo fitted later to an older BMW works the same once it runs iDrive 6.</li>
   </ul>
 
-  <h2>What else you need</h2>
+  <h2 data-i18n="compatibility.else.title">What else you need</h2>
   <ul>
-    <li>An Android phone, or an iPhone (in testing on <a href="beta.html#iphone">TestFlight</a>).</li>
-    <li>An ENET cable and a computer for the first install: <a href="install.html">the steps</a>.</li>
-    <li>On some cars, the Supra among them, a head unit <a href="install.html#coding">coded for apps</a>.</li>
+    <li data-i18n-html="compatibility.else.li1">An Android phone, or an iPhone (in testing on <a href="beta.html#iphone">TestFlight</a>).</li>
+    <li data-i18n-html="compatibility.else.li2">An ENET cable and a computer for the first install: <a href="install.html">the steps</a>.</li>
+    <li data-i18n-html="compatibility.else.li3">On some cars, the Supra among them, a head unit <a href="install.html#coding">coded for apps</a>.</li>
   </ul>
 
-  <h2>Not sure?</h2>
-  <p><a href="https://github.com/orgs/NBTFoundry/discussions/categories/q-a">Ask in the discussions</a> with
+  <h2 data-i18n="compatibility.unsure.title">Not sure?</h2>
+  <p data-i18n-html="compatibility.unsure.body"><a href="https://github.com/orgs/NBTFoundry/discussions/categories/q-a">Ask in the discussions</a> with
     your model, year and a photo of the home screen. Reports of cars that work, or do not, help everyone:
     post yours in the <a href="https://github.com/orgs/NBTFoundry/discussions/2">compatibility thread</a>
     with the software build, since cars of one model run different builds.</p>
 </main>
 <footer class="wrap footer">
-  <p>Not affiliated with or endorsed by BMW AG, MINI or Toyota. BMW, MINI, iDrive and NBT are trademarks of
+  <p data-i18n="compatibility.footer.trademarks">Not affiliated with or endorsed by BMW AG, MINI or Toyota. BMW, MINI, iDrive and NBT are trademarks of
     BMW AG; Supra of Toyota Motor Corporation; Android of Google LLC; iPhone of Apple Inc.</p>
-  <p>MPL-2.0 · <a href="./">NBTFoundry</a> · <a href="install.html">Install</a> ·
-    <a href="android-auto.html">Android Auto</a> · <a href="games.html">Games</a> ·
-    <a href="developers.html">Developers</a> · <a href="https://discord.gg/tYKTaZn9wB">Discord</a></p>
+  <p>MPL-2.0 · <a href="./" data-i18n="common.footer.nbtfoundry">NBTFoundry</a> · <a href="install.html" data-i18n="common.footer.install">Install</a> ·
+    <a href="android-auto.html" data-i18n="common.footer.androidAuto">Android Auto</a> · <a href="games.html" data-i18n="common.footer.games">Games</a> ·
+    <a href="developers.html" data-i18n="common.footer.developers">Developers</a> · <a href="https://discord.gg/tYKTaZn9wB" data-i18n="common.footer.discord">Discord</a></p>
 </footer>
 </body>
 </html>

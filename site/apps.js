@@ -4,7 +4,51 @@
 "use strict";
 
 (() => {
-  const CATEGORIES = { system: "System", game: "Game", emulator: "Emulator", tool: "Tool" };
+  const ROOT = document.documentElement.dataset.root || "";
+  const DEFAULT_I18N = {
+    locale: "en-US",
+    categories: { system: "System", game: "Game", emulator: "Emulator", tool: "Tool" },
+    strings: {
+      comingSoon: "Coming soon",
+      beta: "Beta",
+      version: "Version {version}",
+      details: "Details",
+      size: "Size",
+      released: "Released",
+      licence: "Licence",
+      packageFile: "Package {version} (.nbt)",
+      betaFile: "Beta {version} (.nbt)",
+      source: "Source",
+      releaseNotes: "Release notes",
+      loadFailedBefore: "The list could not be loaded. See ",
+      loadFailedOr: " or ",
+      loadFailedGithub: "NBTFoundry on GitHub",
+      loadFailedAfter: ".",
+    },
+    apps: {},
+  };
+
+  function readI18n() {
+    const node = document.getElementById("site-i18n");
+    if (!node) return DEFAULT_I18N;
+    try {
+      const data = JSON.parse(node.textContent);
+      return {
+        locale: data.locale || DEFAULT_I18N.locale,
+        categories: { ...DEFAULT_I18N.categories, ...(data.categories || {}) },
+        strings: { ...DEFAULT_I18N.strings, ...(data.strings || {}) },
+        apps: data.apps || {},
+      };
+    } catch {
+      return DEFAULT_I18N;
+    }
+  }
+
+  const I18N = readI18n();
+
+  function fmt(template, version) {
+    return String(template).replace(/\{version\}/g, version);
+  }
 
   function el(tag, attrs, ...children) {
     const node = document.createElement(tag);
@@ -40,7 +84,7 @@
   function dateText(stamp) {
     const date = new Date(stamp);
     if (!stamp || Number.isNaN(date.getTime())) return "";
-    return date.toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
+    return date.toLocaleDateString(I18N.locale, { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" });
   }
 
   // The same hue for an app every time: the first four hex digits of SHA-256(id), mod 360.
@@ -55,7 +99,7 @@
     const icon = sitePicture(app.icon, "icons");
     const node = el("div", { class: "tile", "aria-hidden": "true" });
     if (icon) {
-      node.append(el("img", { src: icon, alt: "", width: String(size), height: String(size) }));
+      node.append(el("img", { src: `${ROOT}${icon}`, alt: "", width: String(size), height: String(size) }));
     } else {
       const words = String(app.name).replace(/-/g, " ").split(/\s+/).filter(Boolean);
       node.textContent = words.slice(0, 2).map((w) => w[0]).join("").toUpperCase();
@@ -77,15 +121,15 @@
     const newest = stable || beta;
     const file = newest && newest.files && newest.files[0];
     const links = el("p", { class: "more-links" });
-    if (stable && stable.files[0]) links.append(link(`Package ${stable.version} (.nbt)`, stable.files[0].url) || "");
-    if (beta && beta.files[0]) links.append(link(`Beta ${beta.version} (.nbt)`, beta.files[0].url) || "");
-    links.append(link("Source", `https://github.com/${app.repo}`) || "");
+    if (stable && stable.files[0]) links.append(link(fmt(I18N.strings.packageFile, stable.version), stable.files[0].url) || "");
+    if (beta && beta.files[0]) links.append(link(fmt(I18N.strings.betaFile, beta.version), beta.files[0].url) || "");
+    links.append(link(I18N.strings.source, `https://github.com/${app.repo}`) || "");
     return el("details", { class: "more" },
-      el("summary", {}, newest ? `Version ${newest.version}` : "Details"),
+      el("summary", {}, newest ? fmt(I18N.strings.version, newest.version) : I18N.strings.details),
       el("dl", {},
-        file ? row("Size", sizeText(file.size)) : null,
-        newest ? row("Released", dateText(newest.date)) : null,
-        row("Licence", app.license)),
+        file ? row(I18N.strings.size, sizeText(file.size)) : null,
+        newest ? row(I18N.strings.released, dateText(newest.date)) : null,
+        row(I18N.strings.licence, app.license)),
       links);
   }
 
@@ -93,13 +137,17 @@
     const releases = Array.isArray(app.releases) ? app.releases : [];
     const stable = releases.find((r) => !r.prerelease);
     const beta = releases.find((r) => r.prerelease);
-    const title = typeof app.title === "string" && app.title ? app.title : String(app.name);
+    const override = (I18N.apps && I18N.apps[app.id]) || {};
+    const title = typeof override.title === "string" && override.title
+      ? override.title
+      : (typeof app.title === "string" && app.title ? app.title : String(app.name));
+    const summary = typeof override.summary === "string" && override.summary ? override.summary : app.summary;
 
     const kind = el("p", { class: "kind" });
-    const category = CATEGORIES[app.category] || String(app.category || "");
+    const category = I18N.categories[app.category] || String(app.category || "");
     kind.append(title === app.name ? category : `${app.name} · ${category}`);
-    if (!releases.length) kind.append(" ", el("span", { class: "chip soon" }, "Coming soon"));
-    else if (!stable) kind.append(" ", el("span", { class: "chip beta" }, "Beta"));
+    if (!releases.length) kind.append(" ", el("span", { class: "chip soon" }, I18N.strings.comingSoon));
+    else if (!stable) kind.append(" ", el("span", { class: "chip beta" }, I18N.strings.beta));
 
     // The catalog names the application's page on this site, when it has one: the card leads there.
     const page = sitePage(app.guide);
@@ -109,12 +157,12 @@
     if (featured) {
       const cover = sitePicture(app.cover, "screens");
       node.append(el("div", { class: cover ? "cover" : "cover plain", "aria-hidden": "true" },
-        cover ? el("img", { src: cover, alt: "", width: "1280", height: "480", loading: "lazy" }) : tile(app, 72)));
+        cover ? el("img", { src: `${ROOT}${cover}`, alt: "", width: "1280", height: "480", loading: "lazy" }) : tile(app, 72)));
     }
     node.append(el("div", { class: "card-body" },
       el("div", { class: "card-head" }, tile(app, 48),
         el("div", {}, el("h3", {}, page ? el("a", { class: "card-link", href: page }, title) : title), kind)),
-      el("p", { class: "summary" }, app.summary),
+      el("p", { class: "summary" }, summary),
       details(app, stable, beta)));
     return node;
   }
@@ -123,15 +171,15 @@
     if (!app || !app.releases || !app.releases.length) return null;
     const release = app.releases[0];
     const label = el("span", {}, "NBT Manager ", el("b", {}, release.version));
-    if (release.prerelease) label.append(" ", el("span", { class: "chip beta" }, "Beta"));
+    if (release.prerelease) label.append(" ", el("span", { class: "chip beta" }, I18N.strings.beta));
     const notes = safeUrl(release.page);
-    return el("div", { class: "release" }, label, notes ? el("a", { href: notes }, "Release notes") : null);
+    return el("div", { class: "release" }, label, notes ? el("a", { href: notes }, I18N.strings.releaseNotes) : null);
   }
 
   function failed(grid) {
-    grid.replaceChildren(el("p", { class: "note" }, "The list could not be loaded. See ",
-      el("a", { href: "catalog.json" }, "catalog.json"), " or ",
-      el("a", { href: "https://github.com/NBTFoundry" }, "NBTFoundry on GitHub"), "."));
+    grid.replaceChildren(el("p", { class: "note" }, I18N.strings.loadFailedBefore,
+      el("a", { href: `${ROOT}catalog.json` }, "catalog.json"), I18N.strings.loadFailedOr,
+      el("a", { href: "https://github.com/NBTFoundry" }, I18N.strings.loadFailedGithub), I18N.strings.loadFailedAfter));
     grid.removeAttribute("aria-busy");
   }
 
@@ -141,7 +189,7 @@
     let catalog;
     try {
       // Pages lets browsers keep the file 10 minutes: an unused query and no-store skip every cache.
-      const response = await fetch(`catalog.json?t=${Date.now()}`, { cache: "no-store", headers: { Accept: "application/json" } });
+      const response = await fetch(`${ROOT}catalog.json?t=${Date.now()}`, { cache: "no-store", headers: { Accept: "application/json" } });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       catalog = await response.json();
       if (!catalog || !Array.isArray(catalog.apps)) throw new Error("no apps");
@@ -154,7 +202,7 @@
     // The featured ones first, in the catalog's order; the others by name, A to Z.
     const featured = apps.filter((a) => a.featured === true);
     const others = apps.filter((a) => a.featured !== true);
-    others.sort((a, b) => String(a.name).localeCompare(String(b.name), "en", { sensitivity: "base", numeric: true }));
+    others.sort((a, b) => String(a.name).localeCompare(String(b.name), I18N.locale, { sensitivity: "base", numeric: true }));
     const shelf = document.getElementById("app-featured");
     if (shelf) shelf.replaceChildren(...(await Promise.all(featured.map((a) => card(a, true)))));
     grid.replaceChildren(...(await Promise.all((shelf ? others : apps).map((a) => card(a, false)))));

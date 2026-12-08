@@ -2,10 +2,10 @@
 # SPDX-License-Identifier: MPL-2.0
 """The phone app's newest iPhone build that TestFlight gives external testers (the public
 link), for the catalog's `ios`: its build number and state from the App Store Connect API
-(read only), its version and runtime from Expo's list of builds. Apple says when a build passed
-Beta App Review and reached the testers, so no hold is needed. Needs ASC_KEY_ID, ASC_ISSUER_ID
-and ASC_PRIVATE_KEY (an App Store Connect API key, its .p8 text) and EXPO_TOKEN; without them,
-nothing is asked."""
+(read only), its version and runtime from the GitHub store-builds ledger (with optional
+Expo fallback while transitioning). Needs ASC_KEY_ID, ASC_ISSUER_ID and ASC_PRIVATE_KEY
+(an App Store Connect API key, its .p8 text), and optionally EXPO_TOKEN during transition;
+without the ASC credentials, nothing is asked."""
 
 import json
 import os
@@ -84,16 +84,16 @@ def asc_builds(token):
 
 def lookup(env=os.environ):
     """(build or None, what happened, for the log). Never raises."""
-    key_id, issuer, key, expo = (env.get(name) for name in ("ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_PRIVATE_KEY", "EXPO_TOKEN"))
-    if not key_id or not issuer or not key or not expo:
-        return None, "TestFlight not asked (no ASC_KEY_ID, ASC_ISSUER_ID, ASC_PRIVATE_KEY or EXPO_TOKEN)"
+    key_id, issuer, key = (env.get(name) for name in ("ASC_KEY_ID", "ASC_ISSUER_ID", "ASC_PRIVATE_KEY"))
+    if not key_id or not issuer or not key:
+        return None, "TestFlight not asked (no ASC_KEY_ID, ASC_ISSUER_ID or ASC_PRIVATE_KEY)"
     try:
         number = in_testing(asc_builds(asc_token(key_id, issuer, key)))
         if number is None:
             return None, "TestFlight gives external testers no build"
-        build = play_build.described(play_build.expo_builds(expo, "IOS"), number)
+        build = play_build.describe_build(number, "IOS", env)
         if build is None:
-            return None, f"TestFlight gives external testers {number}, unknown to Expo"
+            return None, f"TestFlight gives external testers {number}, unknown to build ledger"
         return build, f"TestFlight gives external testers {number} ({build['version']}, {build['runtime']})"
     except Exception as error:  # noqa: BLE001 - the catalog is built without it
         detail = getattr(error, "code", None)

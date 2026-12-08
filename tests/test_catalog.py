@@ -434,6 +434,54 @@ class CatalogTest(unittest.TestCase):
         self.assertIsNone(play_build.described(builds, 1013))
         self.assertEqual(play_build.lookup({})[0], None)
 
+    def test_github_builds_ledger_lookup(self):
+        ledger = {
+            "schema": 1,
+            "builds": [
+                {"platform": "android", "channel": "production", "version": "0.9.1", "build": 9001,
+                 "runtime": "0.9.1-aaaaaaaaaaaa", "commit": "a" * 40, "created": "2026-12-08T12:00:00Z"},
+                {"platform": "ios", "channel": "production", "version": "0.9.1", "build": 9001,
+                 "runtime": "0.9.1-bbbbbbbbbbbb", "commit": "a" * 40, "created": "2026-12-08T12:00:00Z"},
+            ],
+        }
+        self.assertEqual(
+            play_build.describe_build(9001, "ANDROID", env={}, fetch=lambda _url: ledger),
+            {"version": "0.9.1", "build": 9001, "runtime": "0.9.1-aaaaaaaaaaaa"},
+        )
+        self.assertEqual(
+            play_build.describe_build(9001, "IOS", env={}, fetch=lambda _url: ledger),
+            {"version": "0.9.1", "build": 9001, "runtime": "0.9.1-bbbbbbbbbbbb"},
+        )
+        self.assertIsNone(play_build.describe_build(9002, "ANDROID", env={}, fetch=lambda _url: ledger))
+
+        def missing(_url):
+            raise urllib.error.HTTPError(_url, 404, "Not Found", {}, io.BytesIO(b""))
+
+        self.assertEqual(play_build.github_builds("ANDROID", fetch=missing), [])
+        with unittest.mock.patch.object(
+            play_build, "expo_builds",
+            return_value=[{"appBuildVersion": "1015", "appVersion": "0.5.0", "runtime": {"version": "0.5.0-e0ba4cead921"}}],
+        ):
+            self.assertEqual(
+                play_build.describe_build(1015, "ANDROID", env={"EXPO_TOKEN": "tok"}, fetch=missing),
+                {"version": "0.5.0", "build": 1015, "runtime": "0.5.0-e0ba4cead921"},
+            )
+            self.assertIsNone(play_build.describe_build(1015, "ANDROID", env={}, fetch=missing))
+
+        with unittest.mock.patch.object(testflight_build, "asc_token", return_value="jwt"), \
+             unittest.mock.patch.object(
+                 testflight_build, "asc_builds",
+                 return_value={"data": [{"attributes": {"version": "9001"}, "relationships": {"buildBetaDetail": {"data": {"id": "b1"}}}}],
+                               "included": [{"type": "buildBetaDetails", "id": "b1", "attributes": {"externalBuildState": "IN_BETA_TESTING"}}]},
+             ), \
+             unittest.mock.patch.object(
+                 play_build, "describe_build",
+                 return_value={"version": "0.9.1", "build": 9001, "runtime": "0.9.1-bbbbbbbbbbbb"},
+             ):
+            found, msg = testflight_build.lookup({"ASC_KEY_ID": "k", "ASC_ISSUER_ID": "i", "ASC_PRIVATE_KEY": "p"})
+            self.assertEqual(found["build"], 9001)
+            self.assertIn("9001", msg)
+
     def test_testflight_builds(self):
         answer = {"data": [
             {"attributes": {"version": "6"}, "relationships": {"buildBetaDetail": {"data": {"id": "b6"}}}},

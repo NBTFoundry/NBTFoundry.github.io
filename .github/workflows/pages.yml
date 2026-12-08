@@ -45,7 +45,8 @@ jobs:
       - name: Test
         run: python3 -I -m unittest discover -s tests
       # The phone app's newest Google Play and TestFlight builds (tools/play_build.py,
-      # tools/testflight_build.py). Pull requests go without: their catalog keeps the published ones.
+      # tools/testflight_build.py, reading NBTFoundry/mobile-app's store-builds/builds.json
+      # with optional EXPO_TOKEN fallback during transition). Pull requests go without.
       - name: Catalog
         env:
           GITHUB_TOKEN: ${{ github.token }}

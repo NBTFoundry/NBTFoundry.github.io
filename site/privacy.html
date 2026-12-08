@@ -66,8 +66,10 @@
   <p data-i18n="privacy.crash.p2">Each sent report contains only the application name and version, phone app version, timing, exit
     signal or status, the stage the application had reached, CPU registers, the program or library and
     function where it failed, NBT Manager's start and end notes for that run, and the system log's lines
-    about the fault (process names and addresses), each in a fixed diagnostic format. Everything else the
-    application wrote, including any name, file name or free text, is omitted on the phone and refused by
+    about the fault (process names and addresses), each in a fixed diagnostic format. PCSX reports can
+    also include emulation settings, disc slot, save-state status and emulated memory access addresses.
+    Everything else the application wrote, including any name, file name or free text, is omitted on
+    the phone and refused by
     the intake. A random car tag tells reports from the same car apart from other cars': a hash of a
     random number NBT Manager picks on the car (or, from older versions, of one the phone picks for that
     car, replaced when you turn crash reports off). It is never made from the VIN, the car's network

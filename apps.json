@@ -62,42 +62,6 @@
    "iconSource": "release/icon.png"
   },
   {
-   "id": "drive-view",
-   "repo": "NBTFoundry/community-apps",
-   "name": "Drive View",
-   "summary": "Shows road speed, engine RPM, oil temperature and calculated gauge boost.",
-   "license": "MIT",
-   "category": "tool",
-   "iconSource": "release/icons/drive-view.png"
-  },
-  {
-   "id": "sprint-timer",
-   "repo": "NBTFoundry/community-apps",
-   "name": "Sprint Timer",
-   "summary": "Times acceleration from a standstill and displays a speed trace and saved records.",
-   "license": "MIT",
-   "category": "tool",
-   "iconSource": "release/icons/sprint-timer.png"
-  },
-  {
-   "id": "warmup-view",
-   "repo": "NBTFoundry/community-apps",
-   "name": "Warm-up View",
-   "summary": "Shows oil, coolant and transmission temperatures and their warm-up trends.",
-   "license": "MIT",
-   "category": "tool",
-   "iconSource": "release/icons/warmup-view.png"
-  },
-  {
-   "id": "shift-view",
-   "repo": "NBTFoundry/community-apps",
-   "name": "Shift View",
-   "summary": "Displays engine RPM and road speed with a selectable shift indicator.",
-   "license": "MIT",
-   "category": "tool",
-   "iconSource": "release/icons/shift-view.png"
-  },
-  {
    "id": "doom",
    "repo": "NBTFoundry/nf-doom",
    "name": "Doom",

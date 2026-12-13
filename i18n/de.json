@@ -294,7 +294,7 @@
     "install.lede": "Eine Installation per Kabel mit einem Computer, danach Apps, Updates und Einstellungen von Ihrem Android-Smartphone oder iPhone. Keine Kommandozeile, kein SSH-Client, kein manuelles Kopieren von Dateien.",
     "install.need.title": "Was Sie benötigen",
     "install.need.li1": "<b>Ein Fahrzeug mit NBT Evo und iDrive 6:</b> Der Startbildschirm zeigt große Kacheln nebeneinander. <a href=\"compatibility.html\">Fahrzeug prüfen</a>. Die Toyota GR Supra (A90) besitzt dieselbe Headunit und <a href=\"https://github.com/orgs/NBTFoundry/discussions/1\">funktioniert ebenfalls</a>, sobald sie für Apps codiert ist (<a href=\"#coding\">unten</a>).",
-    "install.need.li2": "<b>Ein ENET-Kabel</b> (OBD auf Ethernet, ca. 15 bis 25 €). Alternativ von einem Android-Telefon aus: ein WLAN-ENET-Adapter oder das Kabel an einem USB-Ethernet-Adapter (Telefon-App ab 0.4.0).",
+    "install.need.li2": "<b>Ein ENET-Kabel</b> (OBD auf Ethernet, ca. 15 bis 25 €). Alternativ von einem Android-Telefon aus: ein WLAN-ENET-Adapter oder das Kabel an einem USB-Ethernet-Adapter (Telefon-App ab 0.4.0). Tuning-Adapter wie der MHD Universal WiFi Adapter übertragen nur die Diagnose und erreichen die Headunit nicht.",
     "install.need.li3": "<b>Einmalig ein Computer:</b> Windows, macOS oder Linux mit Internetverbindung.",
     "install.need.li4": "<b>Ein Android-Smartphone oder iPhone</b> mit der App NBT Manager.",
     "install.need.li5": "<b>Ein Batterieladegerät</b> am Fahrzeug empfohlen: Die Zündung bleibt eine Weile eingeschaltet.",

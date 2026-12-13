@@ -294,7 +294,7 @@
     "install.lede": "パソコンとケーブルで一度だけ導入すれば、その後のアプリ導入・更新・設定はすべて Android または iPhone から行えます。コマンドラインや SSH クライアント、手動でのファイルコピーは一切不要です。",
     "install.need.title": "必要なもの",
     "install.need.li1": "<b>NBT Evo と iDrive 6 搭載の車：</b>ホーム画面に大きなタイルが横に並んでいます。<a href=\"compatibility.html\">対応車種を確認する</a>。Toyota GR Supra（A90）も同じヘッドユニットを搭載しており、アプリ向けにコーディングすれば<a href=\"https://github.com/orgs/NBTFoundry/discussions/1\">同様に動作します</a>（<a href=\"#coding\">後述</a>）。",
-    "install.need.li2": "<b>ENET ケーブル</b>（OBD–Ethernet 変換、約 15〜25 ユーロ）。パソコンの代わりに Android スマートフォンで行う場合は、Wi-Fi ENET アダプターまたは USB イーサネットアダプター＋ENET ケーブル（スマホアプリ 0.4.0 以降）を使用します。",
+    "install.need.li2": "<b>ENET ケーブル</b>（OBD–Ethernet 変換、約 15〜25 ユーロ）。パソコンの代わりに Android スマートフォンで行う場合は、Wi-Fi ENET アダプターまたは USB イーサネットアダプター＋ENET ケーブル（スマホアプリ 0.4.0 以降）を使用します。MHD Universal Wi-Fi アダプターなどのチューニング用アダプターは診断データしか通さず、ヘッドユニットに届きません。",
     "install.need.li3": "<b>パソコン（初回のみ）：</b>Windows、macOS、または Linux（インターネット接続必須）。",
     "install.need.li4": "<b>Android スマートフォンまたは iPhone</b>（NBT Manager アプリ入り）。",
     "install.need.li5": "<b>車両用バッテリー充電器</b>（推奨）：作業中はイグニッションをオンのままにします。",

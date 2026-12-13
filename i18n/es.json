@@ -294,7 +294,7 @@
     "install.lede": "Una única instalación por cable con ordenador y luego apps, actualizaciones y ajustes desde tu teléfono Android o iPhone. Sin línea de comandos, sin cliente SSH y sin copiar archivos a mano.",
     "install.need.title": "Lo que necesitas",
     "install.need.li1": "<b>Un coche con NBT Evo e iDrive 6:</b> la pantalla de inicio muestra grandes mosaicos lado a lado. <a href=\"compatibility.html\">Comprueba tu coche</a>. El Toyota GR Supra (A90) lleva la misma unidad principal y <a href=\"https://github.com/orgs/NBTFoundry/discussions/1\">también funciona</a>, una vez codificada para apps (<a href=\"#coding\">abajo</a>).",
-    "install.need.li2": "<b>Un cable ENET</b> (OBD a Ethernet, unos 15 a 25 €). Para hacerlo desde un teléfono Android en su lugar: un adaptador ENET Wi-Fi o el cable en un adaptador USB Ethernet (app móvil 0.4.0 y posteriores).",
+    "install.need.li2": "<b>Un cable ENET</b> (OBD a Ethernet, unos 15 a 25 €). Para hacerlo desde un teléfono Android en su lugar: un adaptador ENET Wi-Fi o el cable en un adaptador USB Ethernet (app móvil 0.4.0 y posteriores). Los adaptadores de tuning como el adaptador Wi-Fi Universal de MHD solo transmiten el diagnóstico y no llegan a la unidad principal.",
     "install.need.li3": "<b>Un ordenador, una sola vez:</b> Windows, macOS o Linux, con conexión a Internet.",
     "install.need.li4": "<b>Un teléfono Android o un iPhone</b> con la app NBT Manager.",
     "install.need.li5": "<b>Un cargador de batería</b> en el coche, recomendado: el contacto permanece encendido un rato.",

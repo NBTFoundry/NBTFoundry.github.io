@@ -294,7 +294,7 @@
     "install.lede": "用电脑通过网线完成一次安装，此后所有应用、更新和设置均可在 Android 手机或 iPhone 上操作。无需命令行，无需 SSH 客户端，无需手动拷贝文件。",
     "install.need.title": "准备工作",
     "install.need.li1": "<b>配备 NBT Evo 与 iDrive 6 的车辆：</b>主屏幕并排显示大磁贴。<a href=\"compatibility.html\">检查你的车辆</a>。Toyota GR Supra（A90）搭载相同主机，只需完成<a href=\"#coding\">应用编码</a>即可<a href=\"https://github.com/orgs/NBTFoundry/discussions/1\">正常使用</a>。",
-    "install.need.li2": "<b>一根 ENET 线</b>（OBD 转以太网，约 15 至 25 欧元）。如改用 Android 手机安装：需准备 Wi-Fi ENET 适配器，或将 ENET 线接在 USB 以太网转接器上（手机应用 0.4.0 及以上版本）。",
+    "install.need.li2": "<b>一根 ENET 线</b>（OBD 转以太网，约 15 至 25 欧元）。如改用 Android 手机安装：需准备 Wi-Fi ENET 适配器，或将 ENET 线接在 USB 以太网转接器上（手机应用 0.4.0 及以上版本）。MHD Universal Wi-Fi 适配器等调校适配器只传输诊断数据，无法连到主机。",
     "install.need.li3": "<b>一台电脑（仅需一次）：</b>Windows、macOS 或 Linux，并保持联网。",
     "install.need.li4": "<b>一部 Android 手机或 iPhone</b>，并已安装 NBT Manager 应用。",
     "install.need.li5": "<b>车载电瓶充电器</b>（建议）：安装期间需长时间保持通电。",

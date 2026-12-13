@@ -24,25 +24,24 @@
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
 {"@type":"Organization","@id":"https://nbtfoundry.github.io/#org","name":"NBTFoundry","url":"https://nbtfoundry.github.io/","logo":"https://nbtfoundry.github.io/assets/avatar-512.png","sameAs":["https://github.com/NBTFoundry"]},
-{"@type":"SoftwareApplication","name":"NBT Manager","applicationCategory":"UtilitiesApplication","operatingSystem":"Android; iOS; BMW NBT Evo (iDrive 6)","description":"Installs, updates and runs apps on BMW NBT Evo (iDrive 6) head units, as fitted to BMW, MINI and the Toyota GR Supra: Android Auto, live engine gauges, Doom and retro games.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"license":"https://mozilla.org/MPL/2.0/","publisher":{"@id":"https://nbtfoundry.github.io/#org"}},
+{"@type":"SoftwareApplication","name":"NBT Manager","applicationCategory":"UtilitiesApplication","operatingSystem":"Android; iOS; BMW NBT Evo (iDrive 6)","description":"Installs, updates and runs apps on BMW NBT Evo (iDrive 6) head units, as fitted to BMW, MINI and the Toyota GR Supra: Android Auto, live engine gauges, Doom and retro games.","offers":{"@type":"Offer","price":"0","priceCurrency":"EUR"},"downloadUrl":["https://play.google.com/store/apps/details?id=org.nbtfoundry.manager","https://apps.apple.com/app/id6842500882"],"license":"https://mozilla.org/MPL/2.0/","publisher":{"@id":"https://nbtfoundry.github.io/#org"}},
 {"@type":"FAQPage","mainEntity":[
 {"@type":"Question","name":"What does it cost?","acceptedAnswer":{"@type":"Answer","text":"Nothing. NBT Manager and every app are free and open source, with no account, no ads and no tracking. You only buy the cable."}},
 {"@type":"Question","name":"Which cars does it work on?","acceptedAnswer":{"@type":"Answer","text":"Cars with BMW's NBT Evo head unit and iDrive 6, whose home screen shows large tiles side by side: many BMW F and G series from about 2016 to 2019, MINI with navigation and the Toyota GR Supra."}},
 {"@type":"Question","name":"Does it change iDrive?","acceptedAnswer":{"@type":"Answer","text":"It adds one entry, App Manager, to the iDrive menu. Your apps start from there; it replaces nothing BMW put on the screen."}},
 {"@type":"Question","name":"Can I undo it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each app is removed from the phone, and the desktop installer removes NBT Manager itself."}},
-{"@type":"Question","name":"Does it work with an iPhone?","acceptedAnswer":{"@type":"Answer","text":"Yes: the iPhone app is in testing on TestFlight, open to anyone. NBT Manager's first install on the car needs the desktop installer; the iPhone does the rest."}},
+{"@type":"Question","name":"Does it work with an iPhone?","acceptedAnswer":{"@type":"Answer","text":"Yes: the iPhone app is on the App Store. NBT Manager's first install on the car needs the desktop installer; the iPhone does the rest."}},
 {"@type":"Question","name":"My car has no Wi-Fi. Can I still use it?","acceptedAnswer":{"@type":"Answer","text":"Yes, with an Android phone: pair it over a USB data cable (beta). Installs, updates, files and settings then go through the cable. On iPhone the app needs the car's Wi-Fi."}},
 {"@type":"Question","name":"Can I try new versions first?","acceptedAnswer":{"@type":"Answer","text":"Yes. Join the phone app's test on Google Play or, for iPhone, on TestFlight, open to anyone, then turn on Beta releases in the app's settings: new NBT Manager and app versions arrive before everyone else."}}
 ]}]}
 </script>
 </head>
 <body>
-<a class="strip" href="beta.html">
+<a class="strip" href="index.html#start">
   <span class="wrap strip-inner">
-    <span class="strip-tag" data-i18n="common.strip.tag">Beta</span>
-    <span class="strip-text" data-i18n-html="common.strip.text"><b>Testers wanted</b><span class="strip-more">: the phone app is in testing, open to
-      anyone</span></span>
-    <span class="strip-go" data-i18n="common.strip.go">Join the test</span>
+    <span class="strip-tag" data-i18n="common.strip.tag">New</span>
+    <span class="strip-text" data-i18n-html="common.strip.text"><b>The phone app is out</b><span class="strip-more">: free, for everyone</span></span>
+    <span class="strip-go" data-i18n="common.strip.get">Get the app</span>
   </span>
 </a>
 <header class="bar">
@@ -186,8 +185,7 @@
         <li><b data-i18n="index.car.check2Title">Toyota GR Supra</b><span data-i18n-html="index.car.check2Body">The A90 has the same head unit behind Toyota's menus. It works once the
           head unit is <a href="install.html#coding">coded for apps</a>, as an
           <a href="https://github.com/orgs/NBTFoundry/discussions/1">owner reported</a>.</span></li>
-        <li><b data-i18n="index.car.check3Title">The phone</b><span data-i18n-html="index.car.check3Body">An Android phone, or an iPhone (in testing on
-          <a href="beta.html#iphone">TestFlight</a>).</span></li>
+        <li><b data-i18n="index.car.check3Title">The phone</b><span data-i18n-html="index.car.check3Body">An Android phone or an iPhone.</span></li>
         <li><b data-i18n="index.car.check4Title">Not sure?</b><span data-i18n-html="index.car.check4Body"><a href="https://github.com/orgs/NBTFoundry/discussions/categories/q-a">Ask in
           the discussions</a> with your model, year and a photo of the home screen.</span></li>
       </ul>
@@ -232,11 +230,13 @@
         <h3 data-i18n="index.start.step2Title">Pair your phone</h3>
         <p data-i18n="index.start.step2Body">Open the NBT Manager app, scan the code on the car's screen and compare six digits.
           No Wi-Fi in the head unit? An Android phone pairs over a USB cable (beta).</p>
-        <p class="fine" data-i18n-html="index.start.step2Fine">The app is in testing on Google Play and, for iPhone, on TestFlight, open to anyone:
-          <a href="beta.html">join the test</a> or
-          <a href="https://github.com/NBTFoundry/mobile-app">build it from source</a>.
-          <a href="https://github.com/orgs/NBTFoundry/discussions/categories/announcements">Announcements</a>
-          will say when it opens to everyone.</p>
+        <div class="actions store">
+          <a class="button primary" href="https://play.google.com/store/apps/details?id=org.nbtfoundry.manager">Google Play</a>
+          <a class="button primary" href="https://apps.apple.com/app/id6842500882">App Store</a>
+        </div>
+        <p class="fine" data-i18n-html="index.start.step2Fine">Get the phone app free on <a href="https://play.google.com/store/apps/details?id=org.nbtfoundry.manager">Google Play</a> or the <a href="https://apps.apple.com/app/id6842500882">App Store</a>,
+          or <a href="https://github.com/NBTFoundry/mobile-app">build it from source</a>. For new versions first,
+          <a href="beta.html">become a beta tester</a>.</p>
       </li>
       <li>
         <h3 data-i18n="index.start.step3Title">Install apps</h3>
@@ -272,7 +272,8 @@
       <div class="beta-copy">
         <p class="eyebrow" data-i18n="index.beta.eyebrow">Beta testing</p>
         <h2 data-i18n="index.beta.title">Become a beta tester</h2>
-        <p data-i18n="index.beta.desc">The phone app is in testing, open to anyone. Join in three steps, get new versions before everyone else and tell us how they run in your car.</p>
+        <p data-i18n="index.beta.desc">Get new versions of the phone app and NBT Manager before everyone else and tell us how they
+          run in your car. Open to anyone, in three steps.</p>
         <div class="actions">
           <a class="button primary" href="beta.html" data-i18n="common.strip.go">Join the test</a>
           <a class="button" href="https://github.com/orgs/NBTFoundry/discussions/2" data-i18n="index.beta.compatReports">Compatibility reports</a>
@@ -296,8 +297,8 @@
         </li>
         <li>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.5l2.6 5.3 5.9.8-4.3 4.1 1 5.8L12 16.8l-5.2 2.7 1-5.8-4.3-4.1 5.9-.8z"/></svg>
-          <div><b data-i18n="index.beta.perk4Title">Open it to everyone</b><span data-i18n="index.beta.perk4Body">Google Play makes the app public only after its closed test: every
-            tester counts.</span></div>
+          <div><b data-i18n="index.beta.perk4Title">Shape what comes next</b><span data-i18n="index.beta.perk4Body">Tester reports decide what gets
+            fixed and built next.</span></div>
         </li>
       </ul>
     </div>
@@ -393,9 +394,8 @@
         <p data-i18n="index.faq.a8">Only Doom's shareware episode. For the emulators you bring games you have the right to use, from the
           phone or a USB stick.</p></details>
       <details><summary data-i18n="index.faq.q9">Does it work with an iPhone?</summary>
-        <p data-i18n-html="index.faq.a9">Yes: the iPhone app is in testing on TestFlight, open to anyone
-          (<a href="beta.html#iphone">join on iPhone</a>). NBT Manager's first install on the car needs the
-          desktop installer; the iPhone does the rest.</p></details>
+        <p data-i18n-html="index.faq.a9">Yes: the iPhone app is on the <a href="https://apps.apple.com/app/id6842500882">App Store</a>.
+          NBT Manager's first install on the car needs the desktop installer; the iPhone does the rest.</p></details>
       <details><summary data-i18n="index.faq.q10">My car has no Wi-Fi. Can I still use it?</summary>
         <p data-i18n-html="index.faq.a10">Yes, with an Android phone: pair it over a USB data cable (beta). Installs, updates, files and settings
           then go through the cable. On iPhone the app needs the car's Wi-Fi.
@@ -436,18 +436,6 @@
     </div>
   </section>
 
-  <section id="soon" class="wrap section">
-    <div class="section-head">
-      <p class="eyebrow" data-i18n="index.soon.eyebrow">Roadmap</p>
-      <h2 data-i18n="index.soon.title">Coming soon</h2>
-    </div>
-    <ul class="features">
-      <li><h3 data-i18n="index.soon.s1Title">Public on Google Play</h3><p data-i18n-html="index.soon.s1Body">The phone app for everyone. It is in closed testing today: <a href="beta.html">join the test</a> to
-        help it get there.</p></li>
-      <li><h3 data-i18n="index.soon.s2Title">iPhone on the App Store</h3><p data-i18n-html="index.soon.s2Body">The iPhone app for everyone. It is in testing on TestFlight today:
-        <a href="beta.html#iphone">join on iPhone</a> to help it get there.</p></li>
-    </ul>
-  </section>
 
   <section id="community" class="wrap section">
     <div class="section-head">

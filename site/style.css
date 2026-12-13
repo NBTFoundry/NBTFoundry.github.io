@@ -277,6 +277,7 @@ dialog.lang-dialog h2 { font-size: 22px; margin-top: 12px; }
 .more-links { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 10px 0 4px; font-weight: 600; }
 .note { margin-top: 20px; color: var(--muted); font-size: 14px; }
 #support .actions { justify-content: flex-start; margin-top: 0; }
+.actions.store { justify-content: flex-start; margin-top: 14px; }
 
 /* Will it work on my car? */
 .compat { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; align-items: start; }

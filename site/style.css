@@ -295,6 +295,15 @@ dialog.lang-dialog h2 { font-size: 22px; margin-top: 12px; }
 .needs div { display: grid; gap: 2px; font-size: 15px; }
 .needs span { color: var(--muted); }
 .needs.four { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.needs .no svg { stroke: var(--amber); }
+/* Get started: three columns, the adapter note under the cable; one column on phones. */
+#start .needs { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0 16px; }
+@media (max-width: 860px) {
+  #start .needs { grid-template-columns: minmax(0, 1fr); }
+  #start .needs li { order: 2; }
+  #start .needs li:first-child { order: 0; }
+  #start .needs .no { order: 1; }
+}
 
 .steps { list-style: none; padding: 0; margin: 0; counter-reset: step;
   display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; }

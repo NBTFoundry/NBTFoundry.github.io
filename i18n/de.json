@@ -58,6 +58,9 @@
     "shift-view": {
       "summary": "Zeigt Motordrehzahl und Geschwindigkeit mit einer wählbaren Schaltanzeige."
     },
+    "compass": {
+      "summary": "Die Fahrtrichtung als Kompass im Navigationsfeld des Kombiinstruments 6WB, auf Chinesisch oder Englisch. Weicht der Navigation des Autos."
+    },
     "doom": {
       "summary": "Der Shooter von 1993 (PrBoom+) mit seiner Shareware-Episode, gesteuert über den iDrive-Controller oder ein Gamepad."
     },

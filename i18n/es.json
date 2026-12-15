@@ -58,6 +58,9 @@
     "shift-view": {
       "summary": "Muestra las revoluciones del motor y la velocidad con un indicador de cambio seleccionable."
     },
+    "compass": {
+      "summary": "El rumbo del coche como una brújula en el campo de navegación del cuadro de instrumentos 6WB, en chino o en inglés. Cede el sitio a la navegación del coche."
+    },
     "doom": {
       "summary": "El juego de disparos de 1993 (PrBoom+) con su episodio shareware, con el mando iDrive o un mando USB."
     },

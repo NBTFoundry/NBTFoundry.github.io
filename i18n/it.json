@@ -58,6 +58,9 @@
     "shift-view": {
       "summary": "Mostra regime motore e velocità con un indicatore di cambiata configurabile."
     },
+    "compass": {
+      "summary": "La direzione dell’auto come bussola nel campo di navigazione del quadro strumenti 6WB, in cinese o in inglese. Lascia il posto alla navigazione dell’auto."
+    },
     "doom": {
       "summary": "Lo sparatutto del 1993 (PrBoom+) con l’episodio shareware, con il controller iDrive o un gamepad."
     },

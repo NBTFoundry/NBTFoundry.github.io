@@ -98,6 +98,15 @@
    "iconSource": "release/icons/shift-view.png"
   },
   {
+   "id": "compass",
+   "repo": "NBTFoundry/community-apps",
+   "name": "Compass",
+   "summary": "The car's heading as a compass dial on the 6WB instrument cluster's navigation field, in Chinese or English. Gives way to the car's navigation.",
+   "license": "MPL-2.0 (fonts OFL-1.1)",
+   "category": "tool",
+   "iconSource": "release/icon.png"
+  },
+  {
    "id": "doom",
    "repo": "NBTFoundry/nf-doom",
    "name": "Doom",

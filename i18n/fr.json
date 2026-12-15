@@ -58,6 +58,9 @@
     "shift-view": {
       "summary": "Affiche le régime moteur et la vitesse avec un indicateur de passage de rapport réglable."
     },
+    "compass": {
+      "summary": "Le cap de la voiture sous forme de boussole dans le champ de navigation du combiné d’instruments 6WB, en chinois ou en anglais. S’efface devant la navigation de la voiture."
+    },
     "doom": {
       "summary": "Le jeu de tir de 1993 (PrBoom+) avec son épisode shareware, à la molette iDrive ou à la manette."
     },

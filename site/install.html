@@ -65,9 +65,10 @@
       <b>Connect</b> and stops on an earlier NBT (<code>NBT_…</code>).</li>
     <li data-i18n-html="install.prereq.li2"><b>iDrive 6:</b> tiles side by side on the home screen (<a href="compatibility.html">check</a>).</li>
     <li data-i18n-html="install.prereq.li3"><b>Coded for apps:</b> <code>REMOTE_HMI</code>, <code>A4A</code>, <code>A4A_REMOTE_APPS</code> aktiv.
-      <b>Connect</b> says so, and offers to code it (<a href="#coding">below</a>).</li>
+      <b>Connect</b> says so; if not, code them yourself (<a href="#coding">below</a>).</li>
     <li data-i18n-html="install.prereq.li4"><b>Wi-Fi Direct, for the phone:</b> most units have it; the earliest software has none. <b>Connect</b>
-      says when it is missing: an Android phone then pairs over a USB cable (beta, <a href="#usb">below</a>).</li>
+      says when it is missing: an Android phone then pairs over a USB cable (beta, <a href="#usb">below</a>). Some cars
+      with factory CarPlay need it coded (<a href="#wifi">below</a>).</li>
   </ul>
 
   <h2 data-i18n="install.step1.title">1. Connect</h2>
@@ -93,12 +94,14 @@
   </ul>
 
   <p id="coding" data-i18n-html="install.coding.intro"><b>App Manager does not appear?</b> iDrive loads apps only on a head unit coded for them. Some cars are not, the Supra among them: the install
-    succeeds and nothing shows. On <b>Connect</b>, the installer (0.6.0 and later) says whether the head unit is coded for apps:</p>
+    succeeds and nothing shows. On <b>Connect</b>, the installer (0.6.0 and later) says whether the head unit is coded for apps. If not:</p>
   <ul>
-    <li data-i18n-html="install.coding.li1">Not coded: press <b>Code for apps</b>. After asking, it sets <code>REMOTE_HMI</code>, <code>A4A</code> and
-      <code>A4A_REMOTE_APPS</code> to <b>aktiv</b> and keeps the values it found: <b>Restore coding</b> puts them back.</li>
-    <li data-i18n="install.coding.li2">Restart the head unit when asked. Nothing needs installing again.</li>
-    <li data-i18n-html="install.coding.li3">Or code it yourself with BimmerCode (expert mode) or E-Sys: module <b>HU_NBT</b>, the same three values.</li>
+    <li data-i18n-html="install.coding.li1">Code module <b>HU_NBT</b> with BimmerCode (expert mode) or E-Sys: <code>REMOTE_HMI</code>, <code>A4A</code> and
+      <code>A4A_REMOTE_APPS</code> to <b>aktiv</b>.</li>
+    <li data-i18n="install.coding.li2">App Manager appears once the head unit has restarted. Nothing needs installing again.</li>
+    <li data-i18n-html="install.coding.li3"><b>Code for apps</b>, if your installer or phone app still shows it: do not use it. On a Supra its
+      values went back after the restart and left the head unit's coding faulty. Used it already? Check the coding with
+      BimmerCode: its recovery fixes it.</li>
   </ul>
   <p data-i18n="install.coding.risk">Coding is at your own risk too.</p>
 
@@ -106,6 +109,10 @@
   <ul>
     <li data-i18n-html="install.step4.li1">In iDrive, open <b>App Manager</b>, then the cog (<b>Settings</b>) › <b>Phone</b> › <b>Pair a phone</b>. The car shows a Wi-Fi code.</li>
     <li data-i18n-html="install.step4.li2">In the NBT Manager phone app, press <b>Pair a car</b>, scan the code and compare the six digits on both screens.</li>
+    <li id="wifi" data-i18n-html="install.step4.wifi"><b>Wi-Fi unavailable when pairing?</b> Seen on cars with factory CarPlay. Code module
+      <b>HU_NBT</b> with BimmerCode or E-Sys, at your own risk: <code>WLAN_STATUS</code>, <code>WLAN_WIFI_DIRECT</code>,
+      <code>ENT_MIRACAST</code>, <code>ENT_MIRACAST_DISPLAY_SETTINGS</code> and <code>ENT_MC_WLAN_STREAM_DMP</code> to <b>aktiv</b>.
+      Or pair over USB, next.</li>
     <li id="usb" data-i18n-html="install.step4.li3"><b>No Wi-Fi, or a cable instead</b> (Android, NBT Manager beta): on the car choose <b>Add Phone</b> › <b>USB</b>,
       plug in the unlocked phone with a data cable, press <b>Pair via USB</b> in the app and answer <b>Yes</b> on the car.</li>
   </ul>

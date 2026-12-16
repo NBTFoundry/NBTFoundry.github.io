@@ -37,7 +37,7 @@
 </header>
 <main class="wrap section prose">
   <h1 data-i18n="common.footer.privacy">Privacy</h1>
-  <p class="lede-left" data-i18n-html="privacy.lede">NBT Manager for Android and iPhone (<code>org.nbtfoundry.manager</code>). Updated December 6, 2026.</p>
+  <p class="lede-left" data-i18n-html="privacy.lede">NBT Manager for Android and iPhone (<code>org.nbtfoundry.manager</code>). Updated December 16, 2026.</p>
 
   <h2 data-i18n="privacy.noAccount.title">No account, no advertising</h2>
   <p data-i18n="privacy.noAccount.p1">The app has no account and no advertising. NBTFoundry receives basic app launch counts
@@ -77,6 +77,21 @@
   <p data-i18n-html="privacy.crash.p3"><b>More › Settings › Send crash reports from the car</b> turns this off at any time and
     cancels ongoing collection, aborts active uploads and deletes pending reports. Data already sent cannot be recalled.</p>
 
+  <h2 id="reports" data-i18n="privacy.reports.title">Problem reports, which you send yourself</h2>
+  <p data-i18n-html="privacy.reports.p1"><b>More › Help › Report a problem</b> sends NBTFoundry what you write, what the report is about,
+    the app's version and language, the phone's model and Android or iOS version, NBT Manager's version on
+    the selected car and whether the phone reaches it by Wi-Fi or USB, and what you choose to attach: logs
+    read from the car (NBT Manager's, iDrive's, an application's and its newest crash report), what the app
+    did since it was opened, up to three pictures, and a contact such as an email address if you give one.
+    Nothing is sent before you tap Send.</p>
+  <p data-i18n="privacy.reports.p2">Before a log is kept or sent, the phone masks identifying text in it (VINs, MAC and IP addresses,
+    Wi-Fi names and keys, device names, serial numbers, the names of your files), and the server masks
+    addresses and VINs again. A log can still hold other text an application wrote: you can read each one
+    before sending. Pictures are sent as they are. Reports go over HTTPS to the same server as car crash
+    reports, with no account and no analytics ID. Logs, pictures and your contact are deleted automatically
+    after 90 days; your text and the versions stay in our private bug tracker while the problem is
+    followed. The app shows a code for each report: quote it to ask us about a report or to have it deleted.</p>
+
   <h2 data-i18n="privacy.kept.title">Kept on your phone</h2>
   <ul>
     <li data-i18n="privacy.kept.li1">Your paired cars: their names, selected USB/Wi-Fi connection and car address or random USB identity, and the phone's signing key for each, which stays in
@@ -84,7 +99,7 @@
     <li data-i18n="privacy.kept.li2">The application packages you downloaded, and your settings.</li>
     <li data-i18n="privacy.kept.li3">Logs and crash reports you read from a car by hand. They leave the phone only when you share
       them; scrubbed car crash reports collected automatically are deleted once sent or when you turn
-      crash reporting off.</li>
+      crash reporting off. A problem report you wrote waits on the phone until it is sent, for 14 days at most.</li>
   </ul>
   <p data-i18n="privacy.kept.note">On Android, uninstalling the app deletes all of it, and the app is excluded from backups. On iPhone,
     signing keys and paired cars stay on the device, are excluded from backups, and leftover Keychain entries
@@ -112,7 +127,7 @@
     <li data-i18n-html="privacy.connections.li7"><b>Your browser</b>, when you tap a Search button on an application's phone page: it opens a
       Google search for the words the button shows, such as a fault code. The app itself sends nothing.</li>
     <li data-i18n-html="privacy.connections.li8"><b>Scaleway</b> (Paris, France), when automatic car crash reporting is on and an
-      application or NBT Manager crashes: the scrubbed crash report described above (<a href="https://www.scaleway.com/en/privacy-policy/">Scaleway's privacy policy</a>).</li>
+      application or NBT Manager crashes, and when you send a problem report: the scrubbed crash report or the problem report described above (<a href="https://www.scaleway.com/en/privacy-policy/">Scaleway's privacy policy</a>).</li>
   </ul>
   <p data-i18n="privacy.connections.note">The app makes no other connection. It keeps itself up to date: it downloads its own updates and
     starts them the next time it opens, with no switch. When it opens, it also looks for new versions of

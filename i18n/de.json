@@ -79,6 +79,12 @@
     "picodrive": {
       "title": "Mega-Drive-Spiele",
       "summary": "Ihre eigenen Spiele für Mega Drive, Mega-CD, 32X und Master System."
+    },
+    "mdeck-shift": {
+      "summary": "Schaltblitz mit den Seiten SHIFT, LAUNCH und WARM-UP, für Motoren mit einem oder zwei DMEs (erkennt es selbst). Liest nur."
+    },
+    "mdeck-gauges": {
+      "summary": "Live-Motoranzeigen: bei Twin-DME-Motoren jede Bank für sich, bei Autos mit einem DME ein großes Rundinstrument. Liest nur."
     }
   },
   "strings": {

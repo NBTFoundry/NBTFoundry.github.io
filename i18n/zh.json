@@ -79,6 +79,12 @@
     "picodrive": {
       "title": "Mega Drive 游戏",
       "summary": "运行你合法拥有的 Mega Drive、Mega-CD、32X 和 Master System 游戏。"
+    },
+    "mdeck-shift": {
+      "summary": "换挡灯，含 SHIFT、LAUNCH 和 WARM-UP 页面，适用于单 DME 或双 DME 发动机（自动识别）。只读。"
+    },
+    "mdeck-gauges": {
+      "summary": "实时发动机仪表：双 DME 发动机每列气缸单独显示，单 DME 车型显示一个大表盘。只读。"
     }
   },
   "strings": {

@@ -79,6 +79,12 @@
     "picodrive": {
       "title": "Juegos de Mega Drive",
       "summary": "Tus juegos propios de Mega Drive, Mega-CD, 32X y Master System."
+    },
+    "mdeck-shift": {
+      "summary": "Luces de cambio con las páginas SHIFT, LAUNCH y WARM-UP, para motores con uno o dos DME (lo detecta solo). Solo lectura."
+    },
+    "mdeck-gauges": {
+      "summary": "Indicadores del motor en directo: cada bancada por separado en motores con dos DME, un gran reloj en coches con un DME. Solo lectura."
     }
   },
   "strings": {

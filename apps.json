@@ -107,6 +107,24 @@
    "iconSource": "release/icon.png"
   },
   {
+   "id": "mdeck-shift",
+   "repo": "NBTFoundry/community-apps",
+   "name": "MDeck Shift",
+   "summary": "Shift lights with SHIFT, LAUNCH and WARM-UP pages, for engines with one or two DMEs (found by itself). Reads only.",
+   "license": "MPL-2.0",
+   "category": "tool",
+   "iconSource": "release/icon.png"
+  },
+  {
+   "id": "mdeck-gauges",
+   "repo": "NBTFoundry/community-apps",
+   "name": "MDeck Gauges",
+   "summary": "Live engine gauges: each bank on its own on twin-DME engines, one big dial on single-DME cars. Reads only.",
+   "license": "MPL-2.0",
+   "category": "tool",
+   "iconSource": "release/icon.png"
+  },
+  {
    "id": "doom",
    "repo": "NBTFoundry/nf-doom",
    "name": "Doom",

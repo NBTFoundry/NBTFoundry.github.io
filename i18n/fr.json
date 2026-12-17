@@ -79,6 +79,12 @@
     "picodrive": {
       "title": "Jeux Mega Drive",
       "summary": "Vos jeux Mega Drive, Mega-CD, 32X et Master System."
+    },
+    "mdeck-shift": {
+      "summary": "Témoins de passage de rapport avec les pages SHIFT, LAUNCH et WARM-UP, pour les moteurs à un ou deux DME (détecté seul). Lecture seule."
+    },
+    "mdeck-gauges": {
+      "summary": "Jauges moteur en direct : chaque banc à part sur les moteurs à deux DME, un grand cadran sur les voitures à un DME. Lecture seule."
     }
   },
   "strings": {

@@ -225,8 +225,24 @@ dialog.lang-dialog h2 { font-size: 22px; margin-top: 12px; }
 /* Applications: the featured ones with a capture, the others in a grid. */
 .featured { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
 .app-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 16px; }
-.app-groups > .note { margin-top: 28px; }
-.featured + .app-groups > .app-group:first-child .sub-head { margin-top: 44px; }
+/* Every application folded under its category: closed, a row with the category's icons. */
+.app-groups { display: grid; gap: 12px; margin-top: 28px; }
+.app-groups > .note { margin-top: 0; }
+.app-group > summary {
+  display: flex; align-items: center; gap: 12px; padding: 16px 20px; cursor: pointer; list-style: none;
+  background: var(--panel); border: 1px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow);
+}
+.app-group > summary::-webkit-details-marker { display: none; }
+.app-group > summary::after { content: "+"; flex: none; color: var(--muted); font-size: 22px; font-weight: 400; line-height: 1; transition: rotate 0.15s ease; }
+.app-group[open] > summary::after { rotate: 45deg; color: var(--amber); }
+.app-group > summary:hover { border-color: var(--accent); }
+.app-group h3 { font-size: 19px; }
+.group-count { color: var(--muted); font-size: 13px; font-weight: 700; padding: 1px 8px; border: 1px solid var(--line); border-radius: 999px; }
+/* One row: the icons that do not fit wrap out of sight, none is cut. */
+.group-icons { display: flex; flex: 1; flex-wrap: wrap; justify-content: flex-end; gap: 8px; min-width: 0; height: 28px; overflow: hidden; }
+.group-icons .tile, .group-icons .tile img { width: 28px; height: 28px; border-radius: 6px; font-size: 11px; }
+.app-group[open] .group-icons { visibility: hidden; }
+.app-group > .app-grid { margin: 16px 0 12px; }
 .app-grid .summary { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; line-clamp: 4; overflow: hidden; }
 .app-grid .card:has(.more[open]) .summary { display: block; }
 .card {
@@ -443,6 +459,7 @@ dialog.lang-dialog h2 { font-size: 22px; margin-top: 12px; }
   .checks { grid-template-columns: minmax(0, 1fr); }
   .footer { margin-top: 68px; }
   .footer-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .app-group > summary { padding: 14px 16px; }
   .hero-inner { padding-top: 52px; }
   .display { margin-top: 40px; }
   .display-screen { border-width: 6px; border-radius: 7px; }
@@ -459,7 +476,7 @@ dialog.lang-dialog h2 { font-size: 22px; margin-top: 12px; }
 }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .slide, .fork-tile::after, .card-link::after, .faq summary::after, .strip-go::after { transition: none; }
+  .slide, .fork-tile::after, .card-link::after, .faq summary::after, .app-group > summary::after, .strip-go::after { transition: none; }
 }
 
 .prose { max-width: 720px; }

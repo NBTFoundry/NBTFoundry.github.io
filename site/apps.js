@@ -98,7 +98,8 @@
     return ((bytes[0] << 8) | bytes[1]) % 360;
   }
 
-  // The grid's groups, by category; one the list does not name goes to the first.
+  // The categories the applications fold under; an application whose category the list
+  // does not name goes to the first.
   const GROUPS = [
     { label: "groupTools", categories: ["tool", "system"] },
     { label: "groupGames", categories: ["game", "emulator"] },
@@ -161,7 +162,8 @@
     // The catalog names the application's page on this site, when it has one: the card leads there.
     const page = sitePage(app.guide);
     const classes = `${featured ? "card featured-card" : "card"}${page ? " linked" : ""}`;
-    const node = el("article", { class: classes, id: `app-${app.id}` });
+    // Its place in the page is the card under its category; the featured one is a second view.
+    const node = el("article", { class: classes, id: featured ? null : `app-${app.id}` });
     node.style.setProperty("--hue", String(await hue(app.id)));
     if (featured) {
       const cover = sitePicture(app.cover, "screens");
@@ -174,6 +176,16 @@
       el("p", { class: "summary", title: featured ? null : summary }, summary),
       details(app, stable, beta)));
     return node;
+  }
+
+  // A link to an application (#app-<id>) opens the category it is folded under.
+  function reveal() {
+    if (!/^#app-[\w-]+$/.test(location.hash)) return;
+    const target = document.getElementById(location.hash.slice(1));
+    const group = target && target.closest("details.app-group");
+    if (!group) return;
+    group.open = true;
+    target.scrollIntoView();
   }
 
   function managerLine(app) {
@@ -208,26 +220,37 @@
       return;
     }
     const apps = catalog.apps.filter((a) => a && a.id !== "manager");
-    // The featured ones first, in the catalog's order; the others in groups, the released
-    // ones before those still in beta, then by name, A to Z.
+    // The featured ones first, in the catalog's order; then every application folded under
+    // its category, the released ones before those still in beta, then by name, A to Z.
     const shelf = document.getElementById("app-featured");
     const featured = shelf ? apps.filter((a) => a.featured === true) : [];
-    const others = apps.filter((a) => !featured.includes(a));
     const released = (a) => Array.isArray(a.releases) && a.releases.some((r) => !r.prerelease);
-    others.sort((a, b) => Number(released(b)) - Number(released(a))
+    const sorted = [...apps].sort((a, b) => Number(released(b)) - Number(released(a))
       || String(a.name).localeCompare(String(b.name), I18N.locale, { sensitivity: "base", numeric: true }));
     if (shelf) shelf.replaceChildren(...(await Promise.all(featured.map((a) => card(a, true)))));
+    const named = (a) => GROUPS.some((g) => g.categories.includes(a.category));
     const groups = [];
     for (const [at, group] of GROUPS.entries()) {
-      const named = (a) => GROUPS.some((g) => g.categories.includes(a.category));
-      const members = others.filter((a) => group.categories.includes(a.category) || (at === 0 && !named(a)));
+      const members = sorted.filter((a) => group.categories.includes(a.category) || (at === 0 && !named(a)));
       if (!members.length) continue;
-      groups.push(el("section", { class: "app-group" },
-        el("h3", { class: "sub-head" }, I18N.strings[group.label]),
+      // Closed, the category shows its applications' icons.
+      const icons = el("span", { class: "group-icons", "aria-hidden": "true" });
+      for (const app of members) {
+        const icon = tile(app, 28);
+        icon.style.setProperty("--hue", String(await hue(app.id)));
+        icons.append(icon);
+      }
+      groups.push(el("details", { class: "app-group" },
+        el("summary", {},
+          el("h3", {}, I18N.strings[group.label]),
+          el("span", { class: "group-count" }, String(members.length)),
+          icons),
         el("div", { class: "app-grid" }, ...(await Promise.all(members.map((a) => card(a, false)))))));
     }
     grid.replaceChildren(...groups);
     grid.removeAttribute("aria-busy");
+    reveal();
+    addEventListener("hashchange", reveal);
 
     const manager = managerLine(catalog.apps.find((a) => a && a.id === "manager"));
     const slot = document.getElementById("manager-release");

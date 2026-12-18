@@ -348,6 +348,14 @@ class CatalogTest(unittest.TestCase):
         app = self.build()["apps"][0]
         self.assertEqual((app["title"], app["featured"], app["cover"], app["guide"]), (None, False, None, None))
 
+    def test_a_cover_in_the_site_carries_its_digest(self):
+        self.allow([{"id": "doom", "repo": "NBTFoundry/nf-doom", "cover": "screens/doom.webp"}])
+        self.assertNotIn("coverSha256", self.build()["apps"][0])
+        screens = Path(self.folder, "site", "screens")
+        screens.mkdir(parents=True)
+        (screens / "doom.webp").write_bytes(b"RIFF picture")
+        self.assertEqual(self.build()["apps"][0]["coverSha256"], hashlib.sha256(b"RIFF picture").hexdigest())
+
     def test_crash_intake_endpoint(self):
         self.apps.write_text(json.dumps({
             "crashIntake": "https://crash.example.test",

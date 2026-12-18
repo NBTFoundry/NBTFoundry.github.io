@@ -8,6 +8,7 @@ verified (tools/nbt_files.py); a file the previous catalog already verified
 
 import argparse
 import calendar
+import hashlib
 import json
 import os
 import re
@@ -355,7 +356,7 @@ def catalog_entry(entry, keys, token, cached, work, log, icons=None):
     out["icon"] = artwork.get("icon", entry.get("icon"))
     if artwork:
         out["iconSha256"] = artwork["iconSha256"]
-    # For the landing page; the phone app ignores them.
+    # For the landing page; the phone app shows `title` and `cover` on the application's page.
     out["title"] = entry.get("title")
     out["cover"] = entry.get("cover")
     out["guide"] = entry.get("guide")
@@ -376,6 +377,10 @@ def build(apps_path, keys, token, previous=None, log=print, play=None, testfligh
                                         (previous or {}).get("installerCore"))
         for entry in load_allowlist(apps_path):
             apps.append(catalog_entry(entry, Path(keys), token, cached, work, log, icons))
+            cover = Path(apps_path).parent / "site" / (entry.get("cover") or "")
+            if entry.get("cover") and cover.is_file():
+                # The phone shows the capture on the application's page, checked against this.
+                apps[-1]["coverSha256"] = hashlib.sha256(cover.read_bytes()).hexdigest()
             log(f"{entry['id']}: " + (", ".join(r["version"] for r in apps[-1]["releases"]) or "no release"))
     out = {"schema": SCHEMA, "generated": stamp(time.time()), "apps": apps}
     if config is not None:

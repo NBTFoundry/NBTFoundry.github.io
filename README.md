@@ -37,7 +37,7 @@ Add an entry to `apps.json`:
 | `title` | Optional, what the app gives ("PlayStation games"): the card's title, `name` under it |
 | `icon` | Optional, `icons/<name>.svg` (or `.png`, `.webp`) in `site/` |
 | `iconSource` | Optional, `release/<name>.png` or `release/icons/<name>.png` in the app source repository; copied for each release |
-| `cover` | Optional, `screens/<name>.webp` (or `.png`) in `site/`, 8:3: a featured card's capture |
+| `cover` | Optional, `screens/<name>.webp` (or `.png`) in `site/`, 8:3: a featured card's capture, and in the phone app the application's screenshot (`.webp` only, at most 400 KB) |
 | `guide` | Optional, `<name>.html` in `site/`: the application's page on this site, where its card leads |
 | `featured` | Optional, `true`: a large card before the others, in `apps.json` order |
 | `withdrawn` | Optional, versions never to list |
@@ -53,7 +53,7 @@ python3 -I tools/render_site.py --catalog out/catalog.json --output _site
 ## Catalog
 
 `schema` 1. Optional `crashIntake`: HTTPS intake base URL for scrubbed car crash reports (no trailing slash). Optional `phone`: the phone app's newest build on Google Play, `version`, `build` (its version code) and `runtime` (`plugins/runtimeVersion.js` of that build); a phone on another runtime offers to open the store. The Pages run finds it by itself (`tools/play_build.py`: the newest build on the widest Google Play track that serves one, its runtime from Expo; secrets `PLAY_SERVICE_ACCOUNT` and `EXPO_TOKEN`) and offers it 3 hours after first seeing it (it may still be in review), waiting in `phoneNext` with `seen` meanwhile (phones offer it themselves once the 3 hours have passed, and a later run offers it even when a newer build has come since, which then waits its own 12 hours); it never goes back to an older build. `phone` in `apps.json` is the floor, for when Play cannot be read. Optional `ios`: the same three fields for the newest iPhone build TestFlight gives external testers (`tools/testflight_build.py`: App Store Connect API, read only, builds in state `IN_BETA_TESTING`, runtime from Expo; secrets `ASC_KEY_ID`, `ASC_ISSUER_ID`, `ASC_PRIVATE_KEY`); no hold, since Apple says when a build reached the testers; an iPhone on another runtime offers to open TestFlight. `apps[]` in `apps.json` order: `id`, `name`, `summary`, `repo`, `license`, `category`,
-`icon`, `title`, `cover`, `guide`, `featured` (the last four for the landing page; the phone app ignores them),
+`icon`, `title`, `cover`, `guide`, `featured` (the last four for the landing page; the phone app shows `title` and a `.webp` `cover` on the application's page in Discover), `coverSha256` (the cover file's SHA-256, when `site/` holds it: the phone checks the picture against it),
 `releases[]` (newest first, at most 6: the stable releases and the pre-releases newer than the
 newest stable one, which stays however many came after it: a phone without betas installs it): `version`, `sequence` (a string), `prerelease`, `date`, `page`, `compat`,
 `bridge`, `properties`, `text`, `uses` (the package's capabilities, `bridge-uses` then

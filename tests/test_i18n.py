@@ -158,7 +158,7 @@ class TranslationCatalogTest(unittest.TestCase):
     def test_all_languages_complete_and_without_orphans(self):
         required_categories = {"system", "game", "emulator", "tool"}
         required_ui_apps = {
-            "comingSoon", "beta", "version", "details", "size", "released", "licence",
+            "comingSoon", "beta", "version", "details", "groupTools", "groupGames", "size", "released", "licence",
             "packageFile", "betaFile", "source", "releaseNotes",
             "loadFailedBefore", "loadFailedOr", "loadFailedGithub", "loadFailedAfter",
         }

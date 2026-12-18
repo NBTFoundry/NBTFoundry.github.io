@@ -13,6 +13,8 @@
       beta: "Beta",
       version: "Version {version}",
       details: "Details",
+      groupTools: "Tools and gauges",
+      groupGames: "Games and emulators",
       size: "Size",
       released: "Released",
       licence: "Licence",
@@ -53,6 +55,7 @@
   function el(tag, attrs, ...children) {
     const node = document.createElement(tag);
     for (const [name, value] of Object.entries(attrs || {})) {
+      if (value == null) continue;
       if (name === "class") node.className = value;
       else node.setAttribute(name, value);
     }
@@ -94,6 +97,12 @@
     const bytes = new Uint8Array(digest);
     return ((bytes[0] << 8) | bytes[1]) % 360;
   }
+
+  // The grid's groups, by category; one the list does not name goes to the first.
+  const GROUPS = [
+    { label: "groupTools", categories: ["tool", "system"] },
+    { label: "groupGames", categories: ["game", "emulator"] },
+  ];
 
   function tile(app, size) {
     const icon = sitePicture(app.icon, "icons");
@@ -162,7 +171,7 @@
     node.append(el("div", { class: "card-body" },
       el("div", { class: "card-head" }, tile(app, 48),
         el("div", {}, el("h3", {}, page ? el("a", { class: "card-link", href: page }, title) : title), kind)),
-      el("p", { class: "summary" }, summary),
+      el("p", { class: "summary", title: featured ? null : summary }, summary),
       details(app, stable, beta)));
     return node;
   }
@@ -199,16 +208,26 @@
       return;
     }
     const apps = catalog.apps.filter((a) => a && a.id !== "manager");
-    // The featured ones first, in the catalog's order; the others by name, A to Z.
-    const featured = apps.filter((a) => a.featured === true);
-    const others = apps.filter((a) => a.featured !== true);
-    others.sort((a, b) => String(a.name).localeCompare(String(b.name), I18N.locale, { sensitivity: "base", numeric: true }));
+    // The featured ones first, in the catalog's order; the others in groups, the released
+    // ones before those still in beta, then by name, A to Z.
     const shelf = document.getElementById("app-featured");
+    const featured = shelf ? apps.filter((a) => a.featured === true) : [];
+    const others = apps.filter((a) => !featured.includes(a));
+    const released = (a) => Array.isArray(a.releases) && a.releases.some((r) => !r.prerelease);
+    others.sort((a, b) => Number(released(b)) - Number(released(a))
+      || String(a.name).localeCompare(String(b.name), I18N.locale, { sensitivity: "base", numeric: true }));
     if (shelf) shelf.replaceChildren(...(await Promise.all(featured.map((a) => card(a, true)))));
-    grid.replaceChildren(...(await Promise.all((shelf ? others : apps).map((a) => card(a, false)))));
+    const groups = [];
+    for (const [at, group] of GROUPS.entries()) {
+      const named = (a) => GROUPS.some((g) => g.categories.includes(a.category));
+      const members = others.filter((a) => group.categories.includes(a.category) || (at === 0 && !named(a)));
+      if (!members.length) continue;
+      groups.push(el("section", { class: "app-group" },
+        el("h3", { class: "sub-head" }, I18N.strings[group.label]),
+        el("div", { class: "app-grid" }, ...(await Promise.all(members.map((a) => card(a, false)))))));
+    }
+    grid.replaceChildren(...groups);
     grid.removeAttribute("aria-busy");
-    const head = document.getElementById("app-more-head");
-    if (head) head.hidden = !(shelf && featured.length && others.length);
 
     const manager = managerLine(catalog.apps.find((a) => a && a.id === "manager"));
     const slot = document.getElementById("manager-release");

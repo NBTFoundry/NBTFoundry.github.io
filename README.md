@@ -9,7 +9,8 @@ The landing page and the application catalog the phone app reads:
   phone app can go back to any), every file verified against the manager's `release/*.pem`
   (`tools/nbt_files.py`).
 - `site/`: the landing page. `site/apps.js` reads `catalog.json` in the browser and renders the
-  application cards (the featured ones first, the others A to Z), NBT Manager's release and the
+  application cards (the featured ones first, the others in two groups, tools then games, the
+  released ones before the betas, then A to Z), NBT Manager's release and the
   update date: the same file as the phone app.
 - `i18n/`: translations for the website (`fr`, `de`, `it`, `es`, `zh`, `ja`). `tools/i18n_site.py`
   builds static HTML pages for English at the root and each language under `/<lang>/`, plus

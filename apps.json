@@ -134,6 +134,7 @@
    "category": "game",
    "icon": "icons/doom.svg",
    "cover": "screens/doom.webp",
+   "guide": "games.html",
    "featured": true,
    "withdrawn": [
     "1.0.20",
@@ -151,6 +152,7 @@
    "license": "MPL-2.0; Snes9x non-commercial",
    "category": "emulator",
    "icon": "icons/snes9x.svg",
+   "guide": "games.html",
    "iconSource": "release/icon.png"
   },
   {
@@ -162,6 +164,7 @@
    "license": "MPL-2.0; FinalBurn Neo non-commercial",
    "category": "emulator",
    "icon": "icons/fbneo.svg",
+   "guide": "games.html",
    "iconSource": "release/icon.png"
   },
   {
@@ -173,6 +176,7 @@
    "license": "GPL-2.0-or-later",
    "category": "emulator",
    "icon": "icons/pcsx.svg",
+   "guide": "games.html",
    "iconSource": "release/icon.png"
   },
   {
@@ -184,6 +188,7 @@
    "license": "MPL-2.0; PicoDrive non-commercial",
    "category": "emulator",
    "icon": "icons/picodrive.svg",
+   "guide": "games.html",
    "iconSource": "release/icon.png"
   }
  ]

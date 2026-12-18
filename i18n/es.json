@@ -87,6 +87,9 @@
     },
     "mdeck-gauges": {
       "summary": "Indicadores del motor en directo: cada bancada por separado en motores con dos DME, un gran reloj en coches con un DME. Solo lectura."
+    },
+    "mdeck-engine-codes": {
+      "summary": "Códigos de avería de 12 unidades de control, borrables en 8 de ellas con el coche parado; cada borrado se comprueba con una nueva lectura."
     }
   },
   "strings": {

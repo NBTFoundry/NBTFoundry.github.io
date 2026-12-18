@@ -87,6 +87,9 @@
     },
     "mdeck-gauges": {
       "summary": "Live-Motoranzeigen: bei Twin-DME-Motoren jede Bank für sich, bei Autos mit einem DME ein großes Rundinstrument. Liest nur."
+    },
+    "mdeck-engine-codes": {
+      "summary": "Fehlercodes von 12 Steuergeräten, bei 8 davon im Stand löschbar; jedes Löschen wird durch ein neues Auslesen geprüft."
     }
   },
   "strings": {

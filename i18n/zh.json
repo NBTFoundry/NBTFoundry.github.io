@@ -87,6 +87,9 @@
     },
     "mdeck-gauges": {
       "summary": "实时发动机仪表：双 DME 发动机每列气缸单独显示，单 DME 车型显示一个大表盘。只读。"
+    },
+    "mdeck-engine-codes": {
+      "summary": "12 个控制单元的故障码，其中 8 个可在停车时清除；每次清除后都会重新读取确认。"
     }
   },
   "strings": {

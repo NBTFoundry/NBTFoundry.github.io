@@ -87,6 +87,9 @@
     },
     "mdeck-gauges": {
       "summary": "Strumenti motore in tempo reale: ogni bancata a sé sui motori con due DME, un grande quadrante sulle auto con un DME. Solo lettura."
+    },
+    "mdeck-engine-codes": {
+      "summary": "Codici di errore di 12 centraline, cancellabili su 8 di esse a vettura ferma; ogni cancellazione è verificata da una nuova lettura."
     }
   },
   "strings": {

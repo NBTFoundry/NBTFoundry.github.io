@@ -125,6 +125,15 @@
    "iconSource": "release/icon.png"
   },
   {
+   "id": "mdeck-engine-codes",
+   "repo": "NBTFoundry/community-apps",
+   "name": "MDeck Engine Codes",
+   "summary": "Fault codes of 12 control units, cleared on 8 of them with the car parked; every clear is checked by a new read.",
+   "license": "MPL-2.0",
+   "category": "tool",
+   "iconSource": "release/icon.png"
+  },
+  {
    "id": "doom",
    "repo": "NBTFoundry/nf-doom",
    "name": "Doom",

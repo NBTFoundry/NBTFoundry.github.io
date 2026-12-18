@@ -87,6 +87,9 @@
     },
     "mdeck-gauges": {
       "summary": "Jauges moteur en direct : chaque banc à part sur les moteurs à deux DME, un grand cadran sur les voitures à un DME. Lecture seule."
+    },
+    "mdeck-engine-codes": {
+      "summary": "Codes défaut de 12 calculateurs, effaçables sur 8 d’entre eux à l’arrêt ; chaque effacement est vérifié par une nouvelle lecture."
     }
   },
   "strings": {

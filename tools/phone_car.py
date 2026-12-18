@@ -8,6 +8,7 @@
 themes   site/assets/theme-{bmw,mini,supra}.webp from <phone folder>/theme-<name>.png (the phone
          app's `scripts/capture_screens.py --themes`) and <car folder>/<name>-apps.png (the
          manager's `tools/capture_ui.py --site`: its menu, the catalog's apps, in that theme).
+         A theme without a phone capture keeps the slide's phone: only its car screen changes.
 install  site/assets/phone-install.webp and its still from the phone app's install clip
          (`docs/assets/`) and the manager's (`tools/capture_ui.py --site`), each warped in time
          so that both show the same moment. After a new recording, set PHONE and CAR again:
@@ -23,23 +24,28 @@ from PIL import Image, ImageDraw, ImageSequence
 
 ASSETS = Path(__file__).resolve().parents[1] / 'site' / 'assets'
 BACKGROUND = (10, 13, 18)
-# (second of the result, second of the recording). The result: the tap at 1.6, the car's review
-# from 2.3, the driver's confirmation at 4.9, the result at 9, then the phone's page and its list
-# (two cuts in its recording).
-PHONE = [(0, 2.2), (1.6, 3.8), (2.3, 4.5), (4.9, 7.0), (9.0, 9.2), (9.3, 9.5), (10.7, 10.9), (10.701, 14.8),
-         (11.7, 15.8), (11.701, 18.3), (13.5, 20.1)]
-CAR = [(0, 0.0), (2.3, 1.5), (2.4, 1.6), (4.9, 3.7), (9.0, 7.7), (10.7, 9.4), (13.5, 10.9)]
-STILL_AT = 10.4
+# (second of the result, second of the recording). The result: the tap at 1.6, the package
+# arriving on the car until its review at 3.9 (the phone held on "Sending the package"), the
+# driver's confirmation at 6.3, the result at 10.4, then the phone's page and its list (two cuts
+# in its recording).
+PHONE = [(0, 2.2), (1.6, 3.76), (1.75, 3.84), (3.7, 3.9), (3.95, 4.5), (6.3, 7.0), (10.4, 9.2), (10.7, 9.5), (12.1, 10.9),
+         (12.101, 14.8), (13.1, 15.8), (13.101, 18.3), (14.9, 20.1)]
+CAR = [(0, 0.0), (1.6, 1.35), (1.7, 1.45), (3.9, 3.75), (6.3, 6.15), (10.4, 10.45), (12.1, 12.15),
+       (14.9, 13.9)]
+STILL_AT = 11.6
 
 
 def themes(phone, car):
     width, height, phone_h, car_size = 1800, 675, 615, (1260, 472)
     for theme in ('bmw', 'mini', 'supra'):
-        shot = Image.open(phone / f'theme-{theme}.png').convert('RGBA')
-        shot = shot.resize((shot.width * phone_h // shot.height, phone_h), Image.LANCZOS)
         screen = Image.open(car / f'{theme}-apps.png').convert('RGB').resize(car_size, Image.LANCZOS)
-        slide = Image.new('RGB', (width, height), BACKGROUND)
-        slide.paste(shot, (111, (height - phone_h) // 2), shot)
+        if (phone / f'theme-{theme}.png').exists():
+            shot = Image.open(phone / f'theme-{theme}.png').convert('RGBA')
+            shot = shot.resize((shot.width * phone_h // shot.height, phone_h), Image.LANCZOS)
+            slide = Image.new('RGB', (width, height), BACKGROUND)
+            slide.paste(shot, (111, (height - phone_h) // 2), shot)
+        else:
+            slide = Image.open(ASSETS / f'theme-{theme}.webp').convert('RGB')
         slide.paste(screen, (474, (height - car_size[1]) // 2))
         slide.save(ASSETS / f'theme-{theme}.webp', quality=86, method=6)
 

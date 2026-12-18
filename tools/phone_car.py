@@ -3,21 +3,22 @@
 """The landing page's phone-beside-car images, composed from the two repositories' captures.
 
     python3 -I tools/phone_car.py themes <phone folder> <car folder>
-    python3 -I tools/phone_car.py install <mobile-install.webp> <car folder>/install.webp
+    python3 -I tools/phone_car.py install <mobile-install.webp> <car folder>/install.mp4
 
 themes   site/assets/theme-{bmw,mini,supra}.webp from <phone folder>/theme-<name>.png (the phone
          app's `scripts/capture_screens.py --themes`) and <car folder>/<name>-apps.png (the
          manager's `tools/capture_ui.py --site`: its menu, the catalog's apps, in that theme).
          A theme without a phone capture keeps the slide's phone: only its car screen changes.
-install  site/assets/phone-install.webp and its still from the phone app's install clip
-         (`docs/assets/`) and the manager's (`tools/capture_ui.py --site`), each warped in time
-         so that both show the same moment. After a new recording, set PHONE and CAR again:
-         --sheet <png> lays a clip out over time.
+install  site/assets/phone-install.mp4 and its still (the video's poster) from the phone app's
+         install clip (`docs/assets/`) and the manager's (`tools/capture_ui.py --site`), each
+         warped in time so that both show the same moment. After a new recording, set PHONE and
+         CAR again: --sheet <png> lays a clip out over time.
 
-Needs Pillow.
+Needs Pillow and ffmpeg.
 """
 import argparse
 import bisect
+import subprocess
 from pathlib import Path
 
 from PIL import Image, ImageDraw, ImageSequence
@@ -30,9 +31,9 @@ BACKGROUND = (10, 13, 18)
 # in its recording).
 PHONE = [(0, 2.2), (1.6, 3.76), (1.75, 3.84), (3.7, 3.9), (3.95, 4.5), (6.3, 7.0), (10.4, 9.2), (10.7, 9.5), (12.1, 10.9),
          (12.101, 14.8), (13.1, 15.8), (13.101, 18.3), (14.9, 20.1)]
-CAR = [(0, 0.0), (1.6, 1.35), (1.7, 1.45), (3.9, 3.75), (6.3, 6.15), (10.4, 10.45), (12.1, 12.15),
-       (14.9, 13.9)]
+CAR = [(0, 0.0), (1.6, 1.5), (3.9, 3.5), (6.3, 6.23), (10.4, 10.33), (14.9, 14.0)]
 STILL_AT = 11.6
+FPS = 30
 
 
 def themes(phone, car):
@@ -51,6 +52,8 @@ def themes(phone, car):
 
 
 def load(path, size=None):
+    if path.suffix == '.mp4':
+        return video(path, size)
     times, frames, second = [], [], 0.0
     for frame in ImageSequence.Iterator(Image.open(path)):
         picture = frame.convert('RGBA')
@@ -58,6 +61,20 @@ def load(path, size=None):
         frames.append(picture.resize(size, Image.LANCZOS) if size else picture)
         second += frame.info.get('duration', 83) / 1000.0
     return times, frames, second
+
+
+def video(path, size):
+    """The frames of a video, as `load` gives an animated picture's."""
+    if not size:
+        size = tuple(int(n) for n in subprocess.run(
+            ['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height', '-of',
+             'csv=p=0', str(path)], check=True, capture_output=True, text=True).stdout.strip().split(','))
+    raw = subprocess.run(['ffmpeg', '-loglevel', 'error', '-i', str(path), '-vf',
+                          f'fps={FPS},scale={size[0]}:{size[1]}:flags=lanczos', '-f', 'rawvideo',
+                          '-pix_fmt', 'rgba', '-'], check=True, capture_output=True).stdout
+    length = size[0] * size[1] * 4
+    frames = [Image.frombytes('RGBA', size, raw[n:n + length]) for n in range(0, len(raw), length)]
+    return [n / FPS for n in range(len(frames))], frames, len(frames) / FPS
 
 
 def at(clip, second):
@@ -73,17 +90,18 @@ def warp(points, second):
 
 def install(phone_path, car_path):
     phone, car = load(phone_path, (190, 410)), load(car_path, (840, 315))
-    step, frames, second = 1 / 6.0, [], 0.0
-    while second <= PHONE[-1][0] + 1e-6:
+    frames = []
+    for n in range(int(PHONE[-1][0] * FPS) + 1):
         frame = Image.new('RGB', (1200, 450), BACKGROUND)
-        shot = at(phone, warp(PHONE, second))
+        shot = at(phone, warp(PHONE, n / FPS))
         frame.paste(shot, (74, 20), shot)
-        frame.paste(at(car, warp(CAR, second)).convert('RGB'), (316, 67))
+        frame.paste(at(car, warp(CAR, n / FPS)).convert('RGB'), (316, 67))
         frames.append(frame)
-        second += step
-    frames[0].save(ASSETS / 'phone-install.webp', save_all=True, append_images=frames[1:],
-                   duration=int(step * 1000), loop=0, quality=62, method=4)
-    frames[int(STILL_AT / step)].save(ASSETS / 'phone-install-still.webp', quality=84, method=6)
+    subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-video_size',
+                    '1200x450', '-framerate', str(FPS), '-i', '-', '-an', '-c:v', 'libx264', '-preset', 'veryslow',
+                    '-crf', '23', '-pix_fmt', 'yuv420p', '-movflags', '+faststart',
+                    str(ASSETS / 'phone-install.mp4')], input=b''.join(f.tobytes() for f in frames), check=True)
+    frames[int(STILL_AT * FPS)].save(ASSETS / 'phone-install-still.webp', quality=84, method=6)
 
 
 def sheet(path, target, step=0.5, columns=10, height=240):

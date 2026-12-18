@@ -15,6 +15,7 @@
 <link rel="icon" href="assets/mark-light.svg" media="(prefers-color-scheme: light)">
 <link rel="icon" href="assets/mark-dark.svg" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="style.css">
+<script src="clips.js" defer></script>
 <script src="lang.js" defer></script>
 </head>
 <body>
@@ -175,12 +176,11 @@
       </li>
     </ol>
     <figure class="pair">
-      <picture>
-        <source srcset="assets/phone-install-still.webp" media="(prefers-reduced-motion: reduce)">
-        <img src="assets/phone-install.webp" width="1200" height="450" loading="lazy"
-             data-i18n-alt="androidAuto.install.pairAlt"
-             alt="The phone app sends an install; the car's screen asks to review and confirm it, installs it and checks it; the phone then shows it as done">
-      </picture>
+      <video data-clip muted loop playsinline preload="none" poster="assets/phone-install-still.webp" width="1200" height="450"
+             data-i18n-aria-label="androidAuto.install.pairAlt"
+             aria-label="The phone app sends an install; the car's screen asks to review and confirm it, installs it and checks it; the phone then shows it as done">
+        <source src="assets/phone-install.mp4" type="video/mp4">
+      </video>
       <figcaption data-i18n="index.start.pairCaption">Tap Install on the phone, then confirm on the car's screen.</figcaption>
     </figure>
     <p class="note" data-i18n="androidAuto.install.note">Already running NBT-AAD installed by hand? Remove that install first: the app refuses to start

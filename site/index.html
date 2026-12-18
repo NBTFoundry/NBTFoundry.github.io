@@ -20,6 +20,7 @@
 <link rel="icon" href="assets/mark-dark.svg" media="(prefers-color-scheme: dark)">
 <link rel="stylesheet" href="style.css">
 <script src="apps.js" defer></script>
+<script src="clips.js" defer></script>
 <script src="lang.js" defer></script>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@graph":[
@@ -80,12 +81,13 @@
 
       <figure class="display" id="display" data-slides="9000">
         <div class="display-screen">
-          <picture class="slide is-on" data-slide="apps">
-            <source srcset="screens/apps.webp" media="(prefers-reduced-motion: reduce)">
-            <img src="screens/apps-live.webp" width="960" height="360"
-                 data-i18n-alt="index.display.slide1Alt"
-                 alt="NBT Manager on the iDrive screen: the apps as icons; Gauges is picked up with the controller and moved to the first place">
-          </picture>
+          <div class="slide is-on" data-slide="apps">
+            <video data-clip muted loop playsinline preload="metadata" poster="screens/apps.webp" width="960" height="360"
+                   data-i18n-aria-label="index.display.slide1Alt"
+                   aria-label="NBT Manager on the iDrive screen: the apps as icons; Gauges is picked up with the controller and moved to the first place">
+              <source src="screens/apps-live.mp4" type="video/mp4">
+            </video>
+          </div>
           <picture class="slide" data-slide="gauges">
             <source srcset="screens/gauges-drive.webp" media="(prefers-reduced-motion: reduce)">
             <img data-src="screens/gauges-live.webp" src="screens/gauges-drive.webp" width="960" height="360"
@@ -288,12 +290,11 @@
       </li>
     </ol>
     <figure class="pair">
-      <picture>
-        <source srcset="assets/phone-install-still.webp" media="(prefers-reduced-motion: reduce)">
-        <img src="assets/phone-install.webp" width="1200" height="450" loading="lazy"
-             data-i18n-alt="index.start.pairAlt"
-             alt="The phone app sends an install; the car's screen goes from its app icons to the review, the driver confirms, the car installs and checks it; the phone then shows it as done">
-      </picture>
+      <video data-clip muted loop playsinline preload="none" poster="assets/phone-install-still.webp" width="1200" height="450"
+             data-i18n-aria-label="index.start.pairAlt"
+             aria-label="The phone app sends an install; the car's screen goes from its app icons to the review, the driver confirms, the car installs and checks it; the phone then shows it as done">
+        <source src="assets/phone-install.mp4" type="video/mp4">
+      </video>
       <figcaption data-i18n="index.start.pairCaption">Tap Install on the phone, then confirm on the car's screen.</figcaption>
     </figure>
     <div class="flow">

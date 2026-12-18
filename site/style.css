@@ -182,7 +182,7 @@ dialog.lang-dialog h2 { font-size: 22px; margin-top: 12px; }
 }
 .slide { position: absolute; inset: 0; display: block; opacity: 0; transition: opacity 0.8s ease; }
 .slide.is-on { opacity: 1; }
-.slide img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.slide img, .slide video { display: block; width: 100%; height: 100%; object-fit: cover; }
 .display figcaption {
   display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 20px;
   margin-top: 18px; font-size: 13px; color: #7f8996;
@@ -359,7 +359,7 @@ dialog.lang-dialog h2 { font-size: 22px; margin-top: 12px; }
 .switch-tabs button:hover, .switch-tabs button.is-on { color: var(--ink); }
 .switch-tabs button.is-on { border-bottom-color: var(--glow); }
 .pair { margin: 16px 0 0; }
-.pair img { display: block; width: 100%; height: auto; border-radius: var(--r); border: 1px solid var(--line); background: #0a0d12; }
+.pair img, .pair video { display: block; width: 100%; height: auto; border-radius: var(--r); border: 1px solid var(--line); background: #0a0d12; }
 .pair figcaption { margin-top: 10px; font-size: 14px; color: var(--muted); }
 
 .features { list-style: none; padding: 0; margin: 0;

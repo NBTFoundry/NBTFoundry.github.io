@@ -276,6 +276,16 @@
           image.src = image.dataset.src;
           image.removeAttribute("data-src");
         }
+        // A clip plays from its start while its slide shows (clips.js: and is in sight).
+        const clip = slide.querySelector("video");
+        if (clip && !still) {
+          if (on && clip.paused) {
+            clip.currentTime = 0;
+            clip.play().catch(() => {});
+          } else if (!on) {
+            clip.pause();
+          }
+        }
       }
       for (const button of buttons) {
         const on = button.dataset.show === name;

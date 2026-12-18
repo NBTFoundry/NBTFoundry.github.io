@@ -32,8 +32,8 @@ EN_META = {
     "langPickerLabel": "Language: English",
 }
 ROOT_PREFIXES = ("assets/", "screens/", "icons/", "notices/")
-ROOT_FILES = ("catalog.json", "style.css", "apps.js", "beta.js", "lang.js")
-VERSIONED_FILES = ("style.css", "apps.js", "beta.js", "lang.js")
+ROOT_FILES = ("catalog.json", "style.css", "apps.js", "beta.js", "clips.js", "lang.js")
+VERSIONED_FILES = ("style.css", "apps.js", "beta.js", "clips.js", "lang.js")
 INDEX_FAQ_LD_KEYS = (
     ("index.faq.q1", "index.faq.a1"),
     ("index.faq.q2", "index.faq.a2"),
@@ -463,7 +463,7 @@ class _Pass2Parser(HTMLParser):
         changed = False
         new_attrs = []
         for k, v in attrs:
-            if v is not None and k in ("href", "src", "data-src"):
+            if v is not None and k in ("href", "src", "data-src", "poster"):
                 nv = self._rewrite_url(v)
                 if nv != v:
                     changed = True

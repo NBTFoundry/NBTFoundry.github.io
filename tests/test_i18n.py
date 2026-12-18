@@ -103,7 +103,7 @@ class _RenderedPageInspector(HTMLParser):
                 self.og_locale = attr_map.get("content")
             elif prop == "og:url":
                 self.og_url = attr_map.get("content")
-        for attr in ("href", "src", "data-src"):
+        for attr in ("href", "src", "data-src", "poster"):
             if attr_map.get(attr) is not None:
                 self.urls.append((tag, attr, attr_map[attr]))
         if attr_map.get("srcset"):
@@ -265,7 +265,7 @@ class MultilingualSiteRenderTest(unittest.TestCase):
                 self.assertTrue(path.is_file(), f"Missing rendered page {path}")
 
     def test_rendered_pages_metadata_links_and_assets(self):
-        versioned_pattern = re.compile(r"^(?:\.\./)?(style\.css|apps\.js|beta\.js|lang\.js)\?v=[0-9a-f]{12}$")
+        versioned_pattern = re.compile(r"^(?:\.\./)?(style\.css|apps\.js|beta\.js|clips\.js|lang\.js)\?v=[0-9a-f]{12}$")
         for meta in self.all_metas:
             code = meta["code"]
             for page_name in i18n_site.PAGES:

@@ -90,6 +90,9 @@
     },
     "mdeck-engine-codes": {
       "summary": "Codes défaut de 12 calculateurs, effaçables sur 8 d’entre eux à l’arrêt ; chaque effacement est vérifié par une nouvelle lecture."
+    },
+    "aura": {
+      "summary": "Des scènes animées apaisantes pour l’écran iDrive : barres de spectre, un vrai feu de cheminée et une cascade de montagne, choisis dans une galerie."
     }
   },
   "strings": {

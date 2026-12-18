@@ -134,6 +134,15 @@
    "iconSource": "release/icon.png"
   },
   {
+   "id": "aura",
+   "repo": "NBTFoundry/community-apps",
+   "name": "Aura",
+   "summary": "Calm animated scenes for the iDrive screen: spectrum bars, a real fireplace and a mountain waterfall, chosen from a gallery.",
+   "license": "MPL-2.0 AND MIT AND OFL-1.1 AND CC-BY-SA-4.0 AND CC0-1.0",
+   "category": "tool",
+   "iconSource": "release/icon.png"
+  },
+  {
    "id": "doom",
    "repo": "NBTFoundry/nf-doom",
    "name": "Doom",

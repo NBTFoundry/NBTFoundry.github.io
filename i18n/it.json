@@ -90,6 +90,9 @@
     },
     "mdeck-engine-codes": {
       "summary": "Codici di errore di 12 centraline, cancellabili su 8 di esse a vettura ferma; ogni cancellazione è verificata da una nuova lettura."
+    },
+    "aura": {
+      "summary": "Scene animate rilassanti per lo schermo iDrive: barre di spettro, un vero caminetto e una cascata di montagna, scelti da una galleria."
     }
   },
   "strings": {

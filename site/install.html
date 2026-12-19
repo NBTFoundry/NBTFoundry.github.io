@@ -57,10 +57,8 @@
       <a href="compatibility.html">Check your car</a>. The Toyota GR Supra (A90) has the same head unit and
       <a href="https://github.com/orgs/NBTFoundry/discussions/1">works too</a>, once its head unit is coded for
       apps (<a href="#coding">below</a>).</li>
-    <li data-i18n-html="install.need.li2"><b>An ENET cable</b> (OBD to Ethernet, about 15 to 25 €). To do it from an Android phone instead: a
-      Wi-Fi ENET adapter, or the cable on a USB Ethernet adapter (phone app 0.4.0 and later). Tuning adapters such as
-      MHD's Universal Wi-Fi adapter carry diagnostics only and cannot reach the head unit.</li>
-    <li data-i18n-html="install.need.li3"><b>A computer, once:</b> Windows, macOS or Linux, with an internet connection.</li>
+    <li data-i18n-html="install.need.li2"><b>An ENET cable</b> (OBD to Ethernet, about 15 to 25 €). To do it from the phone instead, Android or iPhone: a Wi-Fi ENET adapter, or the cable on a USB Ethernet adapter. Tuning adapters such as MHD's Universal Wi-Fi adapter carry diagnostics only and cannot reach the head unit.</li>
+    <li data-i18n-html="install.need.li3"><b>A computer, once,</b> unless you install from the phone: Windows, macOS or Linux, with an internet connection.</li>
     <li data-i18n-html="install.need.li4"><b>An Android phone or an iPhone</b> with the NBT Manager app.</li>
     <li data-i18n-html="install.need.li5"><b>A battery charger</b> on the car, recommended: the ignition stays on for a while.</li>
   </ul>
@@ -72,9 +70,7 @@
     <li data-i18n-html="install.prereq.li2"><b>iDrive 6:</b> tiles side by side on the home screen (<a href="compatibility.html">check</a>).</li>
     <li data-i18n-html="install.prereq.li3"><b>Coded for apps:</b> <code>REMOTE_HMI</code>, <code>A4A</code>, <code>A4A_REMOTE_APPS</code> aktiv.
       <b>Connect</b> says so; if not, code them yourself (<a href="#coding">below</a>).</li>
-    <li data-i18n-html="install.prereq.li4"><b>Wi-Fi Direct, for the phone:</b> most units have it; the earliest software has none. <b>Connect</b>
-      says when it is missing: an Android phone then pairs over a USB cable (beta, <a href="#usb">below</a>). Some cars
-      with factory CarPlay need it coded (<a href="#wifi">below</a>).</li>
+    <li data-i18n-html="install.prereq.li4"><b>Wi-Fi Direct, for the phone:</b> most units have it; the earliest software has none. <b>Connect</b> says when it is missing: the phone then pairs over a USB cable (<a href="#usb">below</a>). Some cars with factory CarPlay need it coded (<a href="#wifi">below</a>).</li>
   </ul>
 
   <h2 data-i18n="install.step1.title">1. Connect</h2>
@@ -84,6 +80,7 @@
     <li data-i18n-html="install.step1.li3">Download the <a href="https://github.com/NBTFoundry/installer/releases">desktop installer</a> and
       press <b>Connect</b>. It downloads the newest NBT Manager (untick <b>Beta releases</b> for stable
       releases only) and finds the head unit on the cable by itself.</li>
+    <li data-i18n-html="install.step1.phone"><b>Or from the phone</b>, Android or iPhone: in the NBT Manager app, <b>Car</b> › <b>Start installer</b>, with a Wi-Fi ENET adapter or the cable on a USB Ethernet adapter. Keep mobile data on; the steps after this one are the same.</li>
   </ul>
 
   <h2 data-i18n="install.step2.title">2. Enable SSH, if asked</h2>
@@ -96,7 +93,7 @@
   <ul>
     <li data-i18n-html="install.step3.li1">Press <b>Install</b>. The installer checks the signed release, shows what it will change and asks first.</li>
     <li data-i18n-html="install.step3.li2">When it asks <b>Restart the head unit?</b>, accept: iDrive restarts, like after switching the car off and on.</li>
-    <li data-i18n-html="install.step3.li3"><b>App Manager</b> now appears in the iDrive menu, next to the other apps.</li>
+    <li data-i18n-html="install.step3.li3"><b>App Manager</b> now appears as a row of iDrive's <b>Media/Radio</b> list.</li>
   </ul>
 
   <p id="coding" data-i18n-html="install.coding.intro"><b>App Manager does not appear?</b> iDrive loads apps only on a head unit coded for them. Some cars are not, the Supra among them: the install
@@ -113,18 +110,15 @@
 
   <h2 data-i18n="install.step4.title">4. Pair your phone</h2>
   <ul>
-    <li data-i18n-html="install.step4.li1">In iDrive, open <b>App Manager</b>, then the cog (<b>Settings</b>) › <b>Phone</b> › <b>Pair a phone</b>. The car shows a Wi-Fi code.</li>
+    <li data-i18n-html="install.step4.li1">In iDrive, open <b>App Manager</b>, then <b>Settings</b> › <b>Pairing</b> › <b>Add Phone</b> › <b>Wi-Fi</b>. The car shows a Wi-Fi code.</li>
     <li data-i18n-html="install.step4.li2">In the NBT Manager phone app, press <b>Pair a car</b>, scan the code and compare the six digits on both screens.</li>
     <li id="wifi" data-i18n-html="install.step4.wifi"><b>Wi-Fi unavailable when pairing?</b> Seen on cars with factory CarPlay. Code module
       <b>HU_NBT</b> with BimmerCode or E-Sys, at your own risk: <code>WLAN_STATUS</code>, <code>WLAN_WIFI_DIRECT</code>,
       <code>ENT_MIRACAST</code>, <code>ENT_MIRACAST_DISPLAY_SETTINGS</code> and <code>ENT_MC_WLAN_STREAM_DMP</code> to <b>aktiv</b>.
       Or pair over USB, next.</li>
-    <li id="usb" data-i18n-html="install.step4.li3"><b>No Wi-Fi, or a cable instead</b> (Android, NBT Manager beta): on the car choose <b>Add Phone</b> › <b>USB</b>,
-      plug in the unlocked phone with a data cable, press <b>Pair via USB</b> in the app and answer <b>Yes</b> on the car.</li>
+    <li id="usb" data-i18n-html="install.step4.li3"><b>No Wi-Fi, or a cable instead:</b> on the car choose <b>Add Phone</b> › <b>USB</b>, plug in the unlocked phone with a data cable, press <b>Pair via USB</b> in the app and answer <b>Yes, pair</b> on the car. On iPhone this is a beta, not yet tried in a car.</li>
   </ul>
-  <p data-i18n-html="install.step4.beta">Get the phone app free on <a href="https://play.google.com/store/apps/details?id=org.nbtfoundry.manager">Google Play</a> or the <a href="https://apps.apple.com/app/id6842500882">App Store</a>,
-    or <a href="https://github.com/NBTFoundry/mobile-app">build it from source</a>. For new versions first,
-    <a href="beta.html">become a beta tester</a>.</p>
+  <p data-i18n-html="install.step4.beta">Get the phone app free on <a href="https://play.google.com/store/apps/details?id=org.nbtfoundry.manager">Google Play</a> or the <a href="https://apps.apple.com/app/id6842500882">App Store</a>, or <a href="https://github.com/NBTFoundry/mobile-app">build it from source</a>. No Google Play, in China for example? <a href="https://github.com/NBTFoundry/mobile-app/releases/latest/download/nbt-manager.apk">Download the APK</a> (<a href="https://github.com/NBTFoundry/mobile-app/releases/latest/download/nbt-manager.apk.sha256">SHA-256</a>): Google Play's own build, with its signature, so it and the Google Play app install over each other and paired cars stay. For new versions first, <a href="beta.html">become a beta tester</a>.</p>
 
   <h2 data-i18n="install.step5.title">5. Install apps</h2>
   <ul>

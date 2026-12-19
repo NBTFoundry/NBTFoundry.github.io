@@ -31,8 +31,8 @@
 {"@type":"Question","name":"Which cars does it work on?","acceptedAnswer":{"@type":"Answer","text":"Cars with BMW's NBT Evo head unit and iDrive 6, whose home screen shows large tiles side by side: many BMW F and G series from about 2016 to 2019, MINI with navigation and the Toyota GR Supra."}},
 {"@type":"Question","name":"Does it change iDrive?","acceptedAnswer":{"@type":"Answer","text":"It adds one entry, App Manager, to the iDrive menu. Your apps start from there; it replaces nothing BMW put on the screen."}},
 {"@type":"Question","name":"Can I undo it?","acceptedAnswer":{"@type":"Answer","text":"Yes. Each app is removed from the phone, and the desktop installer removes NBT Manager itself."}},
-{"@type":"Question","name":"Does it work with an iPhone?","acceptedAnswer":{"@type":"Answer","text":"Yes: the iPhone app is on the App Store. NBT Manager's first install on the car needs the desktop installer; the iPhone does the rest."}},
-{"@type":"Question","name":"My car has no Wi-Fi. Can I still use it?","acceptedAnswer":{"@type":"Answer","text":"Yes, with an Android phone: pair it over a USB data cable (beta). Installs, updates, files and settings then go through the cable. On iPhone the app needs the car's Wi-Fi."}},
+{"@type":"Question","name":"Does it work with an iPhone?","acceptedAnswer":{"@type":"Answer","text":"Yes: the iPhone app is on the App Store. It can do NBT Manager's first install too, with a Wi-Fi ENET adapter or the ENET cable on a USB Ethernet adapter: no computer needed."}},
+{"@type":"Question","name":"My car has no Wi-Fi. Can I still use it?","acceptedAnswer":{"@type":"Answer","text":"Yes: pair the phone over a USB data cable. Installs, updates, files and settings then go through the cable. On iPhone, USB is a beta, not yet tried in a car. Pair over USB."}},
 {"@type":"Question","name":"Can I try new versions first?","acceptedAnswer":{"@type":"Answer","text":"Yes. Join the phone app's test on Google Play or, for iPhone, on TestFlight, open to anyone, then turn on Beta releases in the app's settings: new NBT Manager and app versions arrive before everyone else."}}
 ]}]}
 </script>
@@ -251,11 +251,11 @@
       </li>
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 6h14v10H5zM2.5 19h19"/></svg>
-        <div><b data-i18n="index.start.need2Title">A computer, once</b><span data-i18n="index.start.need2Body">Windows, macOS or Linux, for the first install only.</span></div>
+        <div><b data-i18n="index.start.need2Title">A computer, once</b><span data-i18n="index.start.need2Body">Windows, macOS or Linux, for the first install only. Or do it from the phone.</span></div>
       </li>
       <li>
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 16 21H8a1.5 1.5 0 0 1-1.5-1.5v-15A1.5 1.5 0 0 1 8 3zM11 18h2"/></svg>
-        <div><b data-i18n="index.start.need3Title">An Android phone or an iPhone</b><span data-i18n="index.start.need3Body">For apps, updates and settings, over the car's own Wi-Fi, or a USB cable on Android (beta).</span></div>
+        <div><b data-i18n="index.start.need3Title">An Android phone or an iPhone</b><span data-i18n="index.start.need3Body">For apps, updates and settings, over the car's own Wi-Fi or a USB cable (a beta on iPhone).</span></div>
       </li>
       <li class="no">
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 1 0 0 18a9 9 0 1 0 0-18zM5.6 5.6l12.8 12.8"/></svg>
@@ -273,15 +273,13 @@
       </li>
       <li>
         <h3 data-i18n="index.start.step2Title">Pair your phone</h3>
-        <p data-i18n="index.start.step2Body">Open the NBT Manager app, scan the code on the car's screen and compare six digits.
-          No Wi-Fi in the head unit? An Android phone pairs over a USB cable (beta).</p>
+        <p data-i18n="index.start.step2Body">Open the NBT Manager app, scan the code on the car's screen and compare six digits. No Wi-Fi in the head unit? Pair over a USB cable instead (a beta on iPhone).</p>
         <div class="actions store">
           <a class="button primary" href="https://play.google.com/store/apps/details?id=org.nbtfoundry.manager"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5a8 8 0 0 1 16 0zM7.3 10.6 5.6 7.9M16.7 10.6l1.7-2.7"/><path class="eye" d="M9.2 14.2h.01M14.8 14.2h.01"/></svg>Google Play</a>
           <a class="button primary" href="https://apps.apple.com/app/id6842500882"><svg class="solid" viewBox="-3 -3 30 30" aria-hidden="true"><path d="M12.152 6.896c-.948 0-2.415-1.078-3.96-1.04-2.04.027-3.91 1.183-4.961 3.014-2.117 3.675-.546 9.103 1.519 12.09 1.013 1.454 2.208 3.09 3.792 3.039 1.52-.065 2.09-.987 3.935-.987 1.831 0 2.35.987 3.96.948 1.637-.026 2.676-1.48 3.676-2.948 1.156-1.688 1.636-3.325 1.662-3.415-.039-.013-3.182-1.221-3.22-4.857-.026-3.04 2.48-4.494 2.597-4.559-1.429-2.09-3.623-2.324-4.39-2.376-2-.156-3.675 1.09-4.61 1.09zM15.53 3.83c.843-1.012 1.4-2.427 1.245-3.83-1.207.052-2.662.805-3.532 1.818-.78.896-1.454 2.338-1.273 3.714 1.338.104 2.715-.688 3.559-1.701"/></svg>App Store</a>
+          <a class="button" href="https://github.com/NBTFoundry/mobile-app/releases/latest/download/nbt-manager.apk"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 17.5a8 8 0 0 1 16 0zM7.3 10.6 5.6 7.9M16.7 10.6l1.7-2.7"/><path class="eye" d="M9.2 14.2h.01M14.8 14.2h.01"/></svg><span data-i18n="index.start.apkBtn">Android APK</span></a>
         </div>
-        <p class="fine" data-i18n-html="index.start.step2Fine">Get the phone app free on <a href="https://play.google.com/store/apps/details?id=org.nbtfoundry.manager">Google Play</a> or the <a href="https://apps.apple.com/app/id6842500882">App Store</a>,
-          or <a href="https://github.com/NBTFoundry/mobile-app">build it from source</a>. For new versions first,
-          <a href="beta.html">become a beta tester</a>.</p>
+        <p class="fine" data-i18n-html="index.start.step2Fine">Get the phone app free on <a href="https://play.google.com/store/apps/details?id=org.nbtfoundry.manager">Google Play</a> or the <a href="https://apps.apple.com/app/id6842500882">App Store</a>, or <a href="https://github.com/NBTFoundry/mobile-app">build it from source</a>. No Google Play, in China for example? <a href="https://github.com/NBTFoundry/mobile-app/releases/latest/download/nbt-manager.apk">Download the APK</a> (<a href="https://github.com/NBTFoundry/mobile-app/releases/latest/download/nbt-manager.apk.sha256">SHA-256</a>). For new versions first, <a href="beta.html">become a beta tester</a>.</p>
       </li>
       <li>
         <h3 data-i18n="index.start.step3Title">Install apps</h3>
@@ -305,8 +303,7 @@
                data-i18n-alt="index.start.flowAlt"
                alt="The phone app over Wi-Fi and the desktop installer over the ENET cable reach NBT Manager on the head unit">
         </picture>
-        <figcaption data-i18n-html="index.start.flowCaption"><b>No laptop?</b> The Android app can do the first install too, with a
-          Wi-Fi ENET adapter or the cable on a USB Ethernet adapter.</figcaption>
+        <figcaption data-i18n-html="index.start.flowCaption"><b>No laptop?</b> The phone app can do the first install too, on Android or iPhone, with a Wi-Fi ENET adapter or the cable on a USB Ethernet adapter.</figcaption>
       </figure>
     </div>
   </section>
@@ -358,12 +355,9 @@
         <p data-i18n="index.faq.a8">Only Doom's shareware episode. For the emulators you bring games you have the right to use, from the
           phone or a USB stick.</p></details>
       <details><summary data-i18n="index.faq.q9">Does it work with an iPhone?</summary>
-        <p data-i18n-html="index.faq.a9">Yes: the iPhone app is on the <a href="https://apps.apple.com/app/id6842500882">App Store</a>.
-          NBT Manager's first install on the car needs the desktop installer; the iPhone does the rest.</p></details>
+        <p data-i18n-html="index.faq.a9">Yes: the iPhone app is on the <a href="https://apps.apple.com/app/id6842500882">App Store</a>. It can do NBT Manager's first install too, with a Wi-Fi ENET adapter or the ENET cable on a USB Ethernet adapter: no computer needed.</p></details>
       <details><summary data-i18n="index.faq.q10">My car has no Wi-Fi. Can I still use it?</summary>
-        <p data-i18n-html="index.faq.a10">Yes, with an Android phone: pair it over a USB data cable (beta). Installs, updates, files and settings
-          then go through the cable. On iPhone the app needs the car's Wi-Fi.
-          <a href="install.html#usb">Pair over USB</a>.</p></details>
+        <p data-i18n-html="index.faq.a10">Yes: pair the phone over a USB data cable. Installs, updates, files and settings then go through the cable. On iPhone, USB is a beta, not yet tried in a car. <a href="install.html#usb">Pair over USB</a>.</p></details>
       <details><summary data-i18n="index.faq.q11">Can I try new versions first?</summary>
         <p data-i18n-html="index.faq.a11">Yes. Join the phone app's test on Google Play or, for iPhone, on TestFlight, open to anyone, then turn on
           <b>Beta releases</b> in the app's settings: new NBT Manager and app versions arrive before everyone

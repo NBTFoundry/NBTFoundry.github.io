@@ -20,6 +20,8 @@ The landing page and the application catalog the phone app reads:
 - `tools/phone_car.py`: the phone beside the car's screen (`theme-*.webp`, `phone-install.mp4`),
   from the phone app's and the manager's captures. A moving capture is a `<video data-clip>` with a
   poster: `site/clips.js` plays it while it is in sight, and never with reduced motion.
+- `tools/hero_clips.sh`: the hero's Gauges, Engine and Doom clips, from the applications' desktop
+  builds (`../nf-gauges`, `../nf-doom`).
 - `tools/render_site.py`: `site/` plus `i18n/` and `catalog.json`.
 - `.github/workflows/pages.yml`: on push, after each release (the release workflows of the manager
   and the applications start it: `NBTFoundry/manager`, `.github/actions/update-catalog`), every 30

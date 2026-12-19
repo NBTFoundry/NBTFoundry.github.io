@@ -88,24 +88,27 @@
               <source src="screens/apps-live.mp4" type="video/mp4">
             </video>
           </div>
-          <picture class="slide" data-slide="gauges">
-            <source srcset="screens/gauges-drive.webp" media="(prefers-reduced-motion: reduce)">
-            <img data-src="screens/gauges-live.webp" src="screens/gauges-drive.webp" width="960" height="360"
-                 data-i18n-alt="index.display.slide2Alt"
-                 alt="Gauges on the iDrive screen: torque and power curves, wheel speeds, the gear and the xDrive torque split">
-          </picture>
-          <picture class="slide" data-slide="engine">
-            <source srcset="screens/engine-drive.webp" media="(prefers-reduced-motion: reduce)">
-            <img data-src="screens/engine-live.webp" src="screens/engine-drive.webp" width="960" height="360"
-                 data-i18n-alt="index.display.slide3Alt"
-                 alt="Gauges on the iDrive screen: boost pressure, lambda and ignition timing dials">
-          </picture>
-          <picture class="slide" data-slide="doom">
-            <source srcset="screens/doom.webp" media="(prefers-reduced-motion: reduce)">
-            <img data-src="screens/doom-live.webp" src="screens/doom.webp" width="960" height="360"
-                 data-i18n-alt="index.display.slide4Alt"
-                 alt="Doom on the iDrive screen">
-          </picture>
+          <div class="slide" data-slide="gauges">
+            <video data-clip muted loop playsinline preload="none" poster="screens/gauges-drive.webp" width="960" height="360"
+                   data-i18n-aria-label="index.display.slide2Alt"
+                   aria-label="Gauges on the iDrive screen: torque and power curves, wheel speeds, the gear and the xDrive torque split">
+              <source src="screens/gauges-live.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="slide" data-slide="engine">
+            <video data-clip muted loop playsinline preload="none" poster="screens/engine-drive.webp" width="960" height="360"
+                   data-i18n-aria-label="index.display.slide3Alt"
+                   aria-label="Gauges on the iDrive screen: boost pressure, lambda and ignition timing dials">
+              <source src="screens/engine-live.mp4" type="video/mp4">
+            </video>
+          </div>
+          <div class="slide" data-slide="doom">
+            <video data-clip muted loop playsinline preload="none" poster="screens/doom.webp" width="960" height="360"
+                   data-i18n-aria-label="index.display.slide4Alt"
+                   aria-label="Doom on the iDrive screen">
+              <source src="screens/doom-live.mp4" type="video/mp4">
+            </video>
+          </div>
         </div>
         <figcaption>
           <span class="display-tabs" role="group" data-i18n-aria-label="index.display.tabsAria" aria-label="On the screen">

@@ -270,13 +270,8 @@
       for (const slide of slides) {
         const on = slide.dataset.slide === name;
         slide.classList.toggle("is-on", on);
-        const image = slide.querySelector("img[data-src]");
-        // The animated capture is fetched when its slide first shows.
-        if (on && image && !still) {
-          image.src = image.dataset.src;
-          image.removeAttribute("data-src");
-        }
-        // A clip plays from its start while its slide shows (clips.js: and is in sight).
+        // A clip plays from its start while its slide shows (clips.js: and is in sight); it is
+        // fetched when its slide first shows.
         const clip = slide.querySelector("video");
         if (clip && !still) {
           if (on && clip.paused) {

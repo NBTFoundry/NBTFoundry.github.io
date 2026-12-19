@@ -323,6 +323,8 @@ def catalog_entry(entry, keys, token, cached, work, log, icons=None):
     opt-in, and a phone without them installs that one."""
     chosen = []
     attempts = 0
+    # A community application's source repository, per release record: its owner is the developer.
+    community, sources = entry["repo"] == catalog_icons.COMMUNITY, {}
     for release in releases(entry["repo"], token, entry["id"]):
         stable = any(not r["prerelease"] for r in chosen)
         if attempts == ATTEMPTS or (stable and len(chosen) >= KEEP):
@@ -340,8 +342,17 @@ def catalog_entry(entry, keys, token, cached, work, log, icons=None):
             # Keep artwork matched to the release ref even when package verification was cached.
             record.pop("icon", None)
             record.pop("iconSha256", None)
+            origin = None
+            if community:
+                # apps/<id>.json at the release tag: the reviewed repository and commit.
+                try:
+                    origin = catalog_icons.repository_ref(entry, release, request)
+                    sources[id(record)] = origin[0]
+                except (OSError, ValueError) as error:
+                    log(f"::warning::{entry['repo']} {release['tag_name']}: source unavailable ({error})")
             try:
-                artwork = catalog_icons.copy(entry, release, icons, request, token)
+                artwork = None if community and not origin else catalog_icons.copy(
+                    entry, release, icons, request, token, origin)
                 if artwork:
                     record.update(artwork)
             except (OSError, ValueError) as error:
@@ -352,6 +363,11 @@ def catalog_entry(entry, keys, token, cached, work, log, icons=None):
     stable = [int(r["sequence"]) for r in chosen if not r["prerelease"]]
     chosen = [r for r in chosen if not r["prerelease"] or not stable or int(r["sequence"]) > max(stable)]
     out = {k: entry[k] for k in ("id", "name", "summary", "repo", "license", "category")}
+    # Who makes a community application: the newest listed release's source repository (the
+    # phone shows its owner as the developer, and its issues as where problems go).
+    source = next((sources[id(r)] for r in chosen if id(r) in sources), None)
+    if source:
+        out["source"] = source
     artwork = next((r for r in chosen if r.get("icon")), {})
     out["icon"] = artwork.get("icon", entry.get("icon"))
     if artwork:

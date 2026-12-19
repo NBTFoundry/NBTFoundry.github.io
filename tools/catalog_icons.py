@@ -37,14 +37,15 @@ def repository_ref(entry, release, request):
     return repository, commit
 
 
-def copy(entry, release, directory, request, token=None):
+def copy(entry, release, directory, request, token=None, origin=None):
+    """`origin`: (repository, ref) when the caller already resolved repository_ref."""
     source = entry.get("iconSource")
     if not source or directory is None:
         return None
     if not SOURCE.fullmatch(source):
         raise ValueError("bad repository icon path")
     try:
-        repository, ref = repository_ref(entry, release, request)
+        repository, ref = origin or repository_ref(entry, release, request)
         url = f"https://raw.githubusercontent.com/{repository}/{ref}/{source}"
         with request(url, None, "image/png") as response:
             data = response.read(MAX + 1)

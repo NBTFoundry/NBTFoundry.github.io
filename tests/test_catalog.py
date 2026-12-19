@@ -16,6 +16,7 @@ from unittest import mock
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "tools"))
 import build_catalog  # noqa: E402
+import catalog_icons  # noqa: E402
 import nbt_files  # noqa: E402
 import play_build  # noqa: E402
 import render_site  # noqa: E402
@@ -319,6 +320,58 @@ class CatalogTest(unittest.TestCase):
         second = self.build(json.loads(json.dumps(first)))
         self.assertEqual(len(self.github.downloads), 1)
         self.assertEqual(second["apps"], first["apps"])
+
+    def community(self, sources):
+        """A community application, `clock`, whose apps/clock.json at each tag is `sources[tag]`."""
+        self.allow([{"id": "clock", "repo": "NBTFoundry/community-apps", "iconSource": "release/icon.png"}])
+        for tag in sources:
+            version = tag.partition("-v")[2]
+            self.github.add("NBTFoundry/community-apps", tag, package(
+                self.keys.apps, app="clock", version=version, sequence=int(version.replace(".", "")) + 1000000))
+        seen = []
+
+        def request(url, token, accept=None):
+            seen.append(url)
+            prefix = "https://raw.githubusercontent.com/NBTFoundry/community-apps/"
+            tag = url[len(prefix):].partition("/")[0] if url.startswith(prefix) else None
+            if tag in sources and url.endswith("/apps/clock.json"):
+                return io.BytesIO(json.dumps(sources[tag]).encode())
+            if url.endswith("/release/icon.png"):
+                return io.BytesIO(catalog_icons.HEADER + bytes(40))
+            raise urllib.error.HTTPError(url, 404, "Not Found", {}, None)
+        patch = mock.patch.object(build_catalog, "request", side_effect=request)
+        patch.start()
+        self.addCleanup(patch.stop)
+        return seen
+
+    def test_community_source_names_the_developer(self):
+        pinned = {"commit": "a" * 40}
+        seen = self.community({
+            "clock-v1.0.0": {**pinned, "repository": "someone/old-clock", "version": "1.0.0"},
+            "clock-v1.1.0": {**pinned, "repository": "someone/nf-clock", "version": "1.1.0"},
+        })
+        with tempfile.TemporaryDirectory() as icons:
+            app = build_catalog.build(self.apps, self.keys.folder, None, log=lambda _: None, icons=Path(icons))["apps"][0]
+        # The newest listed release's repository, read once per release for the icon too.
+        self.assertEqual(app["source"], "someone/nf-clock")
+        self.assertTrue(app["icon"].startswith("icons/clock-"))
+        self.assertEqual(sum(url.endswith("/apps/clock.json") for url in seen), 2)
+        self.assertIn("https://raw.githubusercontent.com/someone/nf-clock/" + "a" * 40 + "/release/icon.png", seen)
+        self.assertNotIn("source", app["releases"][0])
+        # An application of its own repository has none: its `repo` is its source.
+        self.allow([{"id": "doom", "repo": "NBTFoundry/nf-doom"}])
+        self.assertNotIn("source", self.build()["apps"][0])
+
+    def test_community_source_unavailable(self):
+        self.community({"clock-v1.0.0": {"repository": "someone/nf-clock", "commit": "a" * 40, "version": "1.0.1"}})
+        said = []
+        with tempfile.TemporaryDirectory() as icons:
+            app = build_catalog.build(self.apps, self.keys.folder, None, log=said.append, icons=Path(icons))["apps"][0]
+        # Listed all the same, without its developer or artwork.
+        self.assertEqual(self.versions({"apps": [app]}), [("1.0.0", False)])
+        self.assertNotIn("source", app)
+        self.assertIsNone(app["icon"])
+        self.assertTrue(any("source unavailable" in line for line in said), said)
 
     def test_manager_release(self):
         self.allow([{"id": "manager", "repo": "NBTFoundry/manager"}])

@@ -48,6 +48,10 @@
       "title": "Codes défaut",
       "summary": "Lisez et effacez les codes défaut des principaux calculateurs du véhicule, sur l’écran iDrive ou sur le téléphone."
     },
+    "ha-bridge": {
+      "title": "Données de la voiture pour Home Assistant",
+      "summary": "Le carburant, l’autonomie, le kilométrage, la batterie, les températures et la position de votre voiture dans votre Home Assistant, envoyés par l’application du téléphone tant qu’elle est reliée à la voiture."
+    },
     "drive-view": {
       "summary": "Affiche la vitesse, le régime moteur, la température d’huile et la pression de suralimentation calculée."
     },
@@ -535,7 +539,7 @@
     "beta.footer.trademarks": "Android et Google Play sont des marques de Google LLC. Apple, le logo Apple, iPhone, App Store et TestFlight sont des marques d’Apple Inc. Le robot Android est reproduit ou modifié à partir du travail créé et partagé par Google et utilisé selon les termes décrits dans la licence Creative Commons Attribution 3.0.",
     "privacy.meta.title": "Confidentialité · NBT Manager",
     "privacy.meta.description": "Ce que l’application mobile NBT Manager conserve, envoie et demande.",
-    "privacy.lede": "NBT Manager pour Android et iPhone (<code>org.nbtfoundry.manager</code>). Mis à jour le 16 décembre 2026.",
+    "privacy.lede": "NBT Manager pour Android et iPhone (<code>org.nbtfoundry.manager</code>). Mis à jour le 19 décembre 2026.",
     "privacy.noAccount.title": "Sans compte, sans publicité",
     "privacy.noAccount.p1": "L’application ne comporte ni compte ni publicité. NBTFoundry reçoit un simple comptage des lancements de l’app (version de l’app, plateforme, version du système et le numéro aléatoire d’installation ci-dessous, sans interrupteur), ainsi que les statistiques et rapports de plantage de la voiture, désactivables chacun par un interrupteur.",
     "privacy.noAccount.p2": "Sur Android, un élément provient de Google : le lecteur QR utilise Google ML Kit, qui envoie à Google des informations sur l’appareil (fabricant, modèle, version d’Android) pour ses diagnostics et statistiques d’utilisation, via HTTPS. Google ne les transmet pas (<a href=\"https://developers.google.com/ml-kit/android-data-disclosure\">déclaration de données ML Kit</a>). Sur iPhone, le lecteur est intégré à iOS et n’envoie rien.",
@@ -552,6 +556,7 @@
     "privacy.kept.li1": "Vos voitures associées : leurs noms, la connexion USB/Wi-Fi choisie et l’adresse de la voiture ou son identité USB aléatoire, ainsi que la clé de signature du téléphone pour chacune, conservée dans l’Android Keystore (sur iPhone, le Secure Enclave) sans jamais quitter le téléphone.",
     "privacy.kept.li2": "Les paquets d’applications téléchargés et vos réglages.",
     "privacy.kept.li3": "Les journaux et rapports de plantage lus manuellement depuis la voiture. Ils ne quittent le téléphone que lorsque vous les partagez ; les rapports nettoyés collectés automatiquement sont supprimés après envoi ou lorsque vous désactivez l’envoi. Un signalement que vous avez écrit attend sur le téléphone jusqu’à son envoi, 14 jours au plus.",
+    "privacy.kept.li4": "Si vous configurez Home Assistant (<b>Plus › Home Assistant</b>) : son adresse et votre jeton d’accès, qui reste dans le stockage sécurisé du téléphone.",
     "privacy.kept.note": "Sur Android, la désinstallation de l’app supprime toutes ces données et l’app est exclue des sauvegardes. Sur iPhone, les clés de signature et les voitures associées restent sur l’appareil, sont exclues des sauvegardes et les entrées résiduelles du Trousseau sont effacées lors de la réinstallation ; les paquets téléchargés et le stockage de l’app sont exclus des sauvegardes (des versions de test plus anciennes peuvent encore inclure les paquets téléchargés dans les sauvegardes jusqu’à leur mise à jour).",
     "privacy.connections.title": "Connexions",
     "privacy.connections.li1": "<b>Votre voiture</b>, via son propre Wi-Fi ou un câble USB sur les téléphones Android et unités centrales compatibles, lorsque vous associez, lisez, installez ou modifiez quelque chose. La connexion est enregistrée par voiture ; une voiture configurée en USB ne rejoint jamais le Wi-Fi.",
@@ -562,6 +567,7 @@
     "privacy.connections.li6": "<b>Apple</b>, dans les versions de test via TestFlight sur iPhone : les plantages, l’utilisation et les commentaires que vous envoyez nous parviennent via Apple, sans votre nom si vous avez rejoint via le lien public (<a href=\"https://www.apple.com/legal/privacy/data/en/test-flight/\">TestFlight et confidentialité</a>).",
     "privacy.connections.li7": "<b>Votre navigateur</b>, lorsque vous touchez un bouton Rechercher sur la page mobile d’une application : cela ouvre une recherche Google pour les mots affichés sur le bouton, comme un code défaut. L’app elle-même n’envoie rien.",
     "privacy.connections.li8": "<b>Scaleway</b> (Paris, France), lorsque l’envoi automatique des rapports de plantage de la voiture est activé et qu’une application ou NBT Manager plante, et lorsque vous envoyez un signalement de problème : le rapport nettoyé ou le signalement décrits plus haut (<a href=\"https://www.scaleway.com/en/privacy-policy/\">politique de confidentialité de Scaleway</a>).",
+    "privacy.connections.li9": "<b>Votre Home Assistant</b>, seulement si vous l’activez dans Plus › Home Assistant, tant que l’application est ouverte et reliée à une voiture où tourne HA Bridge : les valeurs de la voiture que cette application publie (carburant, autonomie, kilométrage, batterie, températures, vitesse, position, portes ouvertes) partent vers l’adresse que vous avez saisie, avec votre jeton. Rien n’en parvient à NBTFoundry.",
     "privacy.connections.note": "L’application n’établit aucune autre connexion. Elle se maintient à jour : elle télécharge ses propres mises à jour et les démarre à l’ouverture suivante, sans interrupteur. À l’ouverture, elle recherche également les nouvelles versions de vos applications. La connexion automatique à votre voiture à l’ouverture est désactivée tant que vous ne l’activez pas. Tout le reste, hors statistiques, répond à une action de votre part.",
     "privacy.permissions.title": "Autorisations",
     "privacy.permissions.li1": "<b>USB sur Android :</b> le système demande votre accord avant que l’app n’utilise la connexion accessoire de la voiture. Le jumelage USB passe par le câble et une confirmation Oui/Non dans la voiture.",

@@ -48,6 +48,10 @@
       "title": "故障码",
       "summary": "在 iDrive 屏幕或手机上读取并清除车辆主要控制单元的故障码。"
     },
+    "ha-bridge": {
+      "title": "为 Home Assistant 提供车辆数据",
+      "summary": "将车辆的油量、续航里程、总里程、电池、温度和位置发送到你的 Home Assistant，由手机应用在连接车辆期间发送。"
+    },
     "drive-view": {
       "summary": "显示车速、发动机转速、机油温度及计算得出的涡轮增压压力。"
     },
@@ -535,7 +539,7 @@
     "beta.footer.trademarks": "Android 和 Google Play 为 Google LLC 的商标。Apple、Apple 标志、iPhone、App Store 和 TestFlight 为 Apple Inc. 的商标。Android 机器人图像依据 Google 创建并分享的作品复制或修改，并遵循 Creative Commons 3.0 署名许可协议使用。",
     "privacy.meta.title": "隐私政策 · NBT Manager",
     "privacy.meta.description": "NBT Manager 手机应用保存、发送及请求的数据说明。",
-    "privacy.lede": "适用于 Android 和 iPhone 的 NBT Manager（<code>org.nbtfoundry.manager</code>）。2026 年 12 月 16 日更新。",
+    "privacy.lede": "适用于 Android 和 iPhone 的 NBT Manager（<code>org.nbtfoundry.manager</code>）。2026 年 12 月 19 日更新。",
     "privacy.noAccount.title": "无账号，无广告",
     "privacy.noAccount.p1": "本应用无需账号且没有任何广告。NBTFoundry 仅接收基础的应用启动计数（包含应用版本、平台、操作系统版本以及下文所述的随机安装编号，无关闭开关），外加可各自通过开关关闭的分析数据与车辆崩溃报告。",
     "privacy.noAccount.p2": "在 Android 上有一项功能来自 Google：二维码扫描器采用 Google ML Kit，它会通过 HTTPS 向 Google 发送设备信息（制造商、型号、Android 版本）用于诊断与使用统计。Google 不会向外转发这些信息（<a href=\"https://developers.google.com/ml-kit/android-data-disclosure\">ML Kit 数据披露说明</a>）。在 iPhone 上扫描器为 iOS 系统自带功能，不发送任何数据。",
@@ -552,6 +556,7 @@
     "privacy.kept.li1": "你已配对的车辆：车辆名称、所选 USB/Wi-Fi 连接及车辆地址或随机 USB 标识，以及每辆车对应的手机签名密钥——该密钥安全保存在 Android Keystore（iPhone 上为安全隔区 Secure Enclave）中，绝不会离开手机。",
     "privacy.kept.li2": "你已下载的应用安装包以及你的各项设置。",
     "privacy.kept.li3": "你手动从车机读取的日志和崩溃报告。只有当你主动分享时它们才会离开手机；自动收集并脱敏的车辆崩溃报告在发送后或当你关闭崩溃报告时会立即删除。你写的问题报告会保存在手机上直到发送为止，最多 14 天。",
+    "privacy.kept.li4": "如果你设置了 Home Assistant（<b>更多 › Home Assistant</b>）：它的地址和你的访问令牌，令牌保存在手机的安全存储中。",
     "privacy.kept.note": "在 Android 上，卸载应用会删除以上全部内容，且应用已被排除在备份之外。在 iPhone 上，签名密钥与已配对车辆保留在设备上并被排除在备份之外，重新安装应用时会清理残留的钥匙串条目；已下载的安装包与应用存储同样被排除在备份之外（早期测试版本在更新前仍可能将已下载的安装包纳入备份）。",
     "privacy.connections.title": "网络连接",
     "privacy.connections.li1": "<b>你的车辆：</b>在兼容的 Android 手机和主机上通过车辆自带 Wi-Fi 或 USB 数据线连接，仅在你配对、读取、安装或更改设置时通信。连接方式按车辆保存；配置为 USB 的车辆绝不会尝试加入 Wi-Fi。",
@@ -562,6 +567,7 @@
     "privacy.connections.li6": "<b>Apple：</b>在 iPhone 上通过 TestFlight 分发的测试版中，崩溃、使用情况以及你主动提交的反馈会经由 Apple 送达我们；当你通过公开链接加入时不含你的姓名（<a href=\"https://www.apple.com/legal/privacy/data/en/test-flight/\">TestFlight 与隐私</a>）。",
     "privacy.connections.li7": "<b>你的浏览器：</b>当你在某个应用的手机页面点击搜索按钮时，会打开 Google 搜索该按钮显示的词条（例如故障码）。应用本身不发送任何数据。",
     "privacy.connections.li8": "<b>Scaleway</b>（法国巴黎）：当开启自动发送车辆崩溃报告且有应用或 NBT Manager 崩溃时，以及当你发送问题报告时，接收前文所述的脱敏崩溃报告或问题报告（<a href=\"https://www.scaleway.com/en/privacy-policy/\">Scaleway 隐私政策</a>）。",
+    "privacy.connections.li9": "<b>你的 Home Assistant</b>：仅当你在“更多 › Home Assistant”中开启后，并且应用处于打开状态、已连接到运行 HA Bridge 的车辆时。该应用发布的车辆数值（油量、续航里程、总里程、电池、温度、车速、位置、未关的车门）会连同你的令牌发送到你填写的地址。这些数据不会发送给 NBTFoundry。",
     "privacy.connections.note": "本应用不会发起其他任何网络连接。它会自行保持更新：在后台下载自身更新并在下次启动时生效，无关闭开关。启动时还会检查你车机应用的新版本。启动时自动连接车辆默认关闭，除非你主动开启。除分析数据外，其余所有网络请求均由你的主动操作触发。",
     "privacy.permissions.title": "权限说明",
     "privacy.permissions.li1": "<b>Android 上的 USB 权限：</b>应用使用车辆配件连接前系统会向你弹窗请求授权。USB 配对需要使用数据线并在车上确认是/否提示。",

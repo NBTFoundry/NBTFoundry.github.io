@@ -48,6 +48,10 @@
       "title": "故障コード",
       "summary": "車両の主要な制御ユニットの故障コードを、iDrive 画面またはスマートフォンで読み取り・消去します。"
     },
+    "ha-bridge": {
+      "title": "Home Assistant 向けの車両データ",
+      "summary": "燃料、航続距離、走行距離、バッテリー、温度、位置を、車とつながっている間にスマートフォンのアプリがあなたの Home Assistant に送信します。"
+    },
     "drive-view": {
       "summary": "車速、エンジン回転数、油温、および算出ブースト圧を表示します。"
     },
@@ -535,7 +539,7 @@
     "beta.footer.trademarks": "Android および Google Play は Google LLC の商標です。Apple、Apple ロゴ、iPhone、App Store および TestFlight は Apple Inc. の商標です。Android ロボットは Google が作成・共有している作品から複製または変更されたものであり、Creative Commons 3.0 Attribution License に記載された条件に従って使用しています。",
     "privacy.meta.title": "プライバシー · NBT Manager",
     "privacy.meta.description": "NBT Manager スマートフォンアプリが保存・送信・要求する情報について。",
-    "privacy.lede": "Android および iPhone 向け NBT Manager（<code>org.nbtfoundry.manager</code>）。2026年12月16日更新。",
+    "privacy.lede": "Android および iPhone 向け NBT Manager（<code>org.nbtfoundry.manager</code>）。2026年12月19日更新。",
     "privacy.noAccount.title": "アカウント不要・広告なし",
     "privacy.noAccount.p1": "本アプリにはアカウントも広告もありません。NBTFoundry が受け取るのは、基本的なアプリ起動回数（アプリバージョン、プラットフォーム、OS バージョン、後述のランダムなインストール番号。スイッチなし）と、それぞれスイッチでオフにできるアナリティクスおよび車両のクラッシュレポートのみです。",
     "privacy.noAccount.p2": "Android では 1 点のみ Google の仕組みを使っています：QR スキャナーに Google の ML Kit を使用しており、診断および利用統計のため端末情報（メーカー、機種、Android バージョン）が HTTPS 経由で Google へ送信されます。Google がそれを第三者に共有することはありません（<a href=\"https://developers.google.com/ml-kit/android-data-disclosure\">ML Kit のデータ開示</a>）。iPhone ではスキャナーが iOS 標準機能であり、何も送信しません。",
@@ -552,6 +556,7 @@
     "privacy.kept.li1": "ペアリング済みの車両：車両名、選択された USB/Wi-Fi 接続方式、車両アドレスまたはランダム USB ID、および各車両に対するスマートフォンの署名鍵（Android Keystore、iPhone では Secure Enclave に保管され、端末外へ出ることはありません）。",
     "privacy.kept.li2": "ダウンロードしたアプリパッケージおよび設定値。",
     "privacy.kept.li3": "手動で車両から読み取ったログとクラッシュレポート。これらが端末外へ出るのはあなたが共有操作をしたときだけです。自動収集され匿名化された車両クラッシュレポートは、送信完了後または機能をオフにした時点で削除されます。ご自身で書いた問題レポートは、送信されるまで最大 14 日間スマートフォンに保存されます。",
+    "privacy.kept.li4": "Home Assistant を設定した場合（<b>その他 › Home Assistant</b>）：そのアドレスとアクセストークン。トークンはスマートフォンの安全な保存領域に保管されます。",
     "privacy.kept.note": "Android ではアプリをアンインストールするとすべて削除され、バックアップ対象からも除外されます。iPhone では署名鍵とペアリング済み車両は端末に残りバックアップから除外され、アプリ再インストール時に古い Keychain 項目が消去されます。ダウンロード済みパッケージとアプリ保存領域もバックアップ対象外です（初期のテストビルドでは更新されるまでパッケージがバックアップに含まれる場合があります）。",
     "privacy.connections.title": "通信先",
     "privacy.connections.li1": "<b>あなたの車両：</b>ペアリング、読み取り、インストール、設定変更を行う際、対応 Android 端末およびヘッドユニット上で車両自身の Wi-Fi または USB ケーブル経由で通信します。接続方法は車両ごとに保存され、USB 接続に設定した車両が Wi-Fi に接続することはありません。",
@@ -562,6 +567,7 @@
     "privacy.connections.li6": "<b>Apple：</b>iPhone の TestFlight テストビルドでは、クラッシュ情報・利用状況・送信したフィードバックが Apple 経由で届きます。公開リンクから参加した場合、氏名は含まれません（<a href=\"https://www.apple.com/legal/privacy/data/en/test-flight/\">TestFlight とプライバシー</a>）。",
     "privacy.connections.li7": "<b>お使いのブラウザ：</b>アプリのスマホ画面にある検索ボタンをタップすると、ボタンに表示された語句（故障コードなど）の Google 検索を開きます。アプリ自体は何も送信しません。",
     "privacy.connections.li8": "<b>Scaleway</b>（フランス・パリ）：車両の自動クラッシュレポートがオンでアプリまたは NBT Manager がクラッシュした際、および問題レポートを送信した際に、上述の匿名化済みクラッシュレポートまたは問題レポートを受け取ります（<a href=\"https://www.scaleway.com/en/privacy-policy/\">Scaleway プライバシーポリシー</a>）。",
+    "privacy.connections.li9": "<b>あなたの Home Assistant</b>：その他 › Home Assistant でオンにした場合のみ、アプリが開いていて HA Bridge が動作している車とつながっている間。そのアプリが公開する車の値（燃料、航続距離、走行距離、バッテリー、温度、速度、位置、開いているドア）を、あなたのトークンとともに入力したアドレスへ送信します。NBTFoundry には何も届きません。",
     "privacy.connections.note": "これら以外の通信は一切行いません。アプリは自身のアップデートをダウンロードして次回起動時に適用することで最新状態を保ちます（スイッチなし）。起動時には導入済みアプリの新バージョンも確認します。起動時の車両自動接続はあなたがオンにしない限り無効です。アナリティクスを除き、その他の通信はすべてあなたの操作によって行われます。",
     "privacy.permissions.title": "権限について",
     "privacy.permissions.li1": "<b>Android の USB：</b>車両のアクセサリ接続を使用する前にシステムが許可を求めます。USB ペアリングではケーブルと車載画面の はい／いいえ 確認を使用します。",

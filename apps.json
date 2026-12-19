@@ -62,6 +62,17 @@
    "iconSource": "release/icon.png"
   },
   {
+   "id": "ha-bridge",
+   "repo": "NBTFoundry/nf-ha-bridge",
+   "name": "HA Bridge",
+   "title": "Car data for Home Assistant",
+   "summary": "Your car's fuel, range, mileage, battery, temperatures and position in your Home Assistant, sent by the phone app while it is linked to the car.",
+   "license": "MPL-2.0",
+   "category": "tool",
+   "icon": "icons/ha-bridge.svg",
+   "iconSource": "release/icon.png"
+  },
+  {
    "id": "drive-view",
    "repo": "NBTFoundry/community-apps",
    "name": "Drive View",

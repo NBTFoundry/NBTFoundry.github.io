@@ -48,6 +48,10 @@
       "title": "Codici di errore",
       "summary": "Leggi e cancella i codici di errore delle principali centraline dell’auto, sullo schermo iDrive o sul telefono."
     },
+    "ha-bridge": {
+      "title": "Dati dell’auto per Home Assistant",
+      "summary": "Carburante, autonomia, chilometraggio, batteria, temperature e posizione della tua auto nel tuo Home Assistant, inviati dall’app del telefono mentre è collegata all’auto."
+    },
     "drive-view": {
       "summary": "Mostra velocità su strada, regime motore, temperatura olio e pressione di sovralimentazione calcolata."
     },
@@ -535,7 +539,7 @@
     "beta.footer.trademarks": "Android e Google Play sono marchi di Google LLC. Apple, il logo Apple, iPhone, App Store e TestFlight sono marchi di Apple Inc. Il robot Android è riprodotto o modificato da opere create e condivise da Google e utilizzato secondo i termini della licenza Creative Commons 3.0 Attribuzione.",
     "privacy.meta.title": "Privacy · NBT Manager",
     "privacy.meta.description": "Cosa conserva, invia e richiede l’app per telefono NBT Manager.",
-    "privacy.lede": "NBT Manager per Android e iPhone (<code>org.nbtfoundry.manager</code>). Aggiornato il 16 dicembre 2026.",
+    "privacy.lede": "NBT Manager per Android e iPhone (<code>org.nbtfoundry.manager</code>). Aggiornato il 19 dicembre 2026.",
     "privacy.noAccount.title": "Nessun account, nessuna pubblicità",
     "privacy.noAccount.p1": "L’app non ha alcun account e nessuna pubblicità. NBTFoundry riceve conteggi di base degli avvii dell’app (versione dell’app, piattaforma, versione del sistema operativo e il numero casuale di installazione sotto indicato, senza interruttore), oltre a dati di analisi e rapporti sugli arresti dall’auto, disattivabili ciascuno con un interruttore.",
     "privacy.noAccount.p2": "Su Android, un componente arriva da Google: lo scanner QR usa ML Kit di Google, che invia a Google informazioni sul dispositivo (produttore, modello, versione di Android) per diagnostica e statistiche d’uso, su HTTPS. Google non le cede ad altri (<a href=\"https://developers.google.com/ml-kit/android-data-disclosure\">informativa sui dati di ML Kit</a>). Su iPhone, lo scanner fa parte di iOS e non invia nulla.",
@@ -552,6 +556,7 @@
     "privacy.kept.li1": "Le tue auto associate: i nomi, la connessione USB/Wi-Fi scelta e l’indirizzo dell’auto o l’identità USB casuale, oltre alla chiave di firma del telefono per ciascuna, che resta nell’Android Keystore (su iPhone, nel Secure Enclave) e non lascia mai il telefono.",
     "privacy.kept.li2": "I pacchetti delle applicazioni scaricati e le tue impostazioni.",
     "privacy.kept.li3": "Log e rapporti di arresto letti manualmente dall’auto. Lasciano il telefono solo quando li condividi; i rapporti ripuliti raccolti automaticamente vengono eliminati dopo l’invio o quando disattivi l’invio. Una segnalazione che hai scritto attende sul telefono finché non viene inviata, al massimo 14 giorni.",
+    "privacy.kept.li4": "Se configuri Home Assistant (<b>Altro › Home Assistant</b>): il suo indirizzo e il tuo token di accesso, che resta nella memoria sicura del telefono.",
     "privacy.kept.note": "Su Android, disinstallando l’app si elimina tutto e l’app è esclusa dai backup. Su iPhone, chiavi di firma e auto associate restano sul dispositivo, sono escluse dai backup e le voci residue del Portachiavi vengono rimosse alla reinstallazione; pacchetti scaricati e memoria dell’app sono esclusi dai backup (build di prova precedenti possono ancora includere pacchetti scaricati nei backup fino all’aggiornamento).",
     "privacy.connections.title": "Connessioni",
     "privacy.connections.li1": "<b>La tua auto</b>, tramite il suo Wi-Fi o un cavo USB su telefoni Android e unità principali compatibili, quando abbini, leggi, installi o modifichi qualcosa. La connessione viene salvata per ciascuna auto; un’auto USB non si unisce mai al Wi-Fi.",
@@ -562,6 +567,7 @@
     "privacy.connections.li6": "<b>Apple</b>, nelle build di prova da TestFlight su iPhone: crash, utilizzo e feedback inviati ci arrivano tramite Apple, senza il tuo nome quando hai aderito dal link pubblico (<a href=\"https://www.apple.com/legal/privacy/data/en/test-flight/\">TestFlight e privacy</a>).",
     "privacy.connections.li7": "<b>Il tuo browser</b>, quando tocchi un pulsante Cerca nella pagina telefono di un’applicazione: apre una ricerca Google per le parole mostrate sul pulsante, come un codice di errore. L’app di per sé non invia nulla.",
     "privacy.connections.li8": "<b>Scaleway</b> (Parigi, Francia), quando l’invio automatico dei rapporti sugli arresti è attivo e un’applicazione o NBT Manager va in crash, e quando invii una segnalazione di problema: il rapporto ripulito o la segnalazione sopra descritti (<a href=\"https://www.scaleway.com/en/privacy-policy/\">informativa sulla privacy di Scaleway</a>).",
+    "privacy.connections.li9": "<b>Il tuo Home Assistant</b>, solo se lo attivi in Altro › Home Assistant, mentre l’app è aperta e collegata a un’auto su cui gira HA Bridge: i valori dell’auto che quell’applicazione pubblica (carburante, autonomia, chilometraggio, batteria, temperature, velocità, posizione, porte aperte) vanno all’indirizzo che hai inserito, con il tuo token. Nulla arriva a NBTFoundry.",
     "privacy.connections.note": "L’app non effettua altre connessioni. Si mantiene aggiornata da sola: scarica i propri aggiornamenti e li avvia alla successiva apertura, senza interruttore. All’apertura cerca anche nuove versioni delle tue applicazioni. Il collegamento automatico all’auto all’apertura resta disattivato finché non lo attivi. Tutto il resto, a parte i dati di analisi, risponde a una tua azione.",
     "privacy.permissions.title": "Autorizzazioni",
     "privacy.permissions.li1": "<b>USB su Android:</b> il sistema chiede consenso prima che l’app utilizzi la connessione accessorio dell’auto. L’abbinamento USB utilizza il cavo e una richiesta Sì/No sull’auto.",

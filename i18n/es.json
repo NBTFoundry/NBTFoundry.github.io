@@ -48,6 +48,10 @@
       "title": "Códigos de fallo",
       "summary": "Lee y borra los códigos de fallo de las principales unidades de control del coche, en la pantalla iDrive o en el teléfono."
     },
+    "ha-bridge": {
+      "title": "Datos del coche para Home Assistant",
+      "summary": "El combustible, la autonomía, el kilometraje, la batería, las temperaturas y la posición de su coche en su Home Assistant, enviados por la app del teléfono mientras está conectada al coche."
+    },
     "drive-view": {
       "summary": "Muestra la velocidad en carretera, las revoluciones del motor, la temperatura del aceite y la presión de turbo calculada."
     },
@@ -535,7 +539,7 @@
     "beta.footer.trademarks": "Android y Google Play son marcas de Google LLC. Apple, el logotipo de Apple, iPhone, App Store y TestFlight son marcas de Apple Inc. El robot Android se reproduce o modifica a partir de una obra creada y compartida por Google y se usa conforme a los términos de la licencia Creative Commons 3.0 Attribution.",
     "privacy.meta.title": "Privacidad · NBT Manager",
     "privacy.meta.description": "Qué guarda, envía y solicita la app móvil NBT Manager.",
-    "privacy.lede": "NBT Manager para Android e iPhone (<code>org.nbtfoundry.manager</code>). Actualizado el 16 de diciembre de 2026.",
+    "privacy.lede": "NBT Manager para Android e iPhone (<code>org.nbtfoundry.manager</code>). Actualizado el 19 de diciembre de 2026.",
     "privacy.noAccount.title": "Sin cuenta, sin publicidad",
     "privacy.noAccount.p1": "La app no tiene cuenta ni publicidad. NBTFoundry recibe recuentos básicos de inicio de la app (versión de la app, plataforma, versión del sistema operativo y el número aleatorio de instalación indicado abajo, sin interruptor), además de analíticas e informes de fallos del coche, cada uno desactivable mediante un interruptor.",
     "privacy.noAccount.p2": "En Android, un elemento procede de Google: el escáner QR usa ML Kit de Google, que envía a Google información del dispositivo (fabricante, modelo, versión de Android) para sus diagnósticos y estadísticas de uso, por HTTPS. Google no la comparte (<a href=\"https://developers.google.com/ml-kit/android-data-disclosure\">divulgación de datos de ML Kit</a>). En iPhone, el escáner forma parte de iOS y no envía nada.",
@@ -552,6 +556,7 @@
     "privacy.kept.li1": "Tus coches vinculados: sus nombres, la conexión USB/Wi-Fi seleccionada y la dirección del coche o identidad USB aleatoria, así como la clave de firma del teléfono para cada uno, que permanece en el Android Keystore (en iPhone, en el Secure Enclave) y nunca sale del teléfono.",
     "privacy.kept.li2": "Los paquetes de aplicaciones que descargaste y tus ajustes.",
     "privacy.kept.li3": "Registros e informes de fallos leídos manualmente desde un coche. Solo salen del teléfono cuando los compartes; los informes depurados recogidos automáticamente se eliminan tras enviarse o al desactivar su envío. Un informe de problema que hayas escrito espera en el teléfono hasta que se envía, 14 días como máximo.",
+    "privacy.kept.li4": "Si configura Home Assistant (<b>Más › Home Assistant</b>): su dirección y su token de acceso, que se queda en el almacenamiento seguro del teléfono.",
     "privacy.kept.note": "En Android, desinstalar la app lo borra todo y la app queda excluida de las copias de seguridad. En iPhone, las claves de firma y los coches vinculados permanecen en el dispositivo, están excluidos de las copias de seguridad y las entradas residuales del Llavero se eliminan al reinstalar la app; los paquetes descargados y el almacenamiento de la app quedan excluidos de las copias de seguridad (compilaciones de prueba anteriores pueden seguir incluyendo paquetes descargados en copias hasta que se actualicen).",
     "privacy.connections.title": "Conexiones",
     "privacy.connections.li1": "<b>Tu coche</b>, por su propio Wi-Fi o un cable USB en teléfonos Android y unidades principales compatibles, cuando vinculas, lees, instalas o cambias algo. La conexión se guarda por coche; un coche por USB nunca se une al Wi-Fi.",
@@ -562,6 +567,7 @@
     "privacy.connections.li6": "<b>Apple</b>, en compilaciones de prueba desde TestFlight en iPhone: los fallos, el uso y los comentarios que envías nos llegan a través de Apple, sin tu nombre si te uniste mediante el enlace público (<a href=\"https://www.apple.com/legal/privacy/data/en/test-flight/\">TestFlight y privacidad</a>).",
     "privacy.connections.li7": "<b>Tu navegador</b>, cuando pulsas un botón Buscar en la página de teléfono de una aplicación: abre una búsqueda en Google con las palabras que muestra el botón, como un código de fallo. La app en sí no envía nada.",
     "privacy.connections.li8": "<b>Scaleway</b> (París, Francia), cuando el envío automático de informes de fallos del coche está activado y falla una aplicación o NBT Manager, y cuando envías un informe de problema: el informe depurado o el informe de problema descritos arriba (<a href=\"https://www.scaleway.com/en/privacy-policy/\">política de privacidad de Scaleway</a>).",
+    "privacy.connections.li9": "<b>Su Home Assistant</b>, solo si lo activa en Más › Home Assistant, mientras la app está abierta y conectada a un coche que ejecuta HA Bridge: los valores del coche que publica esa aplicación (combustible, autonomía, kilometraje, batería, temperaturas, velocidad, posición, puertas abiertas) van a la dirección que introdujo, con su token. Nada de ello llega a NBTFoundry.",
     "privacy.connections.note": "La app no realiza ninguna otra conexión. Se mantiene actualizada por sí misma: descarga sus propias actualizaciones y las inicia la próxima vez que se abre, sin interruptor. Al abrirse, también busca nuevas versiones de tus aplicaciones. Conectar con tu coche al abrir está desactivado hasta que tú lo actives. Todo lo demás, aparte de las analíticas, obedece a algo que tú haces.",
     "privacy.permissions.title": "Permisos",
     "privacy.permissions.li1": "<b>USB en Android:</b> el sistema pide permiso antes de que la app use la conexión de accesorio del coche. La vinculación USB usa el cable y una pregunta Sí/No en el coche.",

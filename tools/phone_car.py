@@ -3,15 +3,16 @@
 """The landing page's phone-beside-car images, composed from the two repositories' captures.
 
     python3 -I tools/phone_car.py themes <phone folder> <car folder>
-    python3 -I tools/phone_car.py install <mobile-install.webp> <car folder>/install.mp4
+    python3 -I tools/phone_car.py install <phone folder>/install.webp <car folder>/install.mp4
 
 themes   site/assets/theme-{bmw,mini,supra}.webp from <phone folder>/theme-<name>.png (the phone
          app's `scripts/capture_screens.py --themes`) and <car folder>/<name>-apps.png (the
          manager's `tools/capture_ui.py --site`: its menu, the catalog's apps, in that theme).
          A theme without a phone capture keeps the slide's phone: only its car screen changes.
 install  site/assets/phone-install.mp4 and its still (the video's poster) from the phone app's
-         install clip (`docs/assets/`) and the manager's (`tools/capture_ui.py --site`), each
-         warped in time so that both show the same moment. After a new recording, set PHONE and
+         install clip (`scripts/capture_screens.py --themes`: 30 pictures a second, dark) and
+         the manager's (`tools/capture_ui.py --site`), each warped in time so that both show
+         the same moment. After a new recording, set PHONE and
          CAR again: --sheet <png> lays a clip out over time.
 
 Needs Pillow and ffmpeg.
@@ -26,11 +27,12 @@ from PIL import Image, ImageDraw, ImageSequence
 ASSETS = Path(__file__).resolve().parents[1] / 'site' / 'assets'
 BACKGROUND = (10, 13, 18)
 # (second of the result, second of the recording). The result: the tap at 1.6, the package
-# arriving on the car until its review at 3.9 (the phone held on "Sending the package"), the
-# driver's confirmation at 6.3, the result at 10.4, then the phone's page and its list (two cuts
-# in its recording).
-PHONE = [(0, 2.2), (1.6, 3.76), (1.75, 3.84), (3.7, 3.9), (3.95, 4.5), (6.3, 7.0), (10.4, 9.2), (10.7, 9.5), (12.1, 10.9),
-         (12.101, 14.8), (13.1, 15.8), (13.101, 18.3), (14.9, 20.1)]
+# arriving on the car until its review at 3.9, the driver's confirmation at 6.3, the result at
+# 10.4, then the phone's page and its Apps tab. The desk car takes a package at once, so the
+# phone's recording waits on "Confirm on the car" from its tap to the result: that wait plays
+# twice (a step back at 6.3), and the recording's own waits are cut (12.3, 13.1).
+PHONE = [(0, 2.15), (1.6, 3.75), (2.0, 4.15), (6.3, 8.45), (6.301, 5.35), (10.2, 9.25), (11.4, 10.45),
+         (12.3, 11.35), (12.301, 14.9), (13.1, 15.7), (13.101, 21.2), (14.9, 23.0)]
 CAR = [(0, 0.0), (1.6, 1.5), (3.9, 3.5), (6.3, 6.23), (10.4, 10.33), (14.9, 14.0)]
 STILL_AT = 11.6
 FPS = 30

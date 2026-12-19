@@ -12,7 +12,8 @@ themes   site/assets/theme-{bmw,mini,supra}.webp from <phone folder>/theme-<name
 install  site/assets/phone-install.mp4 and its still (the video's poster) from the phone app's
          install clip (`scripts/capture_screens.py --themes`: 30 pictures a second, dark) and
          the manager's (`tools/capture_ui.py --site`), each warped in time so that both show
-         the same moment. After a new recording, set PHONE and
+         the same moment. If <phone folder>/install.webp does not exist, keeps the existing phone
+         half from site/assets/phone-install.mp4. After a new recording, set PHONE and
          CAR again: --sheet <png> lays a clip out over time.
 
 Needs Pillow and ffmpeg.
@@ -91,12 +92,18 @@ def warp(points, second):
 
 
 def install(phone_path, car_path):
-    phone, car = load(phone_path, (190, 410)), load(car_path, (840, 315))
+    keep_phone = not phone_path.exists()
+    base = load(ASSETS / 'phone-install.mp4', (1200, 450)) if keep_phone else None
+    phone = None if keep_phone else load(phone_path, (190, 410))
+    car = load(car_path, (840, 315))
     frames = []
     for n in range(int(PHONE[-1][0] * FPS) + 1):
-        frame = Image.new('RGB', (1200, 450), BACKGROUND)
-        shot = at(phone, warp(PHONE, n / FPS))
-        frame.paste(shot, (74, 20), shot)
+        if keep_phone:
+            frame = at(base, n / FPS).convert('RGB')
+        else:
+            frame = Image.new('RGB', (1200, 450), BACKGROUND)
+            shot = at(phone, warp(PHONE, n / FPS))
+            frame.paste(shot, (74, 20), shot)
         frame.paste(at(car, warp(CAR, n / FPS)).convert('RGB'), (316, 67))
         frames.append(frame)
     subprocess.run(['ffmpeg', '-loglevel', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-video_size',

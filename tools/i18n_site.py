@@ -19,6 +19,7 @@ PAGES = (
     "developers.html",
     "beta.html",
     "privacy.html",
+    "troubleshooting.html",
 )
 LANGUAGES = ("en", "fr", "de", "it", "es", "zh", "ja")
 EN_META = {
@@ -496,7 +497,7 @@ def render_page(source_html, page_name, lang_code, translation, all_metas, asset
 
 
 def build_sitemap(all_metas):
-    """Builds sitemap.xml covering all 56 URLs with hreflang alternate links."""
+    """Builds sitemap.xml covering every page in every language, with hreflang alternate links."""
     lines = [
         '<?xml version="1.0" encoding="UTF-8"?>',
         '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">',

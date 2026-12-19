@@ -1,5 +1,5 @@
 # SPDX-License-Identifier: MPL-2.0
-"""Multilingual translation completeness, inline HTML safety, and 56-page render verification."""
+"""Multilingual translation completeness, inline HTML safety, and render verification of every page."""
 
 import json
 import re
@@ -253,7 +253,7 @@ class MultilingualSiteRenderTest(unittest.TestCase):
     def tearDownClass(cls):
         cls.tmp.cleanup()
 
-    def test_all_56_pages_and_no_i18n_folder(self):
+    def test_all_pages_and_no_i18n_folder(self):
         self.assertFalse((self.output / "i18n").exists())
         self.assertTrue((self.output / "catalog.json").is_file())
         self.assertTrue((self.output / ".nojekyll").is_file())
@@ -326,7 +326,7 @@ class MultilingualSiteRenderTest(unittest.TestCase):
                         payload = json.loads(i18n_scripts[0])
                         self.assertEqual(payload["locale"], meta["dateLocale"])
 
-    def test_sitemap_lists_all_56_urls_with_alternates(self):
+    def test_sitemap_lists_all_urls_with_alternates(self):
         sitemap_text = (self.output / "sitemap.xml").read_text(encoding="utf-8")
         root = ET.fromstring(sitemap_text)
         ns = {
@@ -334,7 +334,7 @@ class MultilingualSiteRenderTest(unittest.TestCase):
             "xhtml": "http://www.w3.org/1999/xhtml",
         }
         urls = root.findall("sm:url", ns)
-        self.assertEqual(len(urls), 56)
+        self.assertEqual(len(urls), len(i18n_site.PAGES) * len(i18n_site.LANGUAGES))
         locs = {u.find("sm:loc", ns).text for u in urls}
         expected_locs = {
             i18n_site.canonical_url(m["code"], p)

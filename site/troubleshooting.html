@@ -1,0 +1,176 @@
+<!doctype html>
+<!-- SPDX-License-Identifier: MPL-2.0 -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="trouble.meta.title">Troubleshooting NBT Manager: no App Manager, pairing, the phone app · NBTFoundry</title>
+<meta name="description" data-i18n-content="trouble.meta.description" content="Short answers to the questions BMW NBT Evo owners ask most: App Manager missing after the install, installing and pairing from the phone, Wi-Fi and USB, iDrive ID clashes, problem reports.">
+<meta name="color-scheme" content="light dark">
+<link rel="canonical" href="https://nbtfoundry.github.io/troubleshooting.html">
+<meta property="og:type" content="article">
+<meta property="og:title" data-i18n-content="trouble.og.title" content="NBT Manager troubleshooting">
+<meta property="og:description" data-i18n-content="trouble.og.description" content="App Manager missing, pairing, the phone app: short answers.">
+<meta property="og:image" content="https://nbtfoundry.github.io/assets/share.png">
+<link rel="icon" href="assets/mark-light.svg" media="(prefers-color-scheme: light)">
+<link rel="icon" href="assets/mark-dark.svg" media="(prefers-color-scheme: dark)">
+<link rel="stylesheet" href="style.css">
+<script src="lang.js" defer></script>
+</head>
+<body>
+<a class="strip" href="index.html#start">
+  <span class="wrap strip-inner">
+    <span class="strip-tag" data-i18n="common.strip.tag">New</span>
+    <span class="strip-text" data-i18n-html="common.strip.text"><b>The phone app is out</b><span class="strip-more">: free, for everyone</span></span>
+    <span class="strip-go" data-i18n="common.strip.get">Get the app</span>
+  </span>
+</a>
+<header class="bar">
+  <div class="wrap bar-inner">
+    <a href="./" class="brand" aria-label="NBTFoundry">
+      <picture>
+        <source srcset="assets/logo-dark.svg" media="(prefers-color-scheme: dark)">
+        <img src="assets/logo-light.svg" alt="NBTFoundry" height="32">
+      </picture>
+    </a>
+    <div class="bar-end">
+      <nav>
+        <a href="./#apps" data-i18n="common.nav.apps">Apps</a>
+        <a href="./#car" data-i18n="common.nav.car">My car</a>
+        <a href="./#start" data-i18n="common.nav.install">Install</a>
+        <a href="./#guides" data-i18n="common.nav.guides">Guides</a>
+        <a href="./#faq" data-i18n="common.nav.faq">FAQ</a>
+      </nav>
+      <!-- lang-picker -->
+    </div>
+  </div>
+</header>
+<main class="wrap section prose">
+  <p class="eyebrow" data-i18n="common.nav.faq">FAQ</p>
+  <h1 data-i18n="trouble.title">Troubleshooting</h1>
+  <p class="lede-left" data-i18n="trouble.lede">The questions car owners send most, with short answers.</p>
+  <ul>
+    <li><a href="#app-manager" data-i18n="trouble.q1.title">Installed and restarted, but no App Manager?</a></li>
+    <li><a href="#phone-install" data-i18n="trouble.q2.title">Can I install from my phone?</a></li>
+    <li><a href="#wifi" data-i18n="trouble.q3.title">No Wi-Fi code when pairing, or Wi-Fi does not open?</a></li>
+    <li><a href="#open-app-manager" data-i18n="trouble.q4.title">The app says “Plug in the USB cable and open App Manager on the car”?</a></li>
+    <li><a href="#phone-app" data-i18n="trouble.q5.title">Where do I get the phone app?</a></li>
+    <li><a href="#plugin-ids" data-i18n="trouble.q6.title">Another plugin uses NBT Manager’s iDrive IDs?</a></li>
+    <li><a href="#report" data-i18n="trouble.q7.title">How do I send a problem report?</a></li>
+  </ul>
+
+  <h2 id="app-manager" data-i18n="trouble.q1.title">Installed and restarted, but no App Manager?</h2>
+  <ul>
+    <li data-i18n-html="trouble.q1.li1"><b>Look in Media/Radio:</b> App Manager is a row of that list. It has no entry of its own in iDrive’s
+      main menu, and none under ConnectedDrive.</li>
+    <li data-i18n-html="trouble.q1.li2"><b>Not there either?</b> The head unit is not coded for apps. Code module <b>HU_NBT</b> with BimmerCode
+      (expert mode) or E-Sys, at your own risk: <code>REMOTE_HMI</code>, <code>A4A</code> and <code>A4A_REMOTE_APPS</code>
+      to <b>aktiv</b>. Restart the head unit; nothing needs installing again (<a href="install.html#coding">details</a>).</li>
+    <li data-i18n-html="trouble.q1.li3"><b>To check:</b> press <b>Connect</b> in the installer again, on the computer or in the phone app. It
+      says whether the head unit is coded for apps, and warns when NBT Manager is installed but iDrive does not load it.</li>
+  </ul>
+
+  <h2 id="phone-install" data-i18n="trouble.q2.title">Can I install from my phone?</h2>
+  <ul>
+    <li data-i18n-html="trouble.q2.li1">Yes, from an Android phone or an iPhone: in the app, <b>Car</b> › <b>Start installer</b> (once a car is
+      paired: <b>Install NBT Manager on a car</b>).</li>
+    <li data-i18n-html="trouble.q2.li2">It needs a <b>Wi-Fi ENET adapter</b> in the OBD socket, or the <b>ENET cable on a USB Ethernet
+      adapter</b>. Tuning adapters such as MHD’s carry diagnostics only and cannot reach the head unit.</li>
+    <li data-i18n="trouble.q2.li3">Keep mobile data on: enabling SSH needs the internet.</li>
+  </ul>
+
+  <h2 id="wifi" data-i18n="trouble.q3.title">No Wi-Fi code when pairing, or Wi-Fi does not open?</h2>
+  <ul>
+    <li data-i18n-html="trouble.q3.li1">The code shows on the car under <b>Settings</b> › <b>Pairing</b> › <b>Add Phone</b> › <b>Wi-Fi</b>. No
+      code: the head unit’s Wi-Fi is not up, and the car says <b>Wi-Fi network unavailable</b> or <b>The car’s Wi-Fi
+      details are unavailable</b>.</li>
+    <li data-i18n-html="trouble.q3.li2">Some cars, seen with factory CarPlay, need it coded: module <b>HU_NBT</b>, with BimmerCode or E-Sys,
+      at your own risk: <code>WLAN_STATUS</code>, <code>WLAN_WIFI_DIRECT</code>, <code>ENT_MIRACAST</code>,
+      <code>ENT_MIRACAST_DISPLAY_SETTINGS</code> and <code>ENT_MC_WLAN_STREAM_DMP</code> to <b>aktiv</b>.</li>
+    <li data-i18n-html="trouble.q3.li3"><b>Android: pair over USB instead.</b> On the car <b>Settings</b> › <b>Pairing</b> › <b>Add Phone</b> ›
+      <b>USB</b>; plug in the unlocked phone with a data cable; press <b>Pair via USB</b> in the app, then
+      <b>Yes, pair</b> on the car.</li>
+    <li data-i18n-html="trouble.q3.li4"><b>iPhone:</b> pair with the Wi-Fi code. <b>Pair via USB</b> on an iPhone is a beta, not yet tried in
+      a car.</li>
+  </ul>
+
+  <h2 id="open-app-manager" data-i18n="trouble.q4.title">The app says “Plug in the USB cable and open App Manager on the car”?</h2>
+  <ul>
+    <li data-i18n-html="trouble.q4.li1">Open <b>App Manager</b> on the car first, then <b>Settings</b> › <b>Pairing</b> › <b>Add Phone</b> ›
+      <b>USB</b>. Only then press <b>Pair via USB</b> in the app.</li>
+    <li data-i18n="trouble.q4.li2">Use a data cable, unlock the phone and allow USB access when it asks.</li>
+    <li data-i18n="trouble.q4.li3">Wired Android Auto or CarPlay holds the USB port: stop it, then unplug the phone and plug it back in.</li>
+    <li data-i18n-html="trouble.q4.li4">Other messages asking to open App Manager or <b>Pair a phone</b> on the car mean the same: open it
+      there, then try again.</li>
+  </ul>
+
+  <h2 id="phone-app" data-i18n="trouble.q5.title">Where do I get the phone app?</h2>
+  <ul>
+    <li data-i18n-html="trouble.q5.li1">Free, as <b>NBT Manager</b>: on <a href="https://play.google.com/store/apps/details?id=org.nbtfoundry.manager">Google Play</a>
+      for Android, on the <a href="https://apps.apple.com/app/id6842500882">App Store</a> for iPhone.</li>
+    <li data-i18n-html="trouble.q5.li2">Or <a href="https://github.com/NBTFoundry/mobile-app">build it from source</a>. New versions first:
+      <a href="beta.html">become a beta tester</a>.</li>
+  </ul>
+
+  <h2 id="plugin-ids" data-i18n="trouble.q6.title">Another plugin uses NBT Manager’s iDrive IDs?</h2>
+  <ul>
+    <li data-i18n-html="trouble.q6.li1">After <b>Connect</b>, the installer lists it under <b>Other iDrive plugins</b>. iDrive cannot run both:
+      App Manager’s entry may not respond and the other plugin may stop working.</li>
+    <li data-i18n-html="trouble.q6.li2">Keep one: remove the other plugin there with <b>Remove…</b>, or keep it and do not install NBT
+      Manager.</li>
+  </ul>
+
+  <h2 id="report" data-i18n="trouble.q7.title">How do I send a problem report?</h2>
+  <ul>
+    <li data-i18n-html="trouble.q7.li1">In the phone app: <b>More</b> › <b>Report a problem</b>. Say what you did and what you saw; add the
+      car’s logs and screenshots.</li>
+    <li data-i18n-html="trouble.q7.li2">Once sent, the app shows a code, <code>BR-…</code>: quote it if you write to us about it.</li>
+    <li data-i18n-html="trouble.q7.li3">No internet? The report waits on the phone and goes once there is a connection. What it holds:
+      <a href="privacy.html#reports">privacy</a>.</li>
+  </ul>
+
+  <h2 data-i18n="trouble.help.title">Still stuck?</h2>
+  <p data-i18n-html="trouble.help.body">Send a report from the phone app, or ask in the
+    <a href="https://github.com/orgs/NBTFoundry/discussions/categories/q-a">discussions</a> or on
+    <a href="https://discord.gg/tYKTaZn9wB">Discord</a> with your model, year and what the installer or the app said.</p>
+</main>
+<footer class="wrap footer">
+  <div class="footer-cols">
+    <div>
+      <h2 data-i18n="common.footer.drivers">Drivers</h2>
+      <ul>
+        <li><a href="./#apps" data-i18n="common.nav.apps">Apps</a></li>
+        <li><a href="compatibility.html" data-i18n="common.footer.compatibility">Compatibility</a></li>
+        <li><a href="install.html" data-i18n="common.footer.installGuide">Install guide</a></li>
+        <li><a href="android-auto.html" data-i18n="common.footer.androidAuto">Android Auto</a></li>
+        <li><a href="games.html" data-i18n="common.footer.games">Games</a></li>
+        <li><a href="beta.html" data-i18n="common.footer.beta">Beta</a></li>
+        <li><a href="./#faq" data-i18n="common.nav.faq">FAQ</a></li>
+        <li><a href="troubleshooting.html" data-i18n="common.footer.troubleshooting">Troubleshooting</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 data-i18n="common.footer.developers">Developers</h2>
+      <ul>
+        <li><a href="developers.html" data-i18n="common.footer.writeApp">Write an app</a></li>
+        <li><a href="https://github.com/NBTFoundry/sdk">SDK</a></li>
+        <li><a href="https://github.com/NBTFoundry" data-i18n="common.nav.github">GitHub</a></li>
+        <li><a href="catalog.json">catalog.json</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 data-i18n="common.footer.community">Community</h2>
+      <ul>
+        <li><a href="https://discord.gg/tYKTaZn9wB" data-i18n="common.footer.discord">Discord</a></li>
+        <li><a href="https://github.com/orgs/NBTFoundry/discussions/categories/q-a" data-i18n="common.footer.ask">Ask a question</a></li>
+        <li><a href="https://github.com/orgs/NBTFoundry/discussions/categories/announcements" data-i18n="common.footer.releases">Follow releases</a></li>
+        <li><a class="foot-sponsor" href="./#support"><svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path fill="currentColor" d="M8 14.2C3.6 11.1 1.2 8.5 1.2 5.7a3.4 3.4 0 0 1 3.4-3.4c1.4 0 2.6.8 3.4 2 .8-1.2 2-2 3.4-2a3.4 3.4 0 0 1 3.4 3.4c0 2.8-2.4 5.4-6.8 8.5z"/></svg><span data-i18n="common.footer.sponsor">Sponsor</span></a></li>
+      </ul>
+    </div>
+  </div>
+  <p data-i18n="trouble.footer.trademarks">Not affiliated with or endorsed by BMW AG. BMW, iDrive, NBT and ConnectedDrive are trademarks of BMW AG;
+    Android, Android Auto and Google Play of Google LLC; iPhone, CarPlay and App Store of Apple Inc.</p>
+  <p class="footer-legal"><a href="./" data-i18n="common.footer.nbtfoundry">NBTFoundry</a> · MPL-2.0 · <a href="privacy.html" data-i18n="common.footer.privacy">Privacy</a> · <a href="notices/deck-icons.txt" data-i18n="common.footer.communityIcons">Community icon licence</a> · <a href="https://github.com/NBTFoundry/NBTFoundry.github.io" data-i18n="common.footer.source">Source</a></p>
+</footer>
+</body>
+</html>

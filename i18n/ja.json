@@ -380,7 +380,7 @@
     "compatibility.original.li2": "<b>パソコンから：</b><a href=\"https://github.com/NBTFoundry/installer/releases\">デスクトップインストーラー</a>と ENET ケーブルを使います。スマホアプリからはまだインストールできません。",
     "compatibility.original.li3": "<b>車の画面にはまだメニューがありません：</b>ヘッドユニットを<a href=\"install.html#coding\">アプリ用にコーディング</a>すると「マルチメディア」の下に App Manager が表示されますが、まだ何も開きません。",
     "compatibility.original.li4": "<b>SSH：</b>インストーラーによる SSH の有効化は、このユニットではまだ機能しない場合があります。すでに SSH を受け付けるヘッドユニットはそのまま接続できます。",
-    "compatibility.original.li5": "<b>テスト内容：</b>デスクトップインストーラー 0.12.0 以降で <b>Install</b> の後、ヘッドユニットを再起動し、「マルチメディア」の下に App Manager があるか確認します。続いて <b>Test tools › Display test</b> と <b>Collect diagnostics</b> を実行し、結果をソフトバージョンと一緒に<a href=\"https://github.com/orgs/NBTFoundry/discussions/2\">互換性スレッド</a>へ添付してください。",
+    "compatibility.original.li5": "<b>テスト内容：</b>デスクトップインストーラー 0.12.0 以降で <b>Install</b> の後、ヘッドユニットを再起動し、「マルチメディア」の下に App Manager があるか確認します。続いて <b>Test tools › Display test</b> と <b>Collect everything</b> を実行し、結果をソフトバージョンと一緒に<a href=\"https://github.com/orgs/NBTFoundry/discussions/2\">互換性スレッド</a>へ添付してください。",
     "compatibility.else.title": "ほかに必要なもの",
     "compatibility.else.li1": "Android スマートフォン、または iPhone。",
     "compatibility.else.li2": "初回導入には ENET ケーブルとパソコン、またはスマホアプリと Wi-Fi ENET アダプター（あるいは USB イーサネットアダプターにつないだケーブル）：<a href=\"install.html\">導入手順を見る</a>。",

@@ -380,7 +380,7 @@
     "compatibility.original.li2": "<b>通过电脑：</b>使用<a href=\"https://github.com/NBTFoundry/installer/releases\">桌面安装程序</a>和一根 ENET 线。手机应用暂不支持安装。",
     "compatibility.original.li3": "<b>车机屏幕上暂无菜单：</b>主机<a href=\"install.html#coding\">完成应用编码</a>后，App Manager 会出现在“多媒体”下，但目前点开后还没有任何内容。",
     "compatibility.original.li4": "<b>SSH：</b>安装程序提供的启用 SSH 功能在这类主机上可能暂时无效。已能接受 SSH 的主机可直接连接。",
-    "compatibility.original.li5": "<b>测试内容：</b>使用 0.12.0 或更新版本的桌面安装程序，执行 <b>Install</b> 后重启主机，在“多媒体”下查找 App Manager。然后运行 <b>Test tools › Display test</b> 和 <b>Collect diagnostics</b>，并将结果连同软件版本号附在<a href=\"https://github.com/orgs/NBTFoundry/discussions/2\">兼容性专帖</a>中。",
+    "compatibility.original.li5": "<b>测试内容：</b>使用 0.12.0 或更新版本的桌面安装程序，执行 <b>Install</b> 后重启主机，在“多媒体”下查找 App Manager。然后运行 <b>Test tools › Display test</b> 和 <b>Collect everything</b>，并将结果连同软件版本号附在<a href=\"https://github.com/orgs/NBTFoundry/discussions/2\">兼容性专帖</a>中。",
     "compatibility.else.title": "还需要什么",
     "compatibility.else.li1": "一部 Android 手机或 iPhone。",
     "compatibility.else.li2": "首次安装：一根 ENET 线和一台电脑；或者用手机应用，搭配 Wi-Fi ENET 适配器或接在 USB 以太网转接器上的 ENET 线：<a href=\"install.html\">查看安装步骤</a>。",

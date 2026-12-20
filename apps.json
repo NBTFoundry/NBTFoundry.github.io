@@ -24,7 +24,7 @@
    ],
    "platforms": {
     "qnx6.5-x86": {
-     "summary": "Beta for the original NBT, first test release: installed with the desktop installer. No car-screen menu yet.",
+     "summary": "Beta for the original NBT: installed with the desktop installer, opened from App Manager under Multimedia. No apps for it yet.",
      "withdrawn": []
     }
    }

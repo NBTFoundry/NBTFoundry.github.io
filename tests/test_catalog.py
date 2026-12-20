@@ -40,11 +40,11 @@ def sign(key, data):
 
 
 def package(key, app="doom", version="1.0.2", sequence=1000002, payload=b"\x7fELF" + b"\0" * 60, extra="",
-            uses="show", optional="", stored=None):
+            uses="show", optional="", stored=None, platform="qnx6.5-armv7le"):
     """NBTMGR1, or NBTMGR2 with `stored` as its (zstd) payload: only its digest is checked here."""
     kept = payload if stored is None else stored
     manifest = (f"app={app}\npackage={'ab' * 16}\nversion={version}\nsequence={sequence}\n"
-                f"platform=qnx6.5-armv7le\ncompat=nbt_6.5_armv7\nsize={len(payload)}\n"
+                f"platform={platform}\ncompat=nbt_6.5_armv7\nsize={len(payload)}\n"
                 f"sha256={hashlib.sha256(payload).hexdigest()}\n"
                 + ("" if stored is None else
                    f"stored_size={len(stored)}\nstored_sha256={hashlib.sha256(stored).hexdigest()}\n")
@@ -54,12 +54,12 @@ def package(key, app="doom", version="1.0.2", sequence=1000002, payload=b"\x7fEL
     return header + manifest + sign(key, header + manifest) + kept
 
 
-def release(key, version="0.3.1", sequence=3001, compressed=False):
+def release(key, version="0.3.1", sequence=3001, compressed=False, platform="qnx6.5-armv7le"):
     """NBTRLS3, or NBTRLS4: each component stored as other bytes (its zstd frame), one signed digest."""
     components = [(name, bytes([i]) * (i + 1)) for i, name in enumerate(nbt_files.COMPONENTS_V1)]
     components.append(("runner", b"runner"))
     stored = [b"z" + d for _, d in components] if compressed else [d for _, d in components]
-    manifest = f"version={version}\nsequence={sequence}\nplatform=qnx6.5-armv7le\ncompat=nbt-evo-dev\n"
+    manifest = f"version={version}\nsequence={sequence}\nplatform={platform}\ncompat=nbt-evo-dev\n"
     if compressed:
         manifest += f"stored_sha256={hashlib.sha256(b''.join(stored)).hexdigest()}\n"
     manifest += "".join(f"{n}_size={len(d)}\n{n}_sha256={hashlib.sha256(d).hexdigest()}\n"
@@ -122,10 +122,25 @@ class VerifierTest(unittest.TestCase):
         public = Path(self.keys.folder, "manager-public.pem")
         info = nbt_files.read_release(self.write(release(self.keys.manager)), public)
         self.assertEqual((info["version"], info["sequence"], info["format"]), ("0.3.1", "3001", "NBTRLS3"))
+        self.assertEqual(info["platform"], "qnx6.5-armv7le")
         with self.assertRaises(nbt_files.Invalid):
             nbt_files.read_release(self.write(release(self.keys.manager)[:-1] + b"X"), public)
         with self.assertRaises(nbt_files.Invalid):
             nbt_files.read_release(self.write(release(self.keys.apps)), public)
+
+    def test_platforms(self):
+        """Both head units' files are read, with their platform; any other platform is refused."""
+        apps, manager = Path(self.keys.folder, "apps-public.pem"), Path(self.keys.folder, "manager-public.pem")
+        x86 = "qnx6.5-x86"
+        self.assertEqual(nbt_files.read_release(self.write(release(self.keys.manager, platform=x86)), manager)["platform"], x86)
+        self.assertEqual(nbt_files.read_package(self.write(package(self.keys.apps, platform=x86)), apps)["platform"], x86)
+        self.assertEqual(nbt_files.read_package(self.write(package(self.keys.apps)), apps)["platform"], "qnx6.5-armv7le")
+        self.assertEqual(set(nbt_files.PLATFORMS), set(build_catalog.PLATFORMS))
+        for other in ("qnx6.6-armv7le", "linux-x86"):
+            with self.assertRaises(nbt_files.Invalid):
+                nbt_files.read_release(self.write(release(self.keys.manager, platform=other)), manager)
+            with self.assertRaises(nbt_files.Invalid):
+                nbt_files.read_package(self.write(package(self.keys.apps, platform=other)), apps)
 
     def test_compressed(self):
         """NBTMGR2 and NBTRLS4: their stored bytes checked against the signed digest."""
@@ -150,16 +165,19 @@ class FakeGitHub:
     def __init__(self, folder):
         self.folder, self.by_repo, self.downloads, self.next_id = folder, {}, [], 100
 
-    def add(self, repo, tag, data, prerelease=False, name=None):
-        self.next_id += 1
-        path = Path(self.folder, f"asset{self.next_id}")
-        path.write_bytes(data)
-        asset = {"id": self.next_id, "name": name or f"x-{tag[1:]}.nbt", "state": "uploaded", "size": len(data),
-                 "updated_at": "2026-11-01T00:00:00Z", "browser_download_url": f"https://example/{self.next_id}",
-                 "path": path}
+    def add(self, repo, tag, data, prerelease=False, name=None, more=()):
+        """A release with one file, `data`, and `more`: (name, data) of its other files."""
+        assets = []
+        for asset_name, asset_data in ((name or f"x-{tag[1:]}.nbt", data), *more):
+            self.next_id += 1
+            path = Path(self.folder, f"asset{self.next_id}")
+            path.write_bytes(asset_data)
+            assets.append({"id": self.next_id, "name": asset_name, "state": "uploaded", "size": len(asset_data),
+                           "updated_at": "2026-11-01T00:00:00Z",
+                           "browser_download_url": f"https://example/{self.next_id}", "path": path})
         self.by_repo.setdefault(repo, []).append({"tag_name": tag, "prerelease": prerelease, "draft": False,
                                                    "published_at": "2026-11-01T00:00:00Z",
-                                                   "html_url": f"https://example/{tag}", "assets": [asset]})
+                                                   "html_url": f"https://example/{tag}", "assets": assets})
 
     def releases(self, repo, token, app=None):
         found = [r for r in self.by_repo.get(repo, []) if build_catalog.tag_version(r["tag_name"], app)]
@@ -380,13 +398,111 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual([(f["name"], f["version"], f["format"]) for f in files],
                          [("nbt-manager-0.3.1.nbtr", "0.3.1", "NBTRLS3")])
 
+    X86 = "qnx6.5-x86"
+
+    def original_nbt(self, **settings):
+        """NBT Manager listed for the original NBT too; 0.49.0 for both head units, 0.48.0 NBT Evo only."""
+        self.allow([{"id": "manager", "repo": "NBTFoundry/manager", "platforms": {self.X86: settings}}])
+        self.github.add("NBTFoundry/manager", "v0.48.0", release(self.keys.manager, "0.48.0", 48000),
+                        name="nbt-manager-0.48.0.nbtr")
+        self.github.add("NBTFoundry/manager", "v0.49.0", release(self.keys.manager, "0.49.0", 49000), True,
+                        name="nbt-manager-0.49.0.nbtr",
+                        more=[("nbt-manager-0.49.0-x86.nbtr", release(self.keys.manager, "0.49.0", 49000, platform=self.X86))])
+
+    def files(self, app):
+        return [[(f["name"], f["version"]) for f in r["files"]] for r in app["releases"]]
+
+    def test_original_nbt_release_under_platforms_only(self):
+        self.original_nbt()
+        catalog = self.build()
+        evo, = catalog["apps"]
+        x86, = catalog["platforms"][self.X86]["apps"]
+        # NBT Evo's list is as before: never an x86 file, which older phones would offer an NBT Evo.
+        self.assertEqual(self.files(evo), [[("nbt-manager-0.49.0.nbtr", "0.49.0")], [("nbt-manager-0.48.0.nbtr", "0.48.0")]])
+        # The release without an x86 file is not listed for the original NBT.
+        self.assertEqual(self.files(x86), [[("nbt-manager-0.49.0-x86.nbtr", "0.49.0")]])
+        self.assertEqual(set(catalog["platforms"]), {self.X86})
+        # The same shape as `apps`.
+        self.assertEqual(set(x86), set(evo))
+        self.assertEqual(set(x86["releases"][0]), set(evo["releases"][0]))
+        self.assertEqual(set(x86["releases"][0]["files"][0]), set(evo["releases"][0]["files"][0]))
+        self.assertEqual((x86["id"], x86["summary"], x86["releases"][0]["prerelease"]), ("manager", evo["summary"], True))
+        self.assertEqual(x86["releases"][0]["files"][0]["format"], "NBTRLS3")
+        # Each file verified once, and taken from the published catalog afterwards.
+        self.assertEqual(len(self.github.downloads), 3)
+        again = self.build(json.loads(json.dumps(catalog)))
+        self.assertEqual(len(self.github.downloads), 3)
+        self.assertEqual((again["apps"], again["platforms"]), (catalog["apps"], catalog["platforms"]))
+
+    def test_a_file_verified_for_one_head_unit_is_not_taken_for_the_other(self):
+        self.original_nbt()
+        catalog = self.build()
+        # A catalog whose NBT Evo list held the x86 file's asset: not a verification for the original NBT.
+        x86 = catalog["platforms"][self.X86]["apps"][0]["releases"][0]
+        catalog["apps"][0]["releases"].append(x86)
+        catalog["platforms"][self.X86]["apps"] = []
+        self.build(catalog)
+        self.assertEqual(len(self.github.downloads), 4)
+
+    def test_original_nbt_withdrawn_and_summary(self):
+        self.original_nbt(withdrawn=["0.49.0"], summary="First test release for the original NBT.")
+        catalog = self.build()
+        self.assertEqual(self.versions(catalog), [("0.49.0", True), ("0.48.0", False)])
+        x86, = catalog["platforms"][self.X86]["apps"]
+        self.assertEqual((x86["releases"], x86["summary"]), ([], "First test release for the original NBT."))
+
+    def test_applications_without_platforms_are_nbt_evo_only(self):
+        self.github.add("NBTFoundry/nf-doom", "v1.0.2", package(self.keys.apps), name="doom-1.0.2.nbt",
+                        more=[("doom-1.0.2-x86.nbt", package(self.keys.apps, platform=self.X86))])
+        catalog = self.build()
+        # NBT Evo's file alone, though the release has another: never the x86 one.
+        self.assertEqual(self.files(catalog["apps"][0]), [[("doom-1.0.2.nbt", "1.0.2")]])
+        self.assertEqual(catalog["platforms"], {self.X86: {"apps": []}})
+        self.assertEqual(len(self.github.downloads), 1)
+        # Listed for the original NBT: its -x86.nbt.
+        self.allow([{"id": "doom", "repo": "NBTFoundry/nf-doom", "platforms": {self.X86: {}}}])
+        catalog = self.build()
+        self.assertEqual(self.files(catalog["apps"][0]), [[("doom-1.0.2.nbt", "1.0.2")]])
+        self.assertEqual(self.files(catalog["platforms"][self.X86]["apps"][0]), [[("doom-1.0.2-x86.nbt", "1.0.2")]])
+
+    def test_a_file_for_the_other_head_unit_is_refused(self):
+        # Named for NBT Evo, built for the original NBT, and the other way round: both left out.
+        self.allow([{"id": "manager", "repo": "NBTFoundry/manager", "platforms": {self.X86: {}}}])
+        self.github.add("NBTFoundry/manager", "v0.49.0", release(self.keys.manager, "0.49.0", 49000, platform=self.X86),
+                        name="nbt-manager-0.49.0.nbtr",
+                        more=[("nbt-manager-0.49.0-x86.nbtr", release(self.keys.manager, "0.49.0", 49000))])
+        said = []
+        catalog = build_catalog.build(self.apps, self.keys.folder, None, log=said.append)
+        self.assertEqual(catalog["apps"][0]["releases"], [])
+        self.assertEqual(catalog["platforms"][self.X86]["apps"][0]["releases"], [])
+        self.assertTrue(any("nbt-manager-0.49.0.nbtr is for qnx6.5-x86, not qnx6.5-armv7le" in line for line in said), said)
+        self.assertTrue(any("nbt-manager-0.49.0-x86.nbtr is for qnx6.5-armv7le, not qnx6.5-x86" in line for line in said), said)
+        self.allow([{"id": "doom", "repo": "NBTFoundry/nf-doom"}])
+        self.github.add("NBTFoundry/nf-doom", "v1.0.2", package(self.keys.apps, platform=self.X86))
+        self.assertEqual(self.versions(self.build()), [])
+
+    def test_releases_without_the_file_are_not_attempts(self):
+        # The original NBT's few releases are found behind many NBT Evo ones.
+        self.original_nbt()
+        for minor in range(50, 50 + build_catalog.ATTEMPTS + 2):
+            self.github.add("NBTFoundry/manager", f"v0.{minor}.0", release(self.keys.manager, f"0.{minor}.0", minor * 1000),
+                            name=f"nbt-manager-0.{minor}.0.nbtr")
+        catalog = self.build()
+        self.assertEqual(len(self.versions(catalog)), build_catalog.KEEP)
+        self.assertEqual(self.files(catalog["platforms"][self.X86]["apps"][0]), [[("nbt-manager-0.49.0-x86.nbtr", "0.49.0")]])
+
     def test_allowlist_checks(self):
         for entry in ({"id": "Doom", "repo": "a/b"}, {"id": "doom", "repo": "a"},
                       {"id": "doom", "repo": "a/b", "icon": "../x.png"}, {"id": "doom", "repo": "a/b", "extra": 1},
                       {"id": "doom", "repo": "a/b", "cover": "icons/x.png"}, {"id": "doom", "repo": "a/b", "title": ""},
                       {"id": "doom", "repo": "a/b", "featured": "yes"},
                       {"id": "doom", "repo": "a/b", "guide": "https://example.org/x.html"},
-                      {"id": "doom", "repo": "a/b", "guide": "../index.html"}):
+                      {"id": "doom", "repo": "a/b", "guide": "../index.html"},
+                      {"id": "doom", "repo": "a/b", "platforms": ["qnx6.5-x86"]},
+                      {"id": "doom", "repo": "a/b", "platforms": {"qnx6.5-armv7le": {}}},
+                      {"id": "doom", "repo": "a/b", "platforms": {"qnx6.5-x86": {"name": "x"}}},
+                      {"id": "doom", "repo": "a/b", "platforms": {"qnx6.5-x86": {"withdrawn": "1.0.0"}}},
+                      {"id": "doom", "repo": "a/b", "platforms": {"qnx6.5-x86": {"summary": ""}}}):
             self.allow([entry])
             with self.assertRaises(SystemExit):
                 build_catalog.load_allowlist(self.apps)

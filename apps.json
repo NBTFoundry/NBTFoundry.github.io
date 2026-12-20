@@ -21,7 +21,13 @@
     "0.16.2",
     "0.17.0",
     "0.20.0"
-   ]
+   ],
+   "platforms": {
+    "qnx6.5-x86": {
+     "summary": "Beta for the original NBT, first test release: installed with the desktop installer. No car-screen menu yet.",
+     "withdrawn": []
+    }
+   }
   },
   {
    "id": "android-auto",

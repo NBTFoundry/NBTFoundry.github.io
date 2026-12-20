@@ -5,7 +5,8 @@ manager key. The layouts are NBTFoundry/manager's tools/package.py and
 tools/package_release.py; the car's checks (nbt-verify) remain the authority.
 Compressed files (NBTMGR2, NBTRLS4) are checked by their signed stored digest:
 nothing here decompresses them. Each file's format is what a car must read
-(/v1/manager lists the formats a car takes)."""
+(/v1/manager lists the formats a car takes). Each file's platform is its manifest's, one of
+PLATFORMS: the catalog lists it for that head unit only."""
 
 import hashlib
 import re
@@ -18,6 +19,8 @@ SIGNATURE = 384
 PACKAGE_MANIFEST_MAX = 2048
 RELEASE_MANIFEST_MAX = 4096
 PAYLOAD_MAX = 64 * 1024 * 1024
+# NBT Evo (the catalog's `apps`) and the original NBT (`platforms`).
+PLATFORMS = ("qnx6.5-armv7le", "qnx6.5-x86")
 APP = re.compile(r"[a-z0-9_-]{1,48}\Z")
 TOKEN = re.compile(r"[a-z0-9_.-]{1,48}\Z")
 VERSION = re.compile(r"[A-Za-z0-9_.-]{1,48}\Z")
@@ -100,7 +103,7 @@ def read_package(path, apps_key):
         unpacked = values["size"]
         _require(APP.fullmatch(values["app"]) and values["app"] != "manager"
                  and VERSION.fullmatch(values["version"]) and SEQUENCE.fullmatch(values["sequence"])
-                 and int(values["sequence"]) < 2**64 and values["platform"] == "qnx6.5-armv7le"
+                 and int(values["sequence"]) < 2**64 and values["platform"] in PLATFORMS
                  and TOKEN.fullmatch(values["compat"]) and re.fullmatch(r"[1-9][0-9]{0,8}", unpacked)
                  and 52 <= int(unpacked) <= PAYLOAD_MAX and HEX64.fullmatch(values["sha256"]), "manifest")
         if compressed:
@@ -133,6 +136,7 @@ def read_package(path, apps_key):
         "text": [line[5:] for line in rest if line.startswith("text=")][:20],
         "uses": uses[:24],
         "format": magic[:7].decode("ascii"),
+        "platform": values["platform"],
     }
 
 
@@ -160,7 +164,7 @@ def read_release(path, manager_key):
 
         version, sequence, platform, compat = (field(n) for n in ("version", "sequence", "platform", "compat"))
         _require(VERSION.fullmatch(version) and SEQUENCE.fullmatch(sequence) and int(sequence) < 2**64
-                 and platform == "qnx6.5-armv7le" and TOKEN.fullmatch(compat), "manifest")
+                 and platform in PLATFORMS and TOKEN.fullmatch(compat), "manifest")
         while lines and lines[0].startswith("bridge="):
             lines.pop(0)
         compressed = release_format == 4  # each component its own zstd frame
@@ -189,4 +193,4 @@ def read_release(path, manager_key):
             for length, digest in components:
                 _require(_sha256(stream, length) == digest, "component digest")
     return {"app": "manager", "version": version, "sequence": sequence, "compat": compat,
-            "format": f"NBTRLS{release_format}"}
+            "format": f"NBTRLS{release_format}", "platform": platform}

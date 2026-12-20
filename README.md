@@ -44,6 +44,11 @@ Add an entry to `apps.json`:
 | `guide` | Optional, `<name>.html` in `site/`: the application's page on this site, where its card leads |
 | `featured` | Optional, `true`: a large card before the others, in `apps.json` order |
 | `withdrawn` | Optional, versions never to list |
+| `platforms` | Optional, the other head units it is listed for: `{"qnx6.5-x86": {}}` (the original NBT), each with an optional `withdrawn` and `summary` of its own |
+
+A release's file for NBT Evo is `nbt-manager-<version>.nbtr` or the application's one `.nbt`; for
+the original NBT, `nbt-manager-<version>-x86.nbtr` or `<name>-x86.nbt`. Each file's manifest must
+name that head unit's platform (`qnx6.5-armv7le`, `qnx6.5-x86`), or the release is left out.
 
 ## Local
 
@@ -66,7 +71,10 @@ newest stable one, which stays however many came after it: a phone without betas
 `bridge-optional`; null for NBT Manager), `notes`, `files[]` (`name`, `url`, `size`, `sha256`,
 `version`, `sequence`, `format`: the file's magic, `NBTMGR1`, `NBTMGR2` (compressed), or
 `NBTRLS1` to `NBTRLS4`, which the phone compares with the formats the car's `/v1/manager`
-lists), one per release. `notes` is what the release's page
+lists), one per release, its manifest's platform `qnx6.5-armv7le` (NBT Evo). `platforms`: the other
+head units, `{"qnx6.5-x86": {"apps": [...]}}` (the original NBT), each `apps[]` in the same shape,
+for the applications `apps.json` lists there, their files' manifests naming that platform;
+`apps` never holds them, since older phones and installers read it for any car. `notes` is what the release's page
 says before its rule, as plain lines (`### Heading`, `- item` or a sentence; at most 24 of 300
 characters, empty for a page without notes): the phone app shows them as what is new.
 

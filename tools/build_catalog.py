@@ -4,7 +4,9 @@
 (stable ones, and pre-releases newer than the newest stable one), with the
 signed files the phone app downloads. Every file is downloaded once and
 verified (tools/nbt_files.py); a file the previous catalog already verified
-(same asset, same update time) is taken from it."""
+(same asset, same update time) is taken from it. NBT Evo's files are `apps`;
+another head unit's, for the applications apps.json lists for it, are
+`platforms.<platform>.apps`, in the same shape."""
 
 import argparse
 import calendar
@@ -39,6 +41,13 @@ COVER = re.compile(r"screens/[a-z0-9_-]{1,48}\.(png|webp)\Z")
 GUIDE = re.compile(r"[a-z0-9-]{1,48}\.html\Z")
 TEXT_LIMITS = {"name": 40, "summary": 160, "license": 80, "category": 20}
 NOTES_LINES, NOTES_LINE = 24, 300
+# Each head unit (the platform its files' manifests name) and how its release files are told
+# apart: <name><suffix>.nbtr or .nbt. NBT Evo's are the catalog's `apps`, as every phone and
+# installer reads them; the original NBT's are `platforms["qnx6.5-x86"].apps`, which older ones
+# never read (they would offer an x86 release to an NBT Evo).
+EVO = "qnx6.5-armv7le"
+PLATFORMS = {EVO: "", "qnx6.5-x86": "-x86"}
+PLATFORM_FIELDS = {"withdrawn", "summary"}
 
 
 def fail(message):
@@ -78,7 +87,21 @@ def load_allowlist(path):
         withdrawn = entry.get("withdrawn", [])
         if not isinstance(withdrawn, list) or not all(isinstance(v, str) for v in withdrawn):
             fail(f"{app}: withdrawn must list versions")
-        unknown = set(entry) - {"id", "repo", "icon", "iconSource", "cover", "guide", "title", "featured", "withdrawn", *TEXT_LIMITS}
+        # The other head units the application is listed for: {platform: {withdrawn, summary}}.
+        others = entry.get("platforms", {})
+        if not isinstance(others, dict) or not set(others) <= set(PLATFORMS) - {EVO}:
+            fail(f"{app}: platforms must map {sorted(set(PLATFORMS) - {EVO})} to their settings")
+        for platform, extra in others.items():
+            if not isinstance(extra, dict) or not set(extra) <= PLATFORM_FIELDS:
+                fail(f"{app}: platforms.{platform} may only hold {sorted(PLATFORM_FIELDS)}")
+            listed = extra.get("withdrawn", [])
+            if not isinstance(listed, list) or not all(isinstance(v, str) for v in listed):
+                fail(f"{app}: platforms.{platform}.withdrawn must list versions")
+            summary = extra.get("summary", entry["summary"])
+            if not isinstance(summary, str) or not 0 < len(summary) <= TEXT_LIMITS["summary"] or summary != summary.strip():
+                fail(f"{app}: platforms.{platform}.summary must be 1 to {TEXT_LIMITS['summary']} characters")
+        unknown = set(entry) - {"id", "repo", "icon", "iconSource", "cover", "guide", "title", "featured", "withdrawn",
+                                "platforms", *TEXT_LIMITS}
         if unknown:
             fail(f"{app}: unknown fields {sorted(unknown)}")
     return entries
@@ -251,11 +274,13 @@ def download(asset, target):
     return digest.hexdigest()
 
 
-def previous_files(catalog):
-    """Asset id -> (asset update time, the release record that holds it)."""
+def previous_files(catalog, platform=EVO):
+    """Asset id -> (asset update time, the release record that holds it), from the previous
+    catalog's list for `platform` only: its files were verified for that head unit."""
     cached = {}
     if catalog and catalog.get("schema") == SCHEMA:
-        for app in catalog.get("apps", []):
+        section = catalog if platform == EVO else (catalog.get("platforms") or {}).get(platform)
+        for app in section.get("apps", []) if isinstance(section, dict) else []:
             for release in app.get("releases", []):
                 for item in release.get("files", []):
                     cached[item.get("asset")] = (item.get("updated"), release)
@@ -277,13 +302,28 @@ def release_notes(body):
     return lines[:NOTES_LINES]
 
 
-def verify_release(entry, release, keys, cached, work):
-    """The catalog record of one GitHub release, or None when it has no file for the catalog."""
+def release_assets(entry, release, platform=EVO):
+    """The release's files for the catalog on `platform`: NBT Manager's nbt-manager-<version>.nbtr
+    (NBT Evo) or nbt-manager-<version>-x86.nbtr, an application's one .nbt, named <name>-x86.nbt
+    for the original NBT. Their manifests must name that platform (verify_release)."""
     manager = entry["id"] == "manager"
     suffix = ".nbtr" if manager else ".nbt"
     assets = [a for a in release.get("assets", []) if a.get("name", "").endswith(suffix) and a.get("state") == "uploaded"]
-    if manager:  # the release itself: nbt-manager-<version>.nbtr
-        assets = [a for a in assets if a["name"] == f"nbt-manager-{release.get('tag_name', '')[1:]}.nbtr"]
+    if manager:  # the release itself
+        name = f"nbt-manager-{release.get('tag_name', '')[1:]}{PLATFORMS[platform]}.nbtr"
+        return [a for a in assets if a["name"] == name]
+
+    def named(asset):
+        return next((p for p, mark in PLATFORMS.items() if mark and asset["name"].endswith(mark + suffix)), EVO)
+    return [a for a in assets if named(a) == platform]
+
+
+def verify_release(entry, release, keys, cached, work, platform=EVO):
+    """The catalog record of one GitHub release, or None when it has no file for the catalog on
+    `platform`. A file whose manifest names another platform is refused."""
+    manager = entry["id"] == "manager"
+    suffix = ".nbtr" if manager else ".nbt"
+    assets = release_assets(entry, release, platform)
     if len(assets) != 1:
         return None
     hit = [cached.get(a["id"]) for a in assets]
@@ -300,6 +340,8 @@ def verify_release(entry, release, keys, cached, work):
                     else nbt_files.read_package(target, keys / "apps-public.pem"))
             if info["app"] != entry["id"]:
                 raise nbt_files.Invalid(f"package is {info['app']}, not {entry['id']}")
+            if info["platform"] != platform:
+                raise nbt_files.Invalid(f"{asset['name']} is for {info['platform']}, not {platform}")
             target.unlink()
             item = {"name": asset["name"], "url": asset["browser_download_url"], "size": asset["size"],
                     "sha256": digest, "asset": asset["id"], "updated": asset["updated_at"],
@@ -316,25 +358,36 @@ def verify_release(entry, release, keys, cached, work):
     return record
 
 
-def catalog_entry(entry, keys, token, cached, work, log, icons=None):
-    """The application's newest verified releases, newest first, at most KEEP: the stable ones,
-    and the pre-releases newer than the newest stable one (the phone can go back to any). The
-    newest stable release stays however many pre-releases came after it: betas are the phone's
-    opt-in, and a phone without them installs that one."""
+def platform_entry(entry, platform):
+    """apps.json's entry as listed for another head unit: that platform's withdrawn versions
+    and summary."""
+    extra = entry["platforms"][platform]
+    return {**entry, "withdrawn": extra.get("withdrawn", []), "summary": extra.get("summary", entry["summary"])}
+
+
+def catalog_entry(entry, keys, token, cached, work, log, icons=None, platform=EVO, found=None):
+    """The application's newest verified releases for `platform`, newest first, at most KEEP:
+    the stable ones, and the pre-releases newer than the newest stable one (the phone can go
+    back to any). The newest stable release stays however many pre-releases came after it:
+    betas are the phone's opt-in, and a phone without them installs that one. `found`: the
+    repository's releases, when already read. A release without a file for `platform` is
+    passed over without counting as an attempt."""
     chosen = []
     attempts = 0
     # A community application's source repository, per release record: its owner is the developer.
     community, sources = entry["repo"] == catalog_icons.COMMUNITY, {}
-    for release in releases(entry["repo"], token, entry["id"]):
+    for release in found if found is not None else releases(entry["repo"], token, entry["id"]):
         stable = any(not r["prerelease"] for r in chosen)
         if attempts == ATTEMPTS or (stable and len(chosen) >= KEEP):
             break
         if release["tag_name"][1:] in entry.get("withdrawn", []) or (
                 release.get("prerelease") and (stable or len(chosen) >= KEEP)):
             continue
+        if not release_assets(entry, release, platform):
+            continue
         attempts += 1
         try:
-            record = verify_release(entry, release, keys, cached, work)
+            record = verify_release(entry, release, keys, cached, work, platform)
         except (nbt_files.Invalid, OSError) as error:
             log(f"::warning::{entry['repo']} {release['tag_name']}: left out ({error})")
             continue
@@ -382,7 +435,8 @@ def catalog_entry(entry, keys, token, cached, work, log, icons=None):
 
 
 def build(apps_path, keys, token, previous=None, log=print, play=None, testflight=None, icons=None):
-    cached = previous_files(previous)
+    cached = {platform: previous_files(previous, platform) for platform in PLATFORMS}
+    others = {platform: [] for platform in PLATFORMS if platform != EVO}
     crash_intake = load_crash_intake(apps_path)
     phone, phone_next = choose_phone(load_phone(apps_path), previous, play, time.time())
     ios = choose_ios(previous, testflight)
@@ -392,13 +446,19 @@ def build(apps_path, keys, token, previous=None, log=print, play=None, testfligh
         cores = installer_cores.catalog(config, token, work, releases, download, log,
                                         (previous or {}).get("installerCore"))
         for entry in load_allowlist(apps_path):
-            apps.append(catalog_entry(entry, Path(keys), token, cached, work, log, icons))
+            found = releases(entry["repo"], token, entry["id"])
             cover = Path(apps_path).parent / "site" / (entry.get("cover") or "")
-            if entry.get("cover") and cover.is_file():
-                # The phone shows the capture on the application's page, checked against this.
-                apps[-1]["coverSha256"] = hashlib.sha256(cover.read_bytes()).hexdigest()
-            log(f"{entry['id']}: " + (", ".join(r["version"] for r in apps[-1]["releases"]) or "no release"))
-    out = {"schema": SCHEMA, "generated": stamp(time.time()), "apps": apps}
+            for platform in (EVO, *entry.get("platforms", {})):
+                listed = entry if platform == EVO else platform_entry(entry, platform)
+                app = catalog_entry(listed, Path(keys), token, cached[platform], work, log, icons, platform, found)
+                if entry.get("cover") and cover.is_file():
+                    # The phone shows the capture on the application's page, checked against this.
+                    app["coverSha256"] = hashlib.sha256(cover.read_bytes()).hexdigest()
+                (apps if platform == EVO else others[platform]).append(app)
+                log(f"{entry['id']}" + ("" if platform == EVO else f" ({platform})") + ": "
+                    + (", ".join(r["version"] for r in app["releases"]) or "no release"))
+    out = {"schema": SCHEMA, "generated": stamp(time.time()), "apps": apps,
+           "platforms": {platform: {"apps": listed} for platform, listed in others.items()}}
     if config is not None:
         out["installerCore"] = cores
     if crash_intake is not None:

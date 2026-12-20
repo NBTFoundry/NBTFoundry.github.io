@@ -159,7 +159,7 @@ class TranslationCatalogTest(unittest.TestCase):
         required_categories = {"system", "game", "emulator", "tool"}
         required_ui_apps = {
             "comingSoon", "beta", "version", "details", "groupTools", "groupGames", "size", "released", "licence",
-            "packageFile", "betaFile", "source", "releaseNotes",
+            "packageFile", "betaFile", "source", "releaseNotes", "earlierNbt",
             "loadFailedBefore", "loadFailedOr", "loadFailedGithub", "loadFailedAfter",
         }
         apps_manifest = json.loads((ROOT / "apps.json").read_text(encoding="utf-8"))["apps"]

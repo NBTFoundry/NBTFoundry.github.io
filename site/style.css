@@ -341,6 +341,7 @@ dialog.lang-dialog h2 { font-size: 22px; margin-top: 12px; }
 .release { margin-top: auto; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; color: var(--muted);
   display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .release b { color: var(--ink); }
+.release + .release { margin-top: 0; padding-top: 6px; border-top: 0; }
 .flow { margin-top: 28px; }
 .flow figure { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 14px 32px; align-items: center; }
 .flow img { display: block; width: 100%; height: auto; border-radius: var(--r); border: 1px solid var(--line); background: var(--panel); }

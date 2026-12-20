@@ -22,6 +22,7 @@
       betaFile: "Beta {version} (.nbt)",
       source: "Source",
       releaseNotes: "Release notes",
+      earlierNbt: "Earlier NBT",
       loadFailedBefore: "The list could not be loaded. See ",
       loadFailedOr: " or ",
       loadFailedGithub: "NBTFoundry on GitHub",
@@ -188,10 +189,11 @@
     target.scrollIntoView();
   }
 
-  function managerLine(app) {
-    if (!app || !app.releases || !app.releases.length) return null;
+  // `unit`: the head unit's name, for a platform other than NBT Evo (catalog.platforms).
+  function managerLine(app, unit) {
+    if (!app || !Array.isArray(app.releases) || !app.releases.length) return null;
     const release = app.releases[0];
-    const label = el("span", {}, "NBT Manager ", el("b", {}, release.version));
+    const label = el("span", {}, unit ? `${unit}: ` : "NBT Manager ", el("b", {}, release.version));
     if (release.prerelease) label.append(" ", el("span", { class: "chip beta" }, I18N.strings.beta));
     const notes = safeUrl(release.page);
     return el("div", { class: "release" }, label, notes ? el("a", { href: notes }, I18N.strings.releaseNotes) : null);
@@ -253,8 +255,12 @@
     addEventListener("hashchange", reveal);
 
     const manager = managerLine(catalog.apps.find((a) => a && a.id === "manager"));
+    // The original NBT's own releases, in beta testing.
+    const x86 = catalog.platforms && catalog.platforms["qnx6.5-x86"];
+    const earlier = x86 && Array.isArray(x86.apps)
+      ? managerLine(x86.apps.find((a) => a && a.id === "manager"), I18N.strings.earlierNbt) : null;
     const slot = document.getElementById("manager-release");
-    if (slot && manager) slot.replaceChildren(manager);
+    if (slot && (manager || earlier)) slot.replaceChildren(...[manager, earlier].filter(Boolean));
     const generated = document.getElementById("catalog-generated");
     if (generated) generated.textContent = dateText(catalog.generated);
   }

@@ -23,6 +23,7 @@
       source: "Source",
       releaseNotes: "Release notes",
       earlierNbt: "Earlier NBT",
+      earlierFile: "Earlier NBT {version} (.nbt)",
       loadFailedBefore: "The list could not be loaded. See ",
       loadFailedOr: " or ",
       loadFailedGithub: "NBTFoundry on GitHub",
@@ -128,12 +129,14 @@
   }
 
   // Version, size, date and licence, folded away: the card leads with what the app does.
-  function details(app, stable, beta) {
+  // `other`: the application's newest release for the original NBT, when it has one.
+  function details(app, stable, beta, other) {
     const newest = stable || beta;
     const file = newest && newest.files && newest.files[0];
     const links = el("p", { class: "more-links" });
     if (stable && stable.files[0]) links.append(link(fmt(I18N.strings.packageFile, stable.version), stable.files[0].url) || "");
     if (beta && beta.files[0]) links.append(link(fmt(I18N.strings.betaFile, beta.version), beta.files[0].url) || "");
+    if (other && Array.isArray(other.files) && other.files[0]) links.append(link(fmt(I18N.strings.earlierFile, other.version), other.files[0].url) || "");
     links.append(link(I18N.strings.source, `https://github.com/${app.repo}`) || "");
     return el("details", { class: "more" },
       el("summary", {}, newest ? fmt(I18N.strings.version, newest.version) : I18N.strings.details),
@@ -144,7 +147,7 @@
       links);
   }
 
-  async function card(app, featured) {
+  async function card(app, featured, other) {
     const releases = Array.isArray(app.releases) ? app.releases : [];
     const stable = releases.find((r) => !r.prerelease);
     const beta = releases.find((r) => r.prerelease);
@@ -159,6 +162,7 @@
     kind.append(title === app.name ? category : `${app.name} · ${category}`);
     if (!releases.length) kind.append(" ", el("span", { class: "chip soon" }, I18N.strings.comingSoon));
     else if (!stable) kind.append(" ", el("span", { class: "chip beta" }, I18N.strings.beta));
+    if (other) kind.append(" ", el("span", { class: "chip unit" }, I18N.strings.earlierNbt));
 
     // The catalog names the application's page on this site, when it has one: the card leads there.
     const page = sitePage(app.guide);
@@ -175,7 +179,7 @@
       el("div", { class: "card-head" }, tile(app, 48),
         el("div", {}, el("h3", {}, page ? el("a", { class: "card-link", href: page }, title) : title), kind)),
       el("p", { class: "summary", title: featured ? null : summary }, summary),
-      details(app, stable, beta)));
+      details(app, stable, beta, other)));
     return node;
   }
 
@@ -222,6 +226,13 @@
       return;
     }
     const apps = catalog.apps.filter((a) => a && a.id !== "manager");
+    // The original NBT's own releases, in beta testing (catalog.platforms).
+    const x86 = catalog.platforms && catalog.platforms["qnx6.5-x86"];
+    const x86Apps = x86 && Array.isArray(x86.apps) ? x86.apps.filter(Boolean) : [];
+    const earlierOf = (a) => {
+      const twin = x86Apps.find((b) => b.id === a.id);
+      return (twin && Array.isArray(twin.releases) && twin.releases[0]) || null;
+    };
     // The featured ones first, in the catalog's order; then every application folded under
     // its category, the released ones before those still in beta, then by name, A to Z.
     const shelf = document.getElementById("app-featured");
@@ -229,7 +240,7 @@
     const released = (a) => Array.isArray(a.releases) && a.releases.some((r) => !r.prerelease);
     const sorted = [...apps].sort((a, b) => Number(released(b)) - Number(released(a))
       || String(a.name).localeCompare(String(b.name), I18N.locale, { sensitivity: "base", numeric: true }));
-    if (shelf) shelf.replaceChildren(...(await Promise.all(featured.map((a) => card(a, true)))));
+    if (shelf) shelf.replaceChildren(...(await Promise.all(featured.map((a) => card(a, true, earlierOf(a))))));
     const named = (a) => GROUPS.some((g) => g.categories.includes(a.category));
     const groups = [];
     for (const [at, group] of GROUPS.entries()) {
@@ -247,7 +258,7 @@
           el("h3", {}, I18N.strings[group.label]),
           el("span", { class: "group-count" }, String(members.length)),
           icons),
-        el("div", { class: "app-grid" }, ...(await Promise.all(members.map((a) => card(a, false)))))));
+        el("div", { class: "app-grid" }, ...(await Promise.all(members.map((a) => card(a, false, earlierOf(a))))))));
     }
     grid.replaceChildren(...groups);
     grid.removeAttribute("aria-busy");
@@ -255,10 +266,7 @@
     addEventListener("hashchange", reveal);
 
     const manager = managerLine(catalog.apps.find((a) => a && a.id === "manager"));
-    // The original NBT's own releases, in beta testing.
-    const x86 = catalog.platforms && catalog.platforms["qnx6.5-x86"];
-    const earlier = x86 && Array.isArray(x86.apps)
-      ? managerLine(x86.apps.find((a) => a && a.id === "manager"), I18N.strings.earlierNbt) : null;
+    const earlier = managerLine(x86Apps.find((a) => a.id === "manager"), I18N.strings.earlierNbt);
     const slot = document.getElementById("manager-release");
     if (slot && (manager || earlier)) slot.replaceChildren(...[manager, earlier].filter(Boolean));
     const generated = document.getElementById("catalog-generated");

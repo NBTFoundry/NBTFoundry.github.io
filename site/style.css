@@ -282,7 +282,7 @@ dialog.lang-dialog h2 { font-size: 22px; margin-top: 12px; }
   padding: 1px 7px; border-radius: 2px; background: var(--accent-soft); color: var(--accent); vertical-align: 1px;
 }
 .chip.beta { background: var(--beta-soft); color: var(--beta); }
-.chip.soon { background: transparent; color: var(--muted); border: 1px solid var(--line); }
+.chip.soon, .chip.unit { background: transparent; color: var(--muted); border: 1px solid var(--line); }
 .summary { color: var(--muted); flex: 1; font-size: 15px; }
 .more { border-top: 1px solid var(--line); padding-top: 10px; font-size: 13px; color: var(--muted); }
 .more summary { cursor: pointer; font-weight: 650; }

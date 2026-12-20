@@ -22,8 +22,8 @@
       betaFile: "Beta {version} (.nbt)",
       source: "Source",
       releaseNotes: "Release notes",
-      earlierNbt: "Earlier NBT",
-      earlierFile: "Earlier NBT {version} (.nbt)",
+      originalNbt: "Original NBT",
+      originalFile: "Original NBT {version} (.nbt)",
       loadFailedBefore: "The list could not be loaded. See ",
       loadFailedOr: " or ",
       loadFailedGithub: "NBTFoundry on GitHub",
@@ -136,7 +136,7 @@
     const links = el("p", { class: "more-links" });
     if (stable && stable.files[0]) links.append(link(fmt(I18N.strings.packageFile, stable.version), stable.files[0].url) || "");
     if (beta && beta.files[0]) links.append(link(fmt(I18N.strings.betaFile, beta.version), beta.files[0].url) || "");
-    if (other && Array.isArray(other.files) && other.files[0]) links.append(link(fmt(I18N.strings.earlierFile, other.version), other.files[0].url) || "");
+    if (other && Array.isArray(other.files) && other.files[0]) links.append(link(fmt(I18N.strings.originalFile, other.version), other.files[0].url) || "");
     links.append(link(I18N.strings.source, `https://github.com/${app.repo}`) || "");
     return el("details", { class: "more" },
       el("summary", {}, newest ? fmt(I18N.strings.version, newest.version) : I18N.strings.details),
@@ -162,7 +162,7 @@
     kind.append(title === app.name ? category : `${app.name} · ${category}`);
     if (!releases.length) kind.append(" ", el("span", { class: "chip soon" }, I18N.strings.comingSoon));
     else if (!stable) kind.append(" ", el("span", { class: "chip beta" }, I18N.strings.beta));
-    if (other) kind.append(" ", el("span", { class: "chip unit" }, I18N.strings.earlierNbt));
+    if (other) kind.append(" ", el("span", { class: "chip unit" }, I18N.strings.originalNbt));
 
     // The catalog names the application's page on this site, when it has one: the card leads there.
     const page = sitePage(app.guide);
@@ -229,7 +229,7 @@
     // The original NBT's own releases, in beta testing (catalog.platforms).
     const x86 = catalog.platforms && catalog.platforms["qnx6.5-x86"];
     const x86Apps = x86 && Array.isArray(x86.apps) ? x86.apps.filter(Boolean) : [];
-    const earlierOf = (a) => {
+    const originalOf = (a) => {
       const twin = x86Apps.find((b) => b.id === a.id);
       return (twin && Array.isArray(twin.releases) && twin.releases[0]) || null;
     };
@@ -240,7 +240,7 @@
     const released = (a) => Array.isArray(a.releases) && a.releases.some((r) => !r.prerelease);
     const sorted = [...apps].sort((a, b) => Number(released(b)) - Number(released(a))
       || String(a.name).localeCompare(String(b.name), I18N.locale, { sensitivity: "base", numeric: true }));
-    if (shelf) shelf.replaceChildren(...(await Promise.all(featured.map((a) => card(a, true, earlierOf(a))))));
+    if (shelf) shelf.replaceChildren(...(await Promise.all(featured.map((a) => card(a, true, originalOf(a))))));
     const named = (a) => GROUPS.some((g) => g.categories.includes(a.category));
     const groups = [];
     for (const [at, group] of GROUPS.entries()) {
@@ -258,7 +258,7 @@
           el("h3", {}, I18N.strings[group.label]),
           el("span", { class: "group-count" }, String(members.length)),
           icons),
-        el("div", { class: "app-grid" }, ...(await Promise.all(members.map((a) => card(a, false, earlierOf(a))))))));
+        el("div", { class: "app-grid" }, ...(await Promise.all(members.map((a) => card(a, false, originalOf(a))))))));
     }
     grid.replaceChildren(...groups);
     grid.removeAttribute("aria-busy");
@@ -266,9 +266,9 @@
     addEventListener("hashchange", reveal);
 
     const manager = managerLine(catalog.apps.find((a) => a && a.id === "manager"));
-    const earlier = managerLine(x86Apps.find((a) => a.id === "manager"), I18N.strings.earlierNbt);
+    const originalUnit = managerLine(x86Apps.find((a) => a.id === "manager"), I18N.strings.originalNbt);
     const slot = document.getElementById("manager-release");
-    if (slot && (manager || earlier)) slot.replaceChildren(...[manager, earlier].filter(Boolean));
+    if (slot && (manager || originalUnit)) slot.replaceChildren(...[manager, originalUnit].filter(Boolean));
     const generated = document.getElementById("catalog-generated");
     if (generated) generated.textContent = dateText(catalog.generated);
   }

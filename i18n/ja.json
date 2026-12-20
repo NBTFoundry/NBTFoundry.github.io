@@ -378,7 +378,7 @@
     "compatibility.original.intro": "旧 NBT（ソフトバージョン <code>NBT_…</code>）向けの NBT Manager はベータテスト中です。テストに協力してくださるオーナー向けです。",
     "compatibility.original.li1": "<b>NBT Manager のみ：</b>対応アプリはまだありません。アプリはそれぞれのリリースで提供されます。",
     "compatibility.original.li2": "<b>パソコンから：</b><a href=\"https://github.com/NBTFoundry/installer/releases\">デスクトップインストーラー</a>と ENET ケーブルを使います。スマホアプリもバージョン 0.12.0 以降でインストールできます。",
-    "compatibility.original.li3": "<b>車の画面のメニュー：</b>ヘッドユニットを<a href=\"install.html#coding\">アプリ用にコーディング</a>すると、「マルチメディア」の下の App Manager から開けます。iDrive コントローラーで操作し、BACK で閉じます。OPTION と MENU は iDrive 側で動作し、リアカメラの映像を覆うことはありません。ディスプレイに表示できない場合、NBT Manager はメニューなしで動作します：インストーラーの <b>Test tools</b> が理由を示し、車の画面のオン・オフや再試行ができます。",
+    "compatibility.original.li3": "<b>車の画面のメニュー：</b>ヘッドユニットを<a href=\"install.html#coding\">アプリ用にコーディング</a>すると、「マルチメディア」の下の App Manager から開けます。iDrive コントローラーで操作し、BACK で閉じます。OPTION と MENU は iDrive 側で動作します。テストは駐車中に行ってください。バックカメラの表示が優先されるかは実車での確認が必要です。ディスプレイに表示できない場合、NBT Manager はメニューなしで動作します：インストーラーの <b>Test tools</b> が理由を示し、車の画面のオン・オフや再試行ができます。",
     "compatibility.original.phone": "<b>スマートフォン：</b>iDrive 内蔵の Wi-Fi（iDrive の設定でオン）または Android の USB ケーブルでペアリングします。車の画面から、またはデスクトップインストーラーの <b>Pair a phone</b> から行えます。",
     "compatibility.original.li4": "<b>SSH：</b>インストーラーによる SSH の有効化は、このユニットではまだ機能しない場合があります。すでに SSH を受け付けるヘッドユニットはそのまま接続できます。",
     "compatibility.original.li5": "<b>テスト内容：</b>デスクトップインストーラー 0.13.0 以降でインストールし、App Manager を開いてメニューを操作し、スマートフォンをペアリングします。その後 <b>Collect everything</b> を押し、結果をソフトバージョンと一緒に<a href=\"https://github.com/orgs/NBTFoundry/discussions/2\">互換性スレッド</a>へ投稿してください。",

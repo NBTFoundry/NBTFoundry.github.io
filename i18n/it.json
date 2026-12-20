@@ -377,7 +377,7 @@
     "compatibility.original.title": "Il precedente NBT: test beta",
     "compatibility.original.intro": "NBT Manager è in beta per il precedente NBT (versione software <code>NBT_…</code>), per i proprietari che vogliono aiutare a provarlo.",
     "compatibility.original.li1": "<b>Solo NBT Manager:</b> ancora nessuna app per questa unità; arriveranno con le loro versioni.",
-    "compatibility.original.li2": "<b>Da un computer:</b> l’<a href=\"https://github.com/NBTFoundry/installer/releases\">installer desktop</a> e un cavo ENET. La procedura di installazione dell’app sul telefono non supporta ancora questa unità.",
+    "compatibility.original.li2": "<b>Da un computer:</b> l’<a href=\"https://github.com/NBTFoundry/installer/releases\">installer desktop</a> e un cavo ENET. Anche l’app per telefono installa, dalla versione 0.12.0.",
     "compatibility.original.li3": "<b>Il suo menu sullo schermo dell’auto:</b> una volta che l’unità principale è <a href=\"install.html#coding\">codificata per le app</a>, App Manager sotto Multimedia lo apre. Il controller iDrive ci si muove e BACK ne esce; OPTION e MENU restano a iDrive, e non copre mai la retrocamera. Se il display non può mostrarlo, NBT Manager funziona senza: i <b>Test tools</b> dell’installer dicono perché e accendono lo schermo dell’auto, lo spengono o riprovano.",
     "compatibility.original.phone": "<b>Telefono:</b> abbinalo tramite il Wi-Fi di iDrive (attivato nelle impostazioni di iDrive) o un cavo USB Android, dallo schermo dell’auto o con <b>Pair a phone</b> nell’installer desktop.",
     "compatibility.original.li4": "<b>SSH:</b> l’offerta dell’installer di abilitarlo potrebbe non funzionare ancora su questa unità. Un’unità principale che accetta già SSH si collega direttamente.",

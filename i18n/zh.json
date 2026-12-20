@@ -377,7 +377,7 @@
     "compatibility.original.title": "早期 NBT：Beta 测试",
     "compatibility.original.intro": "NBT Manager 正在为早期 NBT（软件版本 <code>NBT_…</code>）进行 Beta 测试，供愿意帮忙测试的车主使用。",
     "compatibility.original.li1": "<b>仅有 NBT Manager：</b>暂时还没有可用的应用；应用会通过各自的版本发布。",
-    "compatibility.original.li2": "<b>通过电脑：</b>使用<a href=\"https://github.com/NBTFoundry/installer/releases\">桌面安装程序</a>和一根 ENET 线。手机应用的安装向导暂不支持这类主机。",
+    "compatibility.original.li2": "<b>通过电脑：</b>使用<a href=\"https://github.com/NBTFoundry/installer/releases\">桌面安装程序</a>和一根 ENET 线。手机应用从 0.12.0 版起也可以安装。",
     "compatibility.original.li3": "<b>车机屏幕菜单：</b>主机<a href=\"install.html#coding\">完成应用编码</a>后，从“多媒体”下的 App Manager 即可打开。用 iDrive 控制器在其中移动，按 BACK 退出；OPTION 和 MENU 仍由 iDrive 处理，菜单也绝不会遮挡倒车影像。若显示屏无法显示菜单，NBT Manager 会在无菜单状态下运行：安装程序的 <b>Test tools</b> 会说明原因，并可开启、关闭车机屏幕或重试。",
     "compatibility.original.phone": "<b>手机：</b>可通过 iDrive 自带的 Wi-Fi（在 iDrive 设置中开启）或 Android USB 数据线配对，在车机屏幕上操作，或使用桌面安装程序中的 <b>Pair a phone</b>。",
     "compatibility.original.li4": "<b>SSH：</b>安装程序提供的启用 SSH 功能在这类主机上可能暂时无效。已能接受 SSH 的主机可直接连接。",

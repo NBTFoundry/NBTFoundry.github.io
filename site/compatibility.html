@@ -4,12 +4,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="compatibility.meta.title">Does my BMW have NBT EVO (iDrive 6)? · NBTFoundry</title>
-<meta name="description" data-i18n-content="compatibility.meta.description" content="How to tell whether your BMW, MINI or Toyota GR Supra has the NBT EVO head unit with iDrive 6, which models have it, and which systems NBTFoundry's apps do not support yet.">
+<title data-i18n="compatibility.meta.title">Does my BMW have NBT EVO (iDrive 6) or NBT (iDrive 4)? · NBTFoundry</title>
+<meta name="description" data-i18n-content="compatibility.meta.description" content="How to tell whether your BMW, MINI or Toyota GR Supra has the NBT EVO head unit with iDrive 6 or the NBT with iDrive 4, which models have them, and which systems NBTFoundry's apps do not support yet.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://nbtfoundry.github.io/compatibility.html">
 <meta property="og:type" content="article">
-<meta property="og:title" data-i18n-content="compatibility.og.title" content="Does my car have NBT EVO (iDrive 6)?">
+<meta property="og:title" data-i18n-content="compatibility.og.title" content="Does my car have NBT EVO (iDrive 6) or NBT (iDrive 4)?">
 <meta property="og:description" data-i18n-content="compatibility.og.description" content="The home screen tells you. Models, years and what is not supported yet.">
 <meta property="og:image" content="https://nbtfoundry.github.io/assets/share.png">
 <link rel="icon" href="assets/mark-light.svg" media="(prefers-color-scheme: light)">
@@ -47,29 +47,32 @@
 </header>
 <main class="wrap section prose">
   <p class="eyebrow" data-i18n="common.eyebrow.guide">Guide</p>
-  <h1 data-i18n="compatibility.title">Does my car have NBT EVO?</h1>
-  <p class="lede-left" data-i18n="compatibility.lede">NBTFoundry's apps run on BMW's NBT EVO head unit with iDrive 6. The home screen tells
-    you in a second. The NBT is in beta testing.</p>
+  <h1 data-i18n="compatibility.title">Does my car have NBT EVO or NBT?</h1>
+  <p class="lede-left" data-i18n="compatibility.lede">NBTFoundry's apps run on BMW's NBT EVO head unit with iDrive 6, and on the NBT before it, with iDrive 4, in early
+    testing. The home screen tells you in a second.</p>
 
   <h2 data-i18n="compatibility.check.title">The check</h2>
   <ul>
     <li data-i18n-html="compatibility.check.li1"><b>Supported:</b> the home screen shows large tiles side by side (map, media, phone…). That is iDrive 6
       on NBT EVO.</li>
-    <li data-i18n-html="compatibility.check.li2"><b>Not yet:</b> a vertical list of entries with a preview beside it. That is the NBT
-      (in <a href="#original-nbt">beta testing</a>), CIC or an NBT EVO still on the older ID4 menu.</li>
-    <li data-i18n-html="compatibility.check.li3"><b>Not supported:</b> the curved or widescreen Live Cockpit of 2019 and later (iDrive 7 and newer, MGU),
-      and the smaller entry units without NBT EVO.</li>
+    <li data-i18n-html="compatibility.check.li2"><b>Supported:</b> a vertical list of entries with a preview beside it, and a software build starting with
+      <code>NBT_</code>. That is iDrive 4 on the NBT, in <a href="#original-nbt">early testing</a>.</li>
+    <li data-i18n-html="compatibility.check.entryNav2"><b>Under development:</b> EntryNav2, the entry-level navigation unit that also shows iDrive 6 tiles.</li>
+    <li data-i18n-html="compatibility.check.notYet"><b>Not yet:</b> CIC, whose vertical list looks like the NBT's, and an NBT EVO still on the older ID4 menu.</li>
+    <li data-i18n-html="compatibility.check.li3"><b>Not supported:</b> the curved or widescreen Live Cockpit of 2019 and later (iDrive 7 and newer, MGU), and the
+      other entry units.</li>
   </ul>
-  <p data-i18n-html="compatibility.check.build">The head unit's software build tells the rest: on NBT EVO it starts with <code>NBTevo_</code>, for
-    example <code>NBTevo_Y21432J</code>. The NBT's starts with <code>NBT_</code>: NBT Manager is in
-    <a href="#original-nbt">beta testing</a> there. Once NBT Manager is installed, the phone app shows the build under
-    <b>Car › Self test</b>, row <b>Head unit › software build</b>; diagnostic and coding tools show it
-    too.</p>
+  <p data-i18n-html="compatibility.check.build">The head unit's software build tells them apart: on NBT EVO it starts with <code>NBTevo_</code>, for example
+    <code>NBTevo_Y21432J</code>, and on the NBT with <code>NBT_</code>. Once NBT Manager is installed, the phone app
+    shows the build under <b>Car › Self test</b>, row <b>Head unit › software build</b>; diagnostic and coding tools
+    show it too.</p>
 
   <h2 data-i18n="compatibility.models.title">Models</h2>
-  <p data-i18n="compatibility.models.intro">NBT EVO with iDrive 6 was fitted from about 2016 to 2019. Years vary by model and market, so the screen
-    check above is the reliable one. NBT EVO is found in, among others:</p>
+  <p data-i18n="compatibility.models.intro">NBT EVO with iDrive 6 was fitted from about 2016 to 2019, the NBT with iDrive 4 from about 2012 to 2016. Years vary
+    by model and market, so the screen check above is the reliable one. They are found in, among others:</p>
   <ul>
+    <li data-i18n-html="compatibility.models.nbt"><b>BMW F series, earlier years, with the NBT:</b> 1 to 7 Series, X3 to X6, i3 and i8 with Navigation Professional
+      (<a href="#original-nbt">what to know</a>).</li>
     <li data-i18n-html="compatibility.models.li1"><b>BMW F series, facelift years:</b> 1 Series (F20, F21), 2 Series (F22, F23), 3 Series (F30, F31,
       F34), 4 Series (F32, F33, F36), X5 and X6 (F15, F16).</li>
     <li data-i18n-html="compatibility.models.li2"><b>BMW G series, early years:</b> 5 Series (G30, G31), 7 Series (G11, G12), X3 (G01).</li>
@@ -80,16 +83,17 @@
     <li data-i18n-html="compatibility.models.li5"><b>Retrofits:</b> an NBT EVO fitted later to an older BMW works the same once it runs iDrive 6.</li>
   </ul>
 
-  <h2 id="original-nbt" data-i18n="compatibility.original.title">The NBT: beta testing</h2>
-  <p data-i18n-html="compatibility.original.intro">NBT Manager is in beta for the NBT (software build
-    <code>NBT_…</code>), for owners who want to help test it.</p>
+  <h2 id="original-nbt" data-i18n="compatibility.original.title">The NBT: early testing</h2>
+  <p data-i18n-html="compatibility.original.intro">NBT Manager and its apps run on the NBT (software build <code>NBT_…</code>) as they do on NBT EVO. Support is new
+    and in early testing: reports from owners help most.</p>
   <ul>
     <li data-i18n-html="compatibility.original.cars"><b>Which cars:</b> BMW F series from about 2012 to 2016 with
       Navigation Professional, before NBT EVO replaced it: 1 to 7 Series, X3 to X6, i3 and i8. The home screen is a
       vertical list and the software build starts with <code>NBT_</code>.</li>
-    <li data-i18n-html="compatibility.original.li1"><b>Apps:</b> Doom is the first with a version for the NBT.
-      The phone app offers each car only what fits its head unit. Open App Manager under Multimedia before starting an
-      install from your phone, so you can approve it on the car screen.</li>
+    <li data-i18n-html="compatibility.original.li1"><b>Apps:</b> Android Auto (a wired test), Gauges, Diagnostics, HA Bridge, Doom and the Super Nintendo,
+      PlayStation, Mega Drive and arcade emulators have a version for the NBT, and more are coming. The phone app offers
+      each car only what fits its head unit. Open App Manager under Multimedia before starting an install from your
+      phone, so you can approve it on the car screen.</li>
     <li data-i18n-html="compatibility.original.li2"><b>From a computer:</b> the
       <a href="https://github.com/NBTFoundry/installer/releases">desktop installer</a> and an ENET cable. The phone app
       installs too, from version 0.12.0.</li>
@@ -100,9 +104,8 @@
       screen on, off or try again.</li>
     <li data-i18n-html="compatibility.original.phone"><b>Phone:</b> pair over iDrive's own Wi-Fi (turned on in iDrive's
       settings) or an Android USB cable, from the car screen or with <b>Pair a phone</b> in the desktop installer.</li>
-    <li data-i18n-html="compatibility.original.limits"><b>Known limits:</b> no volume bar shows while the menu or an
-      app is open, and Doom has no FPS counter or pop-up notices. Other apps have no version for this head unit
-      yet.</li>
+    <li data-i18n-html="compatibility.original.limits"><b>Known limits:</b> no volume bar shows while the menu or an app is open, and Doom has no FPS counter or pop-up
+      notices. The other apps have no version for this head unit yet.</li>
     <li data-i18n-html="compatibility.original.li4"><b>SSH:</b> the installer's offer to enable it may not work on this
       unit yet. A head unit that already accepts SSH connects directly.</li>
     <li data-i18n-html="compatibility.original.li5"><b>What to test:</b> install NBT Manager 0.50.2 or later, open

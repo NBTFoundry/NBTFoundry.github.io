@@ -22,6 +22,7 @@
       betaFile: "Beta {version} (.nbt)",
       source: "Source",
       releaseNotes: "Release notes",
+      evoNbt: "NBT EVO",
       originalNbt: "NBT",
       originalFile: "NBT {version} (.nbt)",
       loadFailedBefore: "The list could not be loaded. See ",
@@ -162,6 +163,8 @@
     kind.append(title === app.name ? category : `${app.name} · ${category}`);
     if (!releases.length) kind.append(" ", el("span", { class: "chip soon" }, I18N.strings.comingSoon));
     else if (!stable) kind.append(" ", el("span", { class: "chip beta" }, I18N.strings.beta));
+    // The head units the application runs on, side by side.
+    if (releases.length) kind.append(" ", el("span", { class: "chip unit" }, I18N.strings.evoNbt));
     if (other) kind.append(" ", el("span", { class: "chip unit" }, I18N.strings.originalNbt));
 
     // The catalog names the application's page on this site, when it has one: the card leads there.
@@ -193,7 +196,7 @@
     target.scrollIntoView();
   }
 
-  // `unit`: the head unit's name, for a platform other than NBT Evo (catalog.platforms).
+  // `unit`: the head unit's name, NBT EVO (catalog.apps) or the NBT (catalog.platforms).
   function managerLine(app, unit) {
     if (!app || !Array.isArray(app.releases) || !app.releases.length) return null;
     const release = app.releases[0];
@@ -226,7 +229,7 @@
       return;
     }
     const apps = catalog.apps.filter((a) => a && a.id !== "manager");
-    // The original NBT's own releases, in beta testing (catalog.platforms).
+    // The NBT's own releases, in early testing (catalog.platforms).
     const x86 = catalog.platforms && catalog.platforms["qnx6.5-x86"];
     const x86Apps = x86 && Array.isArray(x86.apps) ? x86.apps.filter(Boolean) : [];
     const originalOf = (a) => {
@@ -265,7 +268,7 @@
     reveal();
     addEventListener("hashchange", reveal);
 
-    const manager = managerLine(catalog.apps.find((a) => a && a.id === "manager"));
+    const manager = managerLine(catalog.apps.find((a) => a && a.id === "manager"), I18N.strings.evoNbt);
     const originalUnit = managerLine(x86Apps.find((a) => a.id === "manager"), I18N.strings.originalNbt);
     const slot = document.getElementById("manager-release");
     if (slot && (manager || originalUnit)) slot.replaceChildren(...[manager, originalUnit].filter(Boolean));

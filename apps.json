@@ -24,7 +24,6 @@
    ],
    "platforms": {
     "qnx6.5-x86": {
-     "beta": {"tag": "nbt-test-1", "version": "0.50.4-aa1"},
      "summary": "Beta for the original NBT. Open App Manager under Multimedia after installing with the desktop installer or phone app.",
      "withdrawn": []
     }

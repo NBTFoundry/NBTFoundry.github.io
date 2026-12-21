@@ -4,12 +4,12 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title data-i18n="install.meta.title">Install apps on a BMW NBT Evo (iDrive 6), step by step · NBTFoundry</title>
-<meta name="description" data-i18n-content="install.meta.description" content="How to install NBT Manager and apps on a BMW NBT Evo (iDrive 6) head unit: an ENET cable, the desktop installer, SSH enabled for you, then everything from your phone. No command line.">
+<title data-i18n="install.meta.title">Install apps on a BMW NBT EVO (iDrive 6), step by step · NBTFoundry</title>
+<meta name="description" data-i18n-content="install.meta.description" content="How to install NBT Manager and apps on a BMW NBT EVO (iDrive 6) head unit: an ENET cable, the desktop installer, SSH enabled for you, then everything from your phone. No command line.">
 <meta name="color-scheme" content="light dark">
 <link rel="canonical" href="https://nbtfoundry.github.io/install.html">
 <meta property="og:type" content="article">
-<meta property="og:title" data-i18n-content="install.og.title" content="Install apps on a BMW NBT Evo (iDrive 6), step by step">
+<meta property="og:title" data-i18n-content="install.og.title" content="Install apps on a BMW NBT EVO (iDrive 6), step by step">
 <meta property="og:description" data-i18n-content="install.og.description" content="One cable install, then apps, updates and settings from your phone. No command line.">
 <meta property="og:image" content="https://nbtfoundry.github.io/assets/share.png">
 <link rel="icon" href="assets/mark-light.svg" media="(prefers-color-scheme: light)">
@@ -47,13 +47,13 @@
 </header>
 <main class="wrap section prose">
   <p class="eyebrow" data-i18n="common.eyebrow.guide">Guide</p>
-  <h1 data-i18n="install.title">Install apps on a BMW NBT Evo, step by step</h1>
+  <h1 data-i18n="install.title">Install apps on a BMW NBT EVO, step by step</h1>
   <p class="lede-left" data-i18n="install.lede">One cable install with a computer, then apps, updates and settings from your phone,
     Android or iPhone. No command line, no SSH client, no files to copy by hand.</p>
 
   <h2 data-i18n="install.need.title">What you need</h2>
   <ul>
-    <li data-i18n-html="install.need.li1"><b>A car with NBT Evo and iDrive 6:</b> the home screen shows large tiles side by side.
+    <li data-i18n-html="install.need.li1"><b>A car with NBT EVO and iDrive 6:</b> the home screen shows large tiles side by side.
       <a href="compatibility.html">Check your car</a>. The Toyota GR Supra (A90) has the same head unit and
       <a href="https://github.com/orgs/NBTFoundry/discussions/1">works too</a>, once its head unit is coded for
       apps (<a href="#coding">below</a>).</li>
@@ -65,8 +65,8 @@
 
   <h2 id="prerequisites" data-i18n="install.prereq.title">The head unit: four checks</h2>
   <ul>
-    <li data-i18n-html="install.prereq.li1"><b>NBT Evo:</b> software build <code>NBTevo_…</code>, which the installer reads on
-      <b>Connect</b>. The original NBT (<code>NBT_…</code>) is in <a href="compatibility.html#original-nbt">beta testing</a>.</li>
+    <li data-i18n-html="install.prereq.li1"><b>NBT EVO:</b> software build <code>NBTevo_…</code>, which the installer reads on
+      <b>Connect</b>. The NBT (<code>NBT_…</code>) is in <a href="compatibility.html#original-nbt">beta testing</a>.</li>
     <li data-i18n-html="install.prereq.li2"><b>iDrive 6:</b> tiles side by side on the home screen (<a href="compatibility.html">check</a>).</li>
     <li data-i18n-html="install.prereq.li3"><b>Coded for apps:</b> <code>REMOTE_HMI</code>, <code>A4A</code>, <code>A4A_REMOTE_APPS</code> aktiv.
       <b>Connect</b> says so; if not, code them yourself (<a href="#coding">below</a>).</li>

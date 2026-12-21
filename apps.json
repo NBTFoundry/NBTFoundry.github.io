@@ -24,7 +24,7 @@
    ],
    "platforms": {
     "qnx6.5-x86": {
-     "summary": "Beta for the original NBT. Open App Manager under Multimedia after installing with the desktop installer or phone app.",
+     "summary": "Beta for the NBT. Open App Manager under Multimedia after installing with the desktop installer or phone app.",
      "withdrawn": []
     }
    }
@@ -45,7 +45,7 @@
    "platforms": {
     "qnx6.5-x86": {
      "beta": {"tag": "nbt-test-2", "version": "0.12.4-aa2"},
-     "summary": "Test for original NBT: wired, plus Car Wi-Fi as an opt-in test. Needs NBT Manager 0.51.0. Bench or parked use only. Camera display may fail."
+     "summary": "Test for NBT: wired, plus Car Wi-Fi as an opt-in test. Needs NBT Manager 0.51.0. Bench or parked use only. Camera display may fail."
     }
    }
   },
@@ -63,7 +63,7 @@
    "iconSource": "release/icon.png",
    "platforms": {
     "qnx6.5-x86": {
-     "summary": "Engine gauges on the original NBT, read from the car's own computers. Values that head unit or its car do not give stay empty. Needs NBT Manager 0.50.2."
+     "summary": "Engine gauges on the NBT, read from the car's own computers. Values that head unit or its car do not give stay empty. Needs NBT Manager 0.50.2."
     }
    }
   },
@@ -79,7 +79,7 @@
    "iconSource": "release/icon.png",
    "platforms": {
     "qnx6.5-x86": {
-     "summary": "Fault codes of the car's main control units on the original NBT, cleared while parked. Units it cannot reach say \"not reached\". Needs NBT Manager 0.50.2."
+     "summary": "Fault codes of the car's main control units on the NBT, cleared while parked. Units it cannot reach say \"not reached\". Needs NBT Manager 0.50.2."
     }
    }
   },
@@ -95,7 +95,7 @@
    "iconSource": "release/icon.png",
    "platforms": {
     "qnx6.5-x86": {
-     "summary": "Your car's values in Home Assistant from the original NBT, sent by the phone app while it is linked to the car. Values its iDrive does not give are left out."
+     "summary": "Your car's values in Home Assistant from the NBT, sent by the phone app while it is linked to the car. Values its iDrive does not give are left out."
     }
    }
   },
@@ -184,7 +184,7 @@
    "id": "doom",
    "platforms": {
     "qnx6.5-x86": {
-     "summary": "The shareware episode of Doom with software rendering for the original NBT. Use the iDrive controller or a wired gamepad."
+     "summary": "The shareware episode of Doom with software rendering for the NBT. Use the iDrive controller or a wired gamepad."
     }
    },
    "repo": "NBTFoundry/nf-doom",
@@ -240,7 +240,7 @@
    "name": "PCSX",
    "title": "PlayStation games",
    "summary": "PlayStation games you own, from a USB stick.",
-   "license": "GPL-2.0-or-later (original NBT: GPL-3.0-or-later)",
+   "license": "GPL-2.0-or-later (NBT: GPL-3.0-or-later)",
    "category": "emulator",
    "icon": "icons/pcsx.svg",
    "guide": "games.html",

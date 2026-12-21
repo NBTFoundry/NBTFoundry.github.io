@@ -11,7 +11,7 @@ The landing page and the application catalog the phone app reads:
 - `site/`: the landing page. `site/apps.js` reads `catalog.json` in the browser and renders the
   application cards (the featured ones first, then every application folded under its category,
   tools then games, the released ones before the betas, then A to Z), NBT Manager's release (and the
-  original NBT's, from `platforms`) and the update date: the same file as the phone app.
+  NBT's, from `platforms`) and the update date: the same file as the phone app.
 - `i18n/`: translations for the website (`fr`, `de`, `it`, `es`, `zh`, `ja`). `tools/i18n_site.py`
   builds static HTML pages for English at the root and each language under `/<lang>/`, plus
   `sitemap.xml`. `site/lang.js` drives the header language picker and prompts non-English visitors
@@ -44,10 +44,10 @@ Add an entry to `apps.json`:
 | `guide` | Optional, `<name>.html` in `site/`: the application's page on this site, where its card leads |
 | `featured` | Optional, `true`: a large card before the others, in `apps.json` order |
 | `withdrawn` | Optional, versions never to list |
-| `platforms` | Optional, the other head units it is listed for: `{"qnx6.5-x86": {}}` (the original NBT), each with optional `withdrawn`, `summary` and `beta` fields. A separate test release such as `{"tag":"nbt-test-1","version":"0.12.3-aa1"}` must be a published prerelease in the app repository with the matching signed version |
+| `platforms` | Optional, the other head units it is listed for: `{"qnx6.5-x86": {}}` (the NBT), each with optional `withdrawn`, `summary` and `beta` fields. A separate test release such as `{"tag":"nbt-test-1","version":"0.12.3-aa1"}` must be a published prerelease in the app repository with the matching signed version |
 
-A release's file for NBT Evo is `nbt-manager-<version>.nbtr` or the application's one `.nbt`; for
-the original NBT, `nbt-manager-<version>-x86.nbtr` or `<name>-x86.nbt`. Each file's manifest must
+A release's file for NBT EVO is `nbt-manager-<version>.nbtr` or the application's one `.nbt`; for
+the NBT, `nbt-manager-<version>-x86.nbtr` or `<name>-x86.nbt`. Each file's manifest must
 name that head unit's platform (`qnx6.5-armv7le`, `qnx6.5-x86`), or the release is left out.
 
 ## Local
@@ -71,8 +71,8 @@ newest stable one, which stays however many came after it: a phone without betas
 `bridge-optional`; null for NBT Manager), `notes`, `files[]` (`name`, `url`, `size`, `sha256`,
 `version`, `sequence`, `format`: the file's magic, `NBTMGR1`, `NBTMGR2` (compressed), or
 `NBTRLS1` to `NBTRLS4`, which the phone compares with the formats the car's `/v1/manager`
-lists), one per release, its manifest's platform `qnx6.5-armv7le` (NBT Evo). `platforms`: the other
-head units, `{"qnx6.5-x86": {"apps": [...]}}` (the original NBT), each `apps[]` in the same shape,
+lists), one per release, its manifest's platform `qnx6.5-armv7le` (NBT EVO). `platforms`: the other
+head units, `{"qnx6.5-x86": {"apps": [...]}}` (the NBT), each `apps[]` in the same shape,
 for the applications `apps.json` lists there, their files' manifests naming that platform;
 `apps` never holds them, since older phones and installers read it for any car. `notes` is what the release's page
 says before its rule, as plain lines (`### Heading`, `- item` or a sentence; at most 24 of 300

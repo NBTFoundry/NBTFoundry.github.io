@@ -60,7 +60,12 @@
    "icon": "icons/gauges.svg",
    "cover": "screens/gauges.webp",
    "featured": true,
-   "iconSource": "release/icon.png"
+   "iconSource": "release/icon.png",
+   "platforms": {
+    "qnx6.5-x86": {
+     "summary": "Engine gauges on the original NBT, read from the car's own computers. Values that head unit or its car do not give stay empty. Needs NBT Manager 0.50.2."
+    }
+   }
   },
   {
    "id": "diagnostics",
@@ -71,7 +76,12 @@
    "license": "MPL-2.0",
    "category": "tool",
    "icon": "icons/diagnostics.svg",
-   "iconSource": "release/icon.png"
+   "iconSource": "release/icon.png",
+   "platforms": {
+    "qnx6.5-x86": {
+     "summary": "Fault codes of the car's main control units on the original NBT, cleared while parked. Units it cannot reach say \"not reached\". Needs NBT Manager 0.50.2."
+    }
+   }
   },
   {
    "id": "ha-bridge",
@@ -82,7 +92,12 @@
    "license": "MPL-2.0",
    "category": "tool",
    "icon": "icons/ha-bridge.svg",
-   "iconSource": "release/icon.png"
+   "iconSource": "release/icon.png",
+   "platforms": {
+    "qnx6.5-x86": {
+     "summary": "Your car's values in Home Assistant from the original NBT, sent by the phone app while it is linked to the car. Values its iDrive does not give are left out."
+    }
+   }
   },
   {
    "id": "drive-view",
@@ -199,7 +214,10 @@
    "category": "emulator",
    "icon": "icons/snes9x.svg",
    "guide": "games.html",
-   "iconSource": "release/icon.png"
+   "iconSource": "release/icon.png",
+   "platforms": {
+    "qnx6.5-x86": {}
+   }
   },
   {
    "id": "fbneo",
@@ -211,7 +229,10 @@
    "category": "emulator",
    "icon": "icons/fbneo.svg",
    "guide": "games.html",
-   "iconSource": "release/icon.png"
+   "iconSource": "release/icon.png",
+   "platforms": {
+    "qnx6.5-x86": {}
+   }
   },
   {
    "id": "pcsx",
@@ -219,11 +240,14 @@
    "name": "PCSX",
    "title": "PlayStation games",
    "summary": "PlayStation games you own, from a USB stick.",
-   "license": "GPL-2.0-or-later",
+   "license": "GPL-2.0-or-later (original NBT: GPL-3.0-or-later)",
    "category": "emulator",
    "icon": "icons/pcsx.svg",
    "guide": "games.html",
-   "iconSource": "release/icon.png"
+   "iconSource": "release/icon.png",
+   "platforms": {
+    "qnx6.5-x86": {}
+   }
   },
   {
    "id": "picodrive",
@@ -235,7 +259,10 @@
    "category": "emulator",
    "icon": "icons/picodrive.svg",
    "guide": "games.html",
-   "iconSource": "release/icon.png"
+   "iconSource": "release/icon.png",
+   "platforms": {
+    "qnx6.5-x86": {}
+   }
   }
  ]
 }

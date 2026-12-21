@@ -142,7 +142,10 @@
    "summary": "The car's heading as a compass dial on the 6WB instrument cluster's navigation field, in Chinese or English. Gives way to the car's navigation.",
    "license": "MPL-2.0 (fonts OFL-1.1)",
    "category": "tool",
-   "iconSource": "release/icon.png"
+   "iconSource": "release/icon.png",
+   "platforms": {
+    "qnx6.5-x86": {}
+   }
   },
   {
    "id": "mdeck-shift",
@@ -169,7 +172,10 @@
    "summary": "Fault codes of 12 control units, cleared on 8 of them with the car parked; every clear is checked by a new read.",
    "license": "MPL-2.0",
    "category": "tool",
-   "iconSource": "release/icon.png"
+   "iconSource": "release/icon.png",
+   "platforms": {
+    "qnx6.5-x86": {}
+   }
   },
   {
    "id": "aura",

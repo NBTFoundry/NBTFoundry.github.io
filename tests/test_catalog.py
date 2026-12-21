@@ -491,6 +491,25 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(len(self.versions(catalog)), build_catalog.KEEP)
         self.assertEqual(self.files(catalog["platforms"][self.X86]["apps"][0]), [[("nbt-manager-0.49.0-x86.nbtr", "0.49.0")]])
 
+    def test_platform_beta_requires_matching_signed_version_and_prerelease(self):
+        repo = "NBTFoundry/manager"
+        beta = {"tag": "nbt-test-1", "version": "0.50.4-aa1"}
+        self.allow([{"id": "manager", "repo": repo, "platforms": {self.X86: {"beta": beta}}}])
+        self.github.add(repo, beta["tag"], release(self.keys.manager, beta["version"], 50004, platform=self.X86),
+                        prerelease=True, name="nbt-manager-0.50.4-aa1-x86.nbtr")
+        test = self.github.by_repo[repo][0]
+        with mock.patch.object(build_catalog, "get_json", return_value=test):
+            catalog = self.build()
+            self.assertFalse(catalog["apps"][0]["releases"])
+            record, = catalog["platforms"][self.X86]["apps"][0]["releases"]
+            self.assertTrue(record["prerelease"])
+            self.assertEqual(record["version"], beta["version"])
+            test["prerelease"] = False
+            self.assertFalse(self.build()["platforms"][self.X86]["apps"][0]["releases"])
+            test["prerelease"] = True
+            test["assets"][0]["path"].write_bytes(release(self.keys.manager, "0.50.5", 50005, platform=self.X86))
+            self.assertFalse(self.build()["platforms"][self.X86]["apps"][0]["releases"])
+
     def test_allowlist_checks(self):
         for entry in ({"id": "Doom", "repo": "a/b"}, {"id": "doom", "repo": "a"},
                       {"id": "doom", "repo": "a/b", "icon": "../x.png"}, {"id": "doom", "repo": "a/b", "extra": 1},

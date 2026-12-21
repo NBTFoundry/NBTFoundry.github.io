@@ -47,7 +47,7 @@ NOTES_LINES, NOTES_LINE = 24, 300
 # never read (they would offer an x86 release to an NBT Evo).
 EVO = "qnx6.5-armv7le"
 PLATFORMS = {EVO: "", "qnx6.5-x86": "-x86"}
-PLATFORM_FIELDS = {"withdrawn", "summary"}
+PLATFORM_FIELDS = {"withdrawn", "summary", "beta"}
 
 
 def fail(message):
@@ -94,6 +94,12 @@ def load_allowlist(path):
         for platform, extra in others.items():
             if not isinstance(extra, dict) or not set(extra) <= PLATFORM_FIELDS:
                 fail(f"{app}: platforms.{platform} may only hold {sorted(PLATFORM_FIELDS)}")
+            if "beta" in extra:
+                beta = extra["beta"]
+                if not (isinstance(beta, dict) and set(beta) == {"tag", "version"}
+                        and all(isinstance(v, str) and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,47}", v)
+                                for v in beta.values()) and not tag_version(beta["tag"], app)):
+                    fail(f"{app}: expected a separate beta tag and version")
             listed = extra.get("withdrawn", [])
             if not isinstance(listed, list) or not all(isinstance(v, str) for v in listed):
                 fail(f"{app}: platforms.{platform}.withdrawn must list versions")
@@ -310,7 +316,8 @@ def release_assets(entry, release, platform=EVO):
     suffix = ".nbtr" if manager else ".nbt"
     assets = [a for a in release.get("assets", []) if a.get("name", "").endswith(suffix) and a.get("state") == "uploaded"]
     if manager:  # the release itself
-        name = f"nbt-manager-{release.get('tag_name', '')[1:]}{PLATFORMS[platform]}.nbtr"
+        version = release.get("betaVersion") or release.get("tag_name", "")[1:]
+        name = f"nbt-manager-{version}{PLATFORMS[platform]}.nbtr"
         return [a for a in assets if a["name"] == name]
 
     def named(asset):
@@ -362,7 +369,7 @@ def platform_entry(entry, platform):
     """apps.json's entry as listed for another head unit: that platform's withdrawn versions
     and summary."""
     extra = entry["platforms"][platform]
-    return {**entry, "withdrawn": extra.get("withdrawn", []), "summary": extra.get("summary", entry["summary"])}
+    return {**entry, "beta": extra.get("beta"), "withdrawn": extra.get("withdrawn", []), "summary": extra.get("summary", entry["summary"])}
 
 
 def catalog_entry(entry, keys, token, cached, work, log, icons=None, platform=EVO, found=None):
@@ -376,7 +383,18 @@ def catalog_entry(entry, keys, token, cached, work, log, icons=None, platform=EV
     attempts = 0
     # A community application's source repository, per release record: its owner is the developer.
     community, sources = entry["repo"] == catalog_icons.COMMUNITY, {}
-    for release in found if found is not None else releases(entry["repo"], token, entry["id"]):
+    if found is None:
+        found = releases(entry["repo"], token, entry["id"])
+    # A platform test tag is outside the normal versioned release workflow.
+    beta = entry.get("beta")
+    if beta and beta["version"] not in entry.get("withdrawn", []):
+        try:
+            test = get_json(f"{API}/repos/{entry['repo']}/releases/tags/{beta['tag']}", token)
+            if test.get("tag_name") == beta["tag"] and test.get("prerelease") and not test.get("draft"):
+                found = [dict(test, betaVersion=beta["version"]), *found]
+        except OSError as error:
+            log(f"::warning::{entry['repo']} beta unavailable ({error})")
+    for release in found:
         stable = any(not r["prerelease"] for r in chosen)
         if attempts == ATTEMPTS or (stable and len(chosen) >= KEEP):
             break
@@ -392,6 +410,9 @@ def catalog_entry(entry, keys, token, cached, work, log, icons=None, platform=EV
             log(f"::warning::{entry['repo']} {release['tag_name']}: left out ({error})")
             continue
         if record is not None:
+            if "betaVersion" in release and record["version"] != release["betaVersion"]:
+                log(f"::warning::{entry['repo']} beta version mismatch")
+                continue
             # Keep artwork matched to the release ref even when package verification was cached.
             record.pop("icon", None)
             record.pop("iconSha256", None)
@@ -411,6 +432,8 @@ def catalog_entry(entry, keys, token, cached, work, log, icons=None, platform=EV
             except (OSError, ValueError) as error:
                 log(f"::warning::{entry['repo']} {release['tag_name']}: icon unavailable ({error})")
             chosen.append(record)
+    if beta:
+        chosen.sort(key=lambda r: int(r["sequence"]), reverse=True)
     while len(chosen) > KEEP:
         del chosen[max(i for i, r in enumerate(chosen) if r["prerelease"])]
     stable = [int(r["sequence"]) for r in chosen if not r["prerelease"]]

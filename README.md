@@ -44,7 +44,7 @@ Add an entry to `apps.json`:
 | `guide` | Optional, `<name>.html` in `site/`: the application's page on this site, where its card leads |
 | `featured` | Optional, `true`: a large card before the others, in `apps.json` order |
 | `withdrawn` | Optional, versions never to list |
-| `platforms` | Optional, the other head units it is listed for: `{"qnx6.5-x86": {}}` (the original NBT), each with an optional `withdrawn` and `summary` of its own |
+| `platforms` | Optional, the other head units it is listed for: `{"qnx6.5-x86": {}}` (the original NBT), each with optional `withdrawn`, `summary` and `beta` fields. A separate test release such as `{"tag":"nbt-test-1","version":"0.12.3-aa1"}` must be a published prerelease in the app repository with the matching signed version |
 
 A release's file for NBT Evo is `nbt-manager-<version>.nbtr` or the application's one `.nbt`; for
 the original NBT, `nbt-manager-<version>-x86.nbtr` or `<name>-x86.nbt`. Each file's manifest must

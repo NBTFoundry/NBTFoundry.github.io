@@ -44,8 +44,8 @@
    "iconSource": "release/icon.png",
    "platforms": {
     "qnx6.5-x86": {
-     "beta": {"tag": "nbt-test-1", "version": "0.12.3-aa1"},
-     "summary": "Wired test for original NBT. Install Manager 0.50.4-aa1 first. Bench or parked use only. Camera display may fail. No in-place downgrade."
+     "beta": {"tag": "nbt-test-2", "version": "0.12.4-aa2"},
+     "summary": "Test for original NBT: wired, plus Car Wi-Fi as an opt-in test. Needs NBT Manager 0.51.0. Bench or parked use only. Camera display may fail."
     }
    }
   },

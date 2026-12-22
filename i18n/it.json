@@ -100,6 +100,10 @@
     },
     "aura": {
       "summary": "Scene animate rilassanti per lo schermo iDrive: barre di spettro, un vero caminetto e una cascata di montagna, scelti da una galleria."
+    },
+    "methanol": {
+      "title": "Pianificatore di miscele di etanolo",
+      "summary": "Pianifica le miscele di etanolo: quanta benzina e quanto carburante flex aggiungere per un obiettivo come E40. Non ancora testato del tutto; segnala i problemi su GitHub."
     }
   },
   "strings": {

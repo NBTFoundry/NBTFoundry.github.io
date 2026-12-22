@@ -100,6 +100,10 @@
     },
     "aura": {
       "summary": "Escenas animadas y tranquilas para la pantalla iDrive: barras de espectro, una chimenea real y una cascada de montaña, elegidas en una galería."
+    },
+    "methanol": {
+      "title": "Planificador de mezclas de etanol",
+      "summary": "Planifica mezclas de etanol: cuánta gasolina y combustible flex añadir para un objetivo como E40. Aún no está probado del todo; informa de los problemas en GitHub."
     }
   },
   "strings": {

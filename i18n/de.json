@@ -100,6 +100,10 @@
     },
     "aura": {
       "summary": "Ruhige animierte Szenen für den iDrive-Bildschirm: Spektrumbalken, ein echtes Kaminfeuer und ein Bergwasserfall, aus einer Galerie gewählt."
+    },
+    "methanol": {
+      "title": "Ethanol-Mischplaner",
+      "summary": "Plant Ethanolmischungen: wie viel Benzin und Flex-Fuel für ein Ziel wie E40 nötig ist. Noch nicht vollständig getestet; Probleme bitte auf GitHub melden."
     }
   },
   "strings": {

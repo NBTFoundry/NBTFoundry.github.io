@@ -398,7 +398,7 @@
     "compatibility.entryNav2.apps": "<b>アプリ：</b>スマホアプリは、それぞれの車のヘッドユニットで動くものだけを表示します。まず Gauges、Diagnostics、HA Bridge とゲームから始まります。Android Auto には EntryNav2 用のバージョンがまだありません。",
     "compatibility.entryNav2.menu": "<b>車の画面のメニュー：</b>「メディア/ラジオ」の下の App Manager から開き、iDrive コントローラーで操作します。",
     "compatibility.entryNav2.phone": "<b>インストールとスマートフォン：</b><a href=\"https://github.com/NBTFoundry/installer/releases\">デスクトップインストーラー</a>と ENET ケーブル、またはスマホアプリを使います。スマートフォンは iDrive 内蔵の Wi-Fi でペアリングします。",
-    "compatibility.entryNav2.limits": "<b>既知の制限：</b>タッチ操作、USB 接続のスマートフォンとゲームパッド、マイクは、NBT Manager とそのアプリではまだ使えません。音量バーも表示されません。OPTION と MENU を押すと iDrive のメニューが開き、NBT Manager は閉じます。アプリの設定はスマートフォンから変更してください。",
+    "compatibility.entryNav2.limits": "<b>既知の制限：</b>タッチ操作、USB 接続のスマートフォンとゲームパッド、マイクは、NBT Manager とそのアプリではまだ使えません。音量バーも表示されません。OPTION と MENU を押すと iDrive のメニューが開き、NBT Manager は閉じます。アプリの設定は、そのアプリの上でノブを長押ししてから、もう一度押すと開きます。",
     "compatibility.entryNav2.test": "<b>テスト内容：</b>App Manager を開き、スマートフォンをペアリングし、アプリをインストールして開き、音が出るか確かめてから、リバースに入れてください。スマホアプリの<b>その他 › 問題を報告</b>から送信し、結果を車種と年式とともに<a href=\"https://github.com/orgs/NBTFoundry/discussions/2\">対応状況スレッド</a>に投稿してください。",
     "compatibility.else.title": "ほかに必要なもの",
     "compatibility.else.li1": "Android スマートフォン、または iPhone。",

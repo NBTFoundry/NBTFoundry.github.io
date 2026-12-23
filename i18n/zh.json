@@ -398,7 +398,7 @@
     "compatibility.entryNav2.apps": "<b>应用：</b>手机应用只为每辆车提供能在其主机上运行的应用。首先推出的是 Gauges、Diagnostics、HA Bridge 和游戏；Android Auto 暂时没有适用于 EntryNav2 的版本。",
     "compatibility.entryNav2.menu": "<b>车机屏幕菜单：</b>从“媒体/收音机”下的 App Manager 打开，用 iDrive 控制器在其中移动。",
     "compatibility.entryNav2.phone": "<b>安装与手机：</b>使用<a href=\"https://github.com/NBTFoundry/installer/releases\">桌面安装程序</a>和 ENET 线，或使用手机应用。手机通过 iDrive 自带的 Wi-Fi 配对。",
-    "compatibility.entryNav2.limits": "<b>已知限制：</b>触控、USB 手机和手柄以及麦克风目前还不能在 NBT Manager 及其应用中使用，也不显示音量条。按 OPTION 和 MENU 会打开 iDrive 自己的菜单并关闭 NBT Manager：请在手机上更改应用的设置。",
+    "compatibility.entryNav2.limits": "<b>已知限制：</b>触控、USB 手机和手柄以及麦克风目前还不能在 NBT Manager 及其应用中使用，也不显示音量条。按 OPTION 和 MENU 会打开 iDrive 自己的菜单并关闭 NBT Manager：要打开应用的设置，请在该应用上长按旋钮，然后再按一下。",
     "compatibility.entryNav2.test": "<b>测试内容：</b>打开 App Manager，配对手机，安装并打开一个应用，留意是否有声音，然后挂入倒挡。请从手机应用发送<b>更多 › 报告问题</b>，并将结果连同车型和年份发布到<a href=\"https://github.com/orgs/NBTFoundry/discussions/2\">兼容性讨论帖</a>。",
     "compatibility.else.title": "还需要什么",
     "compatibility.else.li1": "一部 Android 手机或 iPhone。",

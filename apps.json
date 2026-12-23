@@ -26,6 +26,10 @@
     "qnx6.5-x86": {
      "summary": "Beta for the NBT. Open App Manager under Multimedia after installing with the desktop installer or phone app.",
      "withdrawn": []
+    },
+    "linux3.12-armv7hf": {
+     "summary": "First beta for the EntryNav2. Its SSH needs a paid unlock first. Open App Manager under Media/Radio after installing.",
+     "withdrawn": []
     }
    }
   },
@@ -44,7 +48,10 @@
    "iconSource": "release/icon.png",
    "platforms": {
     "qnx6.5-x86": {
-     "beta": {"tag": "nbt-test-2", "version": "0.12.4-aa2"},
+     "beta": {
+      "tag": "nbt-test-2",
+      "version": "0.12.4-aa2"
+     },
      "summary": "Test for NBT: wired, plus Car Wi-Fi as an opt-in test. Needs NBT Manager 0.51.0. Bench or parked use only. Camera display may fail."
     }
    }
@@ -96,6 +103,9 @@
    "platforms": {
     "qnx6.5-x86": {
      "summary": "Your car's values in Home Assistant from the NBT, sent by the phone app while it is linked to the car. Values its iDrive does not give are left out."
+    },
+    "linux3.12-armv7hf": {
+     "since": "0.3.1"
     }
    }
   },
@@ -184,7 +194,13 @@
    "summary": "Calm animated scenes for the iDrive screen: spectrum bars, a real fireplace and a mountain waterfall, chosen from a gallery.",
    "license": "MPL-2.0 AND MIT AND OFL-1.1 AND CC-BY-SA-4.0 AND CC0-1.0",
    "category": "tool",
-   "iconSource": "release/icon.png"
+   "iconSource": "release/icon.png",
+   "platforms": {
+    "linux3.12-armv7hf": {
+     "since": "0.3.1",
+     "summary": "Ambient scenes for a parked car: fireplace and waterfall. The microphone spectrum has no sound to show on the EntryNav2 yet."
+    }
+   }
   },
   {
    "id": "doom",
@@ -222,7 +238,10 @@
    "guide": "games.html",
    "iconSource": "release/icon.png",
    "platforms": {
-    "qnx6.5-x86": {}
+    "qnx6.5-x86": {},
+    "linux3.12-armv7hf": {
+     "since": "1.69.1"
+    }
    }
   },
   {
@@ -267,7 +286,10 @@
    "guide": "games.html",
    "iconSource": "release/icon.png",
    "platforms": {
-    "qnx6.5-x86": {}
+    "qnx6.5-x86": {},
+    "linux3.12-armv7hf": {
+     "since": "0.7.1"
+    }
    }
   }
  ]

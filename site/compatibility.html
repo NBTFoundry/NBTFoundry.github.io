@@ -57,7 +57,9 @@
       on NBT EVO.</li>
     <li data-i18n-html="compatibility.check.li2"><b>Supported:</b> a vertical list of entries with a preview beside it, and a software build starting with
       <code>NBT_</code>. That is iDrive 4 on the NBT, in <a href="#original-nbt">early testing</a>.</li>
-    <li data-i18n-html="compatibility.check.entryNav2"><b>Under development:</b> EntryNav2, the entry-level navigation unit that also shows iDrive 6 tiles.</li>
+    <li data-i18n-html="compatibility.check.entryNav2"><b>Supported, with a paid unlock:</b> EntryNav2, the
+      entry-level navigation unit that also shows iDrive 6 tiles, in <a href="#entrynav2">early
+      testing</a>.</li>
     <li data-i18n-html="compatibility.check.notYet"><b>Not yet:</b> CIC, whose vertical list looks like the NBT's, and an NBT EVO still on the older ID4 menu.</li>
     <li data-i18n-html="compatibility.check.li3"><b>Not supported:</b> the curved or widescreen Live Cockpit of 2019 and later (iDrive 7 and newer, MGU), and the
       other entry units.</li>
@@ -113,6 +115,36 @@
       play it. With the menu or Doom open, select reverse. Then send <b>More › Report a problem</b> from the phone app,
       or press <b>Collect everything</b> in the installer, and post the result in the
       <a href="https://github.com/orgs/NBTFoundry/discussions/2">compatibility thread</a> with the software build.</li>
+  </ul>
+
+  <h2 id="entrynav2" data-i18n="compatibility.entryNav2.title">The EntryNav2: early testing</h2>
+  <p data-i18n="compatibility.entryNav2.intro">NBT Manager has a first beta for the EntryNav2. So far it has
+    run with the unit's own software on a computer, not in a car: wait for the first reports below if you
+    would rather not pay for an unlock to try it.</p>
+  <ul>
+    <li data-i18n-html="compatibility.entryNav2.ssh"><b>SSH comes first:</b> an EntryNav2 needs its SSH
+      unlocked by a paid code made for your car (about €21, from a third party). Neither the installer nor the
+      phone app can do it, and NBTFoundry does not sell it. Enter the password that comes with it when you
+      connect.</li>
+    <li data-i18n-html="compatibility.entryNav2.coding"><b>Coding:</b> <code>REMOTE_HMI</code>,
+      <code>A4A</code> and <code>A4A_REMOTE_APPS</code> of the head unit must be <b>aktiv</b> (<a
+      href="install.html#coding">how</a>). The installer does not check them on this unit.</li>
+    <li data-i18n-html="compatibility.entryNav2.apps"><b>Apps:</b> the phone app offers each car only what
+      runs on its head unit. Gauges, Diagnostics, HA Bridge and the games come first; Android Auto has no
+      version for the EntryNav2 yet.</li>
+    <li data-i18n-html="compatibility.entryNav2.menu"><b>Its car-screen menu:</b> App Manager under
+      Media/Radio opens it. The iDrive controller moves through it.</li>
+    <li data-i18n-html="compatibility.entryNav2.phone"><b>Install and phone:</b> use the <a
+      href="https://github.com/NBTFoundry/installer/releases">desktop installer</a> with an ENET cable, or the
+      phone app. Pair the phone over iDrive's own Wi-Fi.</li>
+    <li data-i18n-html="compatibility.entryNav2.limits"><b>Known limits:</b> touch, phones and gamepads on
+      USB, and the microphone do not work in NBT Manager and its apps yet, and no volume bar shows. OPTION and
+      MENU open iDrive's own menus and close NBT Manager: change an app's settings from the phone.</li>
+    <li data-i18n-html="compatibility.entryNav2.test"><b>What to test:</b> open App Manager, pair a phone,
+      install an app and open it, listen for its sound, then select reverse. Send <b>More › Report a
+      problem</b> from the phone app and post the result in the <a
+      href="https://github.com/orgs/NBTFoundry/discussions/2">compatibility thread</a> with your model and
+      year.</li>
   </ul>
 
   <h2 data-i18n="compatibility.else.title">What else you need</h2>

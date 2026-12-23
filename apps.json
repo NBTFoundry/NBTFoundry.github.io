@@ -71,6 +71,9 @@
    "platforms": {
     "qnx6.5-x86": {
      "summary": "Engine gauges on the NBT, read from the car's own computers. Values that head unit or its car do not give stay empty. Needs NBT Manager 0.50.2."
+    },
+    "linux3.12-armv7hf": {
+     "since": "0.22.0"
     }
    }
   },
@@ -87,6 +90,9 @@
    "platforms": {
     "qnx6.5-x86": {
      "summary": "Fault codes of the car's main control units on the NBT, cleared while parked. Units it cannot reach say \"not reached\". Needs NBT Manager 0.50.2."
+    },
+    "linux3.12-armv7hf": {
+     "since": "0.15.0"
     }
    }
   },
@@ -207,6 +213,9 @@
    "platforms": {
     "qnx6.5-x86": {
      "summary": "The shareware episode of Doom with software rendering for the NBT. Use the iDrive controller or a wired gamepad."
+    },
+    "linux3.12-armv7hf": {
+     "since": "1.5.0"
     }
    },
    "repo": "NBTFoundry/nf-doom",
@@ -256,7 +265,10 @@
    "guide": "games.html",
    "iconSource": "release/icon.png",
    "platforms": {
-    "qnx6.5-x86": {}
+    "qnx6.5-x86": {},
+    "linux3.12-armv7hf": {
+     "since": "0.9.0"
+    }
    }
   },
   {
@@ -271,7 +283,10 @@
    "guide": "games.html",
    "iconSource": "release/icon.png",
    "platforms": {
-    "qnx6.5-x86": {}
+    "qnx6.5-x86": {},
+    "linux3.12-armv7hf": {
+     "since": "0.8.0"
+    }
    }
   },
   {

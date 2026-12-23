@@ -33,6 +33,7 @@
       "evoNbt": "NBT EVO",
       "originalNbt": "NBT",
       "originalFile": "NBT {version} (.nbt)",
+      "entryNav2": "EntryNav2",
       "loadFailedBefore": "一覧を読み込めませんでした。",
       "loadFailedOr": " または ",
       "loadFailedGithub": "GitHub の NBTFoundry",

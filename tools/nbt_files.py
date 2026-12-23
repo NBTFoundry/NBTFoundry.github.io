@@ -19,8 +19,8 @@ SIGNATURE = 384
 PACKAGE_MANIFEST_MAX = 2048
 RELEASE_MANIFEST_MAX = 4096
 PAYLOAD_MAX = 64 * 1024 * 1024
-# NBT Evo (the catalog's `apps`) and the original NBT (`platforms`).
-PLATFORMS = ("qnx6.5-armv7le", "qnx6.5-x86")
+# NBT EVO (the catalog's `apps`), the NBT and the EntryNav2 (`platforms`).
+PLATFORMS = ("qnx6.5-armv7le", "qnx6.5-x86", "linux3.12-armv7hf")
 APP = re.compile(r"[a-z0-9_-]{1,48}\Z")
 TOKEN = re.compile(r"[a-z0-9_.-]{1,48}\Z")
 VERSION = re.compile(r"[A-Za-z0-9_.-]{1,48}\Z")

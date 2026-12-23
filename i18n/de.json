@@ -33,6 +33,7 @@
       "evoNbt": "NBT EVO",
       "originalNbt": "NBT",
       "originalFile": "NBT {version} (.nbt)",
+      "entryNav2": "EntryNav2",
       "loadFailedBefore": "Die Liste konnte nicht geladen werden. Siehe ",
       "loadFailedOr": " oder ",
       "loadFailedGithub": "NBTFoundry auf GitHub",

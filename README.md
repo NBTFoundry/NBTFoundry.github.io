@@ -44,11 +44,14 @@ Add an entry to `apps.json`:
 | `guide` | Optional, `<name>.html` in `site/`: the application's page on this site, where its card leads |
 | `featured` | Optional, `true`: a large card before the others, in `apps.json` order |
 | `withdrawn` | Optional, versions never to list |
-| `platforms` | Optional, the other head units it is listed for: `{"qnx6.5-x86": {}}` (the NBT), each with optional `withdrawn`, `summary` and `beta` fields. A separate test release such as `{"tag":"nbt-test-1","version":"0.12.3-aa1"}` must be a published prerelease in the app repository with the matching signed version |
+| `platforms` | Optional, the other head units it is listed for: `{"qnx6.5-x86": {}}` (the NBT), `{"linux3.12-armv7hf": {"since": "1.4.2"}}` (the EntryNav2, from the first version that runs there), each with optional `withdrawn`, `summary` and `beta` fields. A separate test release such as `{"tag":"nbt-test-1","version":"0.12.3-aa1"}` must be a published prerelease in the app repository with the matching signed version |
 
 A release's file for NBT EVO is `nbt-manager-<version>.nbtr` or the application's one `.nbt`; for
 the NBT, `nbt-manager-<version>-x86.nbtr` or `<name>-x86.nbt`. Each file's manifest must
 name that head unit's platform (`qnx6.5-armv7le`, `qnx6.5-x86`), or the release is left out.
+The EntryNav2 has its own manager, `nbt-manager-<version>-entrynav2.nbtr`
+(`linux3.12-armv7hf`), and takes NBT EVO's application files: its list holds those
+that use the capability `runner`, from `since` on.
 
 ## Local
 
@@ -72,8 +75,9 @@ newest stable one, which stays however many came after it: a phone without betas
 `version`, `sequence`, `format`: the file's magic, `NBTMGR1`, `NBTMGR2` (compressed), or
 `NBTRLS1` to `NBTRLS4`, which the phone compares with the formats the car's `/v1/manager`
 lists), one per release, its manifest's platform `qnx6.5-armv7le` (NBT EVO). `platforms`: the other
-head units, `{"qnx6.5-x86": {"apps": [...]}}` (the NBT), each `apps[]` in the same shape,
-for the applications `apps.json` lists there, their files' manifests naming that platform;
+head units, `{"qnx6.5-x86": {"apps": [...]}}` (the NBT) and `linux3.12-armv7hf` (the EntryNav2), each
+`apps[]` in the same shape, for the applications `apps.json` lists there, their files' manifests
+naming that platform (the EntryNav2's applications: NBT EVO's);
 `apps` never holds them, since older phones and installers read it for any car. `notes` is what the release's page
 says before its rule, as plain lines (`### Heading`, `- item` or a sentence; at most 24 of 300
 characters, empty for a page without notes): the phone app shows them as what is new.

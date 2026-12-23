@@ -399,6 +399,7 @@ class CatalogTest(unittest.TestCase):
                          [("nbt-manager-0.3.1.nbtr", "0.3.1", "NBTRLS3")])
 
     X86 = "qnx6.5-x86"
+    ENTRYNAV2 = "linux3.12-armv7hf"
 
     def original_nbt(self, **settings):
         """NBT Manager listed for the original NBT too; 0.49.0 for both head units, 0.48.0 NBT Evo only."""
@@ -421,7 +422,7 @@ class CatalogTest(unittest.TestCase):
         self.assertEqual(self.files(evo), [[("nbt-manager-0.49.0.nbtr", "0.49.0")], [("nbt-manager-0.48.0.nbtr", "0.48.0")]])
         # The release without an x86 file is not listed for the original NBT.
         self.assertEqual(self.files(x86), [[("nbt-manager-0.49.0-x86.nbtr", "0.49.0")]])
-        self.assertEqual(set(catalog["platforms"]), {self.X86})
+        self.assertEqual({p: len(v["apps"]) for p, v in catalog["platforms"].items()}, {self.X86: 1, self.ENTRYNAV2: 0})
         # The same shape as `apps`.
         self.assertEqual(set(x86), set(evo))
         self.assertEqual(set(x86["releases"][0]), set(evo["releases"][0]))
@@ -457,7 +458,7 @@ class CatalogTest(unittest.TestCase):
         catalog = self.build()
         # NBT Evo's file alone, though the release has another: never the x86 one.
         self.assertEqual(self.files(catalog["apps"][0]), [[("doom-1.0.2.nbt", "1.0.2")]])
-        self.assertEqual(catalog["platforms"], {self.X86: {"apps": []}})
+        self.assertEqual(catalog["platforms"], {self.X86: {"apps": []}, self.ENTRYNAV2: {"apps": []}})
         self.assertEqual(len(self.github.downloads), 1)
         # Listed for the original NBT: its -x86.nbt.
         self.allow([{"id": "doom", "repo": "NBTFoundry/nf-doom", "platforms": {self.X86: {}}}])
@@ -480,6 +481,32 @@ class CatalogTest(unittest.TestCase):
         self.allow([{"id": "doom", "repo": "NBTFoundry/nf-doom"}])
         self.github.add("NBTFoundry/nf-doom", "v1.0.2", package(self.keys.apps, platform=self.X86))
         self.assertEqual(self.versions(self.build()), [])
+
+    def test_entrynav2_has_its_own_manager(self):
+        self.allow([{"id": "manager", "repo": "NBTFoundry/manager", "platforms": {self.ENTRYNAV2: {}}}])
+        self.github.add("NBTFoundry/manager", "v0.54.0", release(self.keys.manager, "0.54.0", 54000), True,
+                        name="nbt-manager-0.54.0.nbtr",
+                        more=[("nbt-manager-0.54.0-entrynav2.nbtr",
+                               release(self.keys.manager, "0.54.0", 54000, platform=self.ENTRYNAV2))])
+        catalog = self.build()
+        self.assertEqual(self.files(catalog["apps"][0]), [[("nbt-manager-0.54.0.nbtr", "0.54.0")]])
+        self.assertEqual(self.files(catalog["platforms"][self.ENTRYNAV2]["apps"][0]),
+                         [[("nbt-manager-0.54.0-entrynav2.nbtr", "0.54.0")]])
+
+    def test_entrynav2_takes_nbt_evo_files_the_runner_runs(self):
+        repo = "NBTFoundry/nf-doom"
+        self.allow([{"id": "doom", "repo": repo, "platforms": {self.ENTRYNAV2: {"since": "1.4.0", "summary": "Doom."}}}])
+        for version, sequence, uses in (("1.3.0", 13000, "show,runner"), ("1.4.0", 14000, "show,runner"),
+                                        ("1.4.1", 14001, "show"), ("1.5.0", 15000, "show,runner")):
+            self.github.add(repo, f"v{version}", package(self.keys.apps, version=version, sequence=sequence, uses=uses),
+                            name=f"doom-{version}.nbt")
+        catalog = self.build()
+        app, = catalog["platforms"][self.ENTRYNAV2]["apps"]
+        # From `since` on, never a release nbt-runner does not run; the files are NBT EVO's.
+        self.assertEqual(self.files(app), [[("doom-1.5.0.nbt", "1.5.0")], [("doom-1.4.0.nbt", "1.4.0")]])
+        self.assertEqual((app["summary"], catalog["apps"][0]["summary"] == app["summary"]), ("Doom.", False))
+        self.assertEqual(len(self.versions(catalog)), 4)
+        self.assertEqual(len(self.github.downloads), 4)
 
     def test_releases_without_the_file_are_not_attempts(self):
         # The original NBT's few releases are found behind many NBT Evo ones.
@@ -520,6 +547,8 @@ class CatalogTest(unittest.TestCase):
                       {"id": "doom", "repo": "a/b", "platforms": ["qnx6.5-x86"]},
                       {"id": "doom", "repo": "a/b", "platforms": {"qnx6.5-armv7le": {}}},
                       {"id": "doom", "repo": "a/b", "platforms": {"qnx6.5-x86": {"name": "x"}}},
+                      {"id": "doom", "repo": "a/b", "platforms": {"qnx6.5-x86": {"since": "1.0.0"}}},
+                      {"id": "doom", "repo": "a/b", "platforms": {"linux3.12-armv7hf": {"since": "1"}}},
                       {"id": "doom", "repo": "a/b", "platforms": {"qnx6.5-x86": {"withdrawn": "1.0.0"}}},
                       {"id": "doom", "repo": "a/b", "platforms": {"qnx6.5-x86": {"summary": ""}}}):
             self.allow([entry])

@@ -4,7 +4,7 @@
 (stable ones, and pre-releases newer than the newest stable one), with the
 signed files the phone app downloads. Every file is downloaded once and
 verified (tools/nbt_files.py); a file the previous catalog already verified
-(same asset, same update time) is taken from it. NBT Evo's files are `apps`;
+(same asset, same update time) is taken from it. NBT EVO's files are `apps`;
 another head unit's, for the applications apps.json lists for it, are
 `platforms.<platform>.apps`, in the same shape."""
 
@@ -42,12 +42,15 @@ GUIDE = re.compile(r"[a-z0-9-]{1,48}\.html\Z")
 TEXT_LIMITS = {"name": 40, "summary": 160, "license": 80, "category": 20}
 NOTES_LINES, NOTES_LINE = 24, 300
 # Each head unit (the platform its files' manifests name) and how its release files are told
-# apart: <name><suffix>.nbtr or .nbt. NBT Evo's are the catalog's `apps`, as every phone and
-# installer reads them; the original NBT's are `platforms["qnx6.5-x86"].apps`, which older ones
-# never read (they would offer an x86 release to an NBT Evo).
+# apart: <name><suffix>.nbtr or .nbt. NBT EVO's are the catalog's `apps`, as every phone and
+# installer reads them; the others' are in `platforms`: the NBT's are `platforms["qnx6.5-x86"].apps`, which older ones
+# never read (they would offer an x86 release to an NBT EVO).
 EVO = "qnx6.5-armv7le"
-PLATFORMS = {EVO: "", "qnx6.5-x86": "-x86"}
-PLATFORM_FIELDS = {"withdrawn", "summary", "beta"}
+PLATFORMS = {EVO: "", "qnx6.5-x86": "-x86", "linux3.12-armv7hf": "-entrynav2"}
+PLATFORM_FIELDS = {"withdrawn", "summary", "beta", "since"}
+# The head units that take NBT EVO's application files, those nbt-runner runs (capability
+# `runner`): their list is made from NBT EVO's, from the version `since` on.
+RUNNER_PLATFORMS = {"linux3.12-armv7hf"}
 
 
 def fail(message):
@@ -100,6 +103,9 @@ def load_allowlist(path):
                         and all(isinstance(v, str) and re.fullmatch(r"[a-zA-Z0-9][a-zA-Z0-9._-]{0,47}", v)
                                 for v in beta.values()) and not tag_version(beta["tag"], app)):
                     fail(f"{app}: expected a separate beta tag and version")
+            if "since" in extra and not (platform in RUNNER_PLATFORMS and app != "manager"
+                                         and isinstance(extra["since"], str) and tag_version(f"v{extra['since']}", app)):
+                fail(f"{app}: platforms.{platform}.since must be a version, for an application on {sorted(RUNNER_PLATFORMS)}")
             listed = extra.get("withdrawn", [])
             if not isinstance(listed, list) or not all(isinstance(v, str) for v in listed):
                 fail(f"{app}: platforms.{platform}.withdrawn must list versions")
@@ -310,8 +316,8 @@ def release_notes(body):
 
 def release_assets(entry, release, platform=EVO):
     """The release's files for the catalog on `platform`: NBT Manager's nbt-manager-<version>.nbtr
-    (NBT Evo) or nbt-manager-<version>-x86.nbtr, an application's one .nbt, named <name>-x86.nbt
-    for the original NBT. Their manifests must name that platform (verify_release)."""
+    (NBT EVO), -x86.nbtr (the NBT) or -entrynav2.nbtr, an application's one .nbt, named
+    <name>-x86.nbt for the NBT. Their manifests must name that platform (verify_release)."""
     manager = entry["id"] == "manager"
     suffix = ".nbtr" if manager else ".nbt"
     assets = [a for a in release.get("assets", []) if a.get("name", "").endswith(suffix) and a.get("state") == "uploaded"]
@@ -370,6 +376,17 @@ def platform_entry(entry, platform):
     and summary."""
     extra = entry["platforms"][platform]
     return {**entry, "beta": extra.get("beta"), "withdrawn": extra.get("withdrawn", []), "summary": extra.get("summary", entry["summary"])}
+
+
+def runner_entry(entry, platform, evo):
+    """The application on a head unit that takes NBT EVO's files: `evo`, NBT EVO's catalog
+    entry, with the releases nbt-runner runs, from `since` on."""
+    extra = entry["platforms"][platform]
+    since = tag_version(f"v{extra.get('since', '0.0.0')}", entry["id"])
+    return {**evo, "summary": extra.get("summary", entry["summary"]),
+            "releases": [r for r in evo["releases"]
+                         if "runner" in (r.get("uses") or []) and r["version"] not in extra.get("withdrawn", [])
+                         and (tag_version(f"v{r['version']}", entry["id"]) or (0, 0, 0)) >= since]}
 
 
 def catalog_entry(entry, keys, token, cached, work, log, icons=None, platform=EVO, found=None):
@@ -472,8 +489,11 @@ def build(apps_path, keys, token, previous=None, log=print, play=None, testfligh
             found = releases(entry["repo"], token, entry["id"])
             cover = Path(apps_path).parent / "site" / (entry.get("cover") or "")
             for platform in (EVO, *entry.get("platforms", {})):
-                listed = entry if platform == EVO else platform_entry(entry, platform)
-                app = catalog_entry(listed, Path(keys), token, cached[platform], work, log, icons, platform, found)
+                if platform in RUNNER_PLATFORMS and entry["id"] != "manager":
+                    app = runner_entry(entry, platform, apps[-1])
+                else:
+                    listed = entry if platform == EVO else platform_entry(entry, platform)
+                    app = catalog_entry(listed, Path(keys), token, cached[platform], work, log, icons, platform, found)
                 if entry.get("cover") and cover.is_file():
                     # The phone shows the capture on the application's page, checked against this.
                     app["coverSha256"] = hashlib.sha256(cover.read_bytes()).hexdigest()

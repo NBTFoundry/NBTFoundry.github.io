@@ -2,10 +2,10 @@
   "meta": {
     "code": "zh",
     "htmlLang": "zh-Hans",
-    "hreflang": "zh",
+    "hreflang": "zh-Hans",
     "ogLocale": "zh_CN",
     "dateLocale": "zh-CN",
-    "name": "中文",
+    "name": "简体中文",
     "pickerLabel": "中文"
   },
   "ui": {
@@ -229,8 +229,8 @@
     "index.control.f5Body": "在应用运行期间，可随时通过手机更改其设置。",
     "index.control.f6Title": "手机上的专属页面",
     "index.control.f6Body": "应用可以在手机端拥有专属界面：例如 Diagnostics 可在手机上列出并清除故障码。",
-    "index.control.f7Title": "七种语言",
-    "index.control.f7Body": "支持英语、法语、德语、意大利语、西班牙语、中文和日语。",
+    "index.control.f7Title": "13 种语言",
+    "index.control.f7Body": "支持简体中文、繁体中文、英语、法语、德语、意大利语、西班牙语、葡萄牙语、波兰语、捷克语、俄语、日语和韩语。",
     "index.control.f8Title": "贴合原车风格",
     "index.control.f8Body": "车机屏幕提供 BMW、MINI 和 Supra 主题，风格取自各品牌自己的 iDrive。应用可按图标或列表展示，顺序自定。",
     "index.themes.bmwAlt": "BMW 主题：蓝色手机应用与车机屏幕并排显示，应用以图标呈现，当前选中项为红色磁贴",

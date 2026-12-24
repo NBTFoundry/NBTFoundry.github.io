@@ -21,7 +21,7 @@ PAGES = (
     "privacy.html",
     "troubleshooting.html",
 )
-LANGUAGES = ("en", "fr", "de", "it", "es", "zh", "ja")
+LANGUAGES = ("en", "fr", "de", "it", "es", "zh", "ja", "cs", "pl", "pt", "ru", "ko", "zh-TW")
 EN_META = {
     "code": "en",
     "htmlLang": "en",
@@ -86,7 +86,7 @@ def _safe_script_json(data):
 
 
 def load_translations(i18n_dir):
-    """Loads i18n/{fr,de,it,es,zh,ja}.json and validates their top-level structure."""
+    """Loads i18n/<code>.json for every language but English and validates their top-level structure."""
     i18n_path = Path(i18n_dir)
     translations = {}
     for code in LANGUAGES:

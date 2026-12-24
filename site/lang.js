@@ -45,8 +45,8 @@
     zh: {
       htmlLang: "zh-Hans",
       name: "中文",
-      title: "要以中文浏览本网站吗？",
-      body: "NBTFoundry 提供中文版本。",
+      title: "用中文浏览本网站？",
+      body: "NBTFoundry 提供中文版。",
       switchLabel: "切换为中文",
       stayLabel: "继续使用英文",
       closeLabel: "关闭",

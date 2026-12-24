@@ -99,6 +99,9 @@
     "mdeck-engine-codes": {
       "summary": "Codici guasto di 12 centraline, cancellabili su 8 di esse ad auto ferma; dopo ogni cancellazione una nuova lettura verifica il risultato."
     },
+    "healthstudio": {
+      "summary": "Lo stato della tua auto a colpo d’occhio: valori in tempo reale, andamenti, viaggi e codici guasto. Sola lettura; codici guasto e dettagli ad auto ferma."
+    },
     "aura": {
       "summary": "Scene animate rilassanti per lo schermo iDrive: barre di spettro, un vero caminetto e una cascata di montagna, scelti da una galleria."
     }

@@ -99,6 +99,9 @@
     "mdeck-engine-codes": {
       "summary": "Codes défaut de 12 calculateurs, effaçables sur 8 d’entre eux à l’arrêt ; chaque effacement est vérifié par une nouvelle lecture."
     },
+    "healthstudio": {
+      "summary": "L’état de votre voiture en un coup d’œil : valeurs en direct, tendances, trajets et codes défaut. Lecture seule ; codes défaut et détails à l’arrêt."
+    },
     "aura": {
       "summary": "Des scènes animées apaisantes pour l’écran iDrive : barres de spectre, un vrai feu de cheminée et une cascade de montagne, choisis dans une galerie."
     }

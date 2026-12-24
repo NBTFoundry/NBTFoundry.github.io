@@ -99,6 +99,9 @@
     "mdeck-engine-codes": {
       "summary": "Fehlercodes von 12 Steuergeräten, bei 8 davon im Stand löschbar; nach jedem Löschen wird zur Kontrolle neu ausgelesen."
     },
+    "healthstudio": {
+      "summary": "Der Zustand Ihres Autos auf einen Blick: Live-Werte, Verläufe, Fahrten und Fehlercodes. Liest nur aus; Fehlercodes und Details nur im Stand."
+    },
     "aura": {
       "summary": "Ruhige animierte Szenen für den iDrive-Bildschirm: Spektrumbalken, ein echtes Kaminfeuer und ein Bergwasserfall, auswählbar in einer Galerie."
     }

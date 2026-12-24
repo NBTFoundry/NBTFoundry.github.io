@@ -194,6 +194,18 @@
    }
   },
   {
+   "id": "healthstudio",
+   "repo": "NBTFoundry/community-apps",
+   "name": "Health Studio",
+   "summary": "Your car's health at a glance: live values, trends, trips and fault codes. Reads only; fault codes and details while parked.",
+   "license": "MPL-2.0 (LVGL MIT, fonts OFL-1.1)",
+   "category": "tool",
+   "iconSource": "release/icon.png",
+   "platforms": {
+    "qnx6.5-x86": {}
+   }
+  },
+  {
    "id": "aura",
    "repo": "NBTFoundry/community-apps",
    "name": "Aura",

@@ -104,6 +104,16 @@
     },
     "aura": {
       "summary": "Cenas animadas relaxantes para o ecrã iDrive: barras de espetro, uma lareira real e uma cascata na montanha, escolhidas numa galeria."
+    },
+    "methanol": {
+      "title": "Misturas de etanol",
+      "summary": "Calcula misturas de etanol: quanta gasolina e quanto E85 juntar para chegar, por exemplo, a E40."
+    },
+    "garagebook": {
+      "summary": "Um caderno de manutenção: registe os trabalhos, defina os seus intervalos, acompanhe as peças montadas e veja o que vem a seguir."
+    },
+    "gripmap": {
+      "summary": "As forças G em direto num círculo, com a sua melhor curva, a travagem mais forte e o melhor arranque. Para circuitos fechados."
     }
   },
   "strings": {

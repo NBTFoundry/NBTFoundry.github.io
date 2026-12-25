@@ -221,6 +221,38 @@
    }
   },
   {
+   "id": "methanol",
+   "repo": "NBTFoundry/community-apps",
+   "name": "MEthanol",
+   "title": "Ethanol blend planner",
+   "summary": "Plans ethanol blends: how much gasoline and flex fuel to add for a target like E40.",
+   "license": "MPL-2.0 AND MIT",
+   "category": "tool",
+   "cover": "screens/methanol.webp",
+   "iconSource": "release/icon.png",
+   "platforms": {
+    "qnx6.5-x86": {}
+   }
+  },
+  {
+   "id": "garagebook",
+   "repo": "NBTFoundry/community-apps",
+   "name": "GarageBook",
+   "summary": "A service notebook: log jobs, set your own intervals, track fitted parts and see what is due next.",
+   "license": "MPL-2.0",
+   "category": "tool",
+   "iconSource": "release/icon.png"
+  },
+  {
+   "id": "gripmap",
+   "repo": "NBTFoundry/community-apps",
+   "name": "Grip Map",
+   "summary": "A live g-force circle with your best corner, hardest braking and best launch. For closed courses.",
+   "license": "MPL-2.0 AND MIT AND OFL-1.1",
+   "category": "tool",
+   "iconSource": "release/icon.png"
+  },
+  {
    "id": "doom",
    "platforms": {
     "qnx6.5-x86": {

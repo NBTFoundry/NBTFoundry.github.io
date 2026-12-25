@@ -104,6 +104,16 @@
     },
     "aura": {
       "summary": "Escenas animadas y tranquilas para la pantalla iDrive: barras de espectro, una chimenea real y una cascada de montaña, elegidas en una galería."
+    },
+    "methanol": {
+      "title": "Mezclas de etanol",
+      "summary": "Calcula tus mezclas de etanol: cuánta gasolina y cuánto E85 echar para llegar, por ejemplo, a E40."
+    },
+    "garagebook": {
+      "summary": "Un cuaderno de mantenimiento: apunta los trabajos, fija tus propios intervalos, controla las piezas montadas y mira qué toca después."
+    },
+    "gripmap": {
+      "summary": "Las fuerzas G en vivo en un círculo, con tu mejor curva, tu frenada más fuerte y tu mejor salida. Para circuitos cerrados."
     }
   },
   "strings": {

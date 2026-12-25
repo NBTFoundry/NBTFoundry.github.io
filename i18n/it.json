@@ -104,6 +104,16 @@
     },
     "aura": {
       "summary": "Scene animate rilassanti per lo schermo iDrive: barre di spettro, un vero caminetto e una cascata di montagna, scelti da una galleria."
+    },
+    "methanol": {
+      "title": "Miscele di etanolo",
+      "summary": "Calcola le miscele di etanolo: quanta benzina e quanto E85 aggiungere per arrivare, per esempio, a E40."
+    },
+    "garagebook": {
+      "summary": "Un quaderno della manutenzione: annota i lavori, scegli i tuoi intervalli, segui i pezzi montati e guarda la prossima scadenza."
+    },
+    "gripmap": {
+      "summary": "Le forze G dal vivo in un cerchio, con la curva migliore, la frenata più forte e la partenza migliore. Per circuiti chiusi."
     }
   },
   "strings": {

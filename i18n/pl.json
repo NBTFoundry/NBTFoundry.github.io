@@ -104,6 +104,16 @@
     },
     "aura": {
       "summary": "Spokojne animowane sceny na ekran iDrive: słupki widma dźwięku, prawdziwy kominek i górski wodospad, do wyboru w galerii."
+    },
+    "methanol": {
+      "title": "Mieszanki etanolu",
+      "summary": "Oblicza mieszanki etanolu: ile benzyny i ile E85 dolać, żeby uzyskać na przykład E40."
+    },
+    "garagebook": {
+      "summary": "Zeszyt serwisowy: zapisuj naprawy, ustalaj własne terminy, śledź zamontowane części i sprawdzaj, co czeka cię następne."
+    },
+    "gripmap": {
+      "summary": "Przeciążenia na żywo w okręgu, a do tego najlepszy zakręt, najmocniejsze hamowanie i najlepszy start. Na zamknięte tory."
     }
   },
   "strings": {

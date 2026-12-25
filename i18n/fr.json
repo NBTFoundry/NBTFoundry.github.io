@@ -104,6 +104,16 @@
     },
     "aura": {
       "summary": "Des scènes animées apaisantes pour l’écran iDrive : barres de spectre, un vrai feu de cheminée et une cascade de montagne, choisis dans une galerie."
+    },
+    "methanol": {
+      "title": "Mélanges d’éthanol",
+      "summary": "Calcule vos mélanges d’éthanol : combien d’essence et d’E85 ajouter pour viser par exemple E40."
+    },
+    "garagebook": {
+      "summary": "Un carnet d’entretien : notez les travaux, fixez vos intervalles, suivez les pièces montées et voyez la prochaine échéance."
+    },
+    "gripmap": {
+      "summary": "Les forces G en direct dans un cercle, avec votre meilleur virage, votre plus gros freinage et votre meilleur départ. Pour circuit fermé."
     }
   },
   "strings": {

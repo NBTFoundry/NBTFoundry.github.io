@@ -104,6 +104,16 @@
     },
     "aura": {
       "summary": "Ruhige animierte Szenen für den iDrive-Bildschirm: Spektrumbalken, ein echtes Kaminfeuer und ein Bergwasserfall, auswählbar in einer Galerie."
+    },
+    "methanol": {
+      "title": "Ethanol-Mischplaner",
+      "summary": "Plant Ethanolmischungen: wie viel Benzin und E85 für ein Ziel wie E40 in den Tank muss."
+    },
+    "garagebook": {
+      "summary": "Ein Serviceheft fürs Auto: Arbeiten eintragen, eigene Intervalle festlegen, verbaute Teile verfolgen und sehen, was als Nächstes ansteht."
+    },
+    "gripmap": {
+      "summary": "G-Kräfte live im Kreis, dazu die beste Kurve, die stärkste Bremsung und der beste Start. Für abgesperrte Strecken."
     }
   },
   "strings": {

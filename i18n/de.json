@@ -102,6 +102,9 @@
     "healthstudio": {
       "summary": "Der Zustand Ihres Autos auf einen Blick: Live-Werte, Verläufe, Fahrten und Fehlercodes. Liest nur aus; Fehlercodes und Details nur im Stand."
     },
+    "bimmer-diesel": {
+      "summary": "Anzeigen für B47- und B57-Motoren mit rein lesendem Zugriff. Kraftstoffverbrauch, Fahrten, DPF, Injektoren, Turbo, Getriebe und Batterie auf Englisch oder Rumänisch."
+    },
     "aura": {
       "summary": "Ruhige animierte Szenen für den iDrive-Bildschirm: Spektrumbalken, ein echtes Kaminfeuer und ein Bergwasserfall, auswählbar in einer Galerie."
     },

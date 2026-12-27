@@ -102,6 +102,9 @@
     "healthstudio": {
       "summary": "Zdraví vašeho auta na první pohled: živé hodnoty, vývoj, jízdy a chybové kódy. Jen čte; chybové kódy a podrobnosti jen při stání."
     },
+    "bimmer-diesel": {
+      "summary": "Přehledy pro motory B47 a B57 pouze ke čtení. Spotřeba paliva, jízdy, DPF, vstřikovače, turbo, převodovka a baterie v angličtině nebo rumunštině."
+    },
     "aura": {
       "summary": "Klidné animované scény pro obrazovku iDrive: pruhy spektra, opravdový krb a horský vodopád, na výběr v galerii."
     },

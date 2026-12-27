@@ -102,6 +102,9 @@
     "healthstudio": {
       "summary": "O estado do seu carro num relance: valores em tempo real, tendências, viagens e códigos de avaria. Só leitura; códigos de avaria e detalhes com o carro parado."
     },
+    "bimmer-diesel": {
+      "summary": "Painéis de leitura para motores B47 e B57. Consulte o consumo de combustível, as viagens e os dados do DPF, dos injetores, do turbo, da caixa de velocidades e da bateria, em inglês ou romeno."
+    },
     "aura": {
       "summary": "Cenas animadas relaxantes para o ecrã iDrive: barras de espetro, uma lareira real e uma cascata na montanha, escolhidas numa galeria."
     },

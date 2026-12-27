@@ -102,6 +102,9 @@
     "healthstudio": {
       "summary": "Stan samochodu w skrócie: wartości na żywo, trendy, przejazdy i kody usterek. Tylko odczyt; kody usterek i szczegóły na postoju."
     },
+    "bimmer-diesel": {
+      "summary": "Panele tylko do odczytu dla silników B47 i B57. Zużycie paliwa, przejazdy oraz dane DPF, wtryskiwaczy, turbosprężarki, skrzyni biegów i akumulatora po angielsku lub rumuńsku."
+    },
     "aura": {
       "summary": "Spokojne animowane sceny na ekran iDrive: słupki widma dźwięku, prawdziwy kominek i górski wodospad, do wyboru w galerii."
     },

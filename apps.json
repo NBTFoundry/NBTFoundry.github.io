@@ -253,6 +253,15 @@
    "iconSource": "release/icon.png"
   },
   {
+   "id": "bimmer-diesel",
+   "repo": "NBTFoundry/community-apps",
+   "name": "Bimmer Diesel by CRVGARAGE",
+   "summary": "Read-only dashboards for B47 and B57 engines. See fuel use, trips, DPF, injectors, turbo, gearbox and battery readings in English or Romanian.",
+   "license": "MPL-2.0 (fonts OFL-1.1)",
+   "category": "tool",
+   "iconSource": "release/icon.png"
+  },
+  {
    "id": "doom",
    "platforms": {
     "qnx6.5-x86": {

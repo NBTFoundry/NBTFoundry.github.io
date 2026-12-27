@@ -102,6 +102,9 @@
     "healthstudio": {
       "summary": "L’état de votre voiture en un coup d’œil : valeurs en direct, tendances, trajets et codes défaut. Lecture seule ; codes défaut et détails à l’arrêt."
     },
+    "bimmer-diesel": {
+      "summary": "Tableaux de bord en lecture seule pour les moteurs B47 et B57. Consommation, trajets, FAP, injecteurs, turbo, boîte de vitesses et batterie, en anglais ou en roumain."
+    },
     "aura": {
       "summary": "Des scènes animées apaisantes pour l’écran iDrive : barres de spectre, un vrai feu de cheminée et une cascade de montagne, choisis dans une galerie."
     },

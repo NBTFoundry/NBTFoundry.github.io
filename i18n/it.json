@@ -102,6 +102,9 @@
     "healthstudio": {
       "summary": "Lo stato della tua auto a colpo d’occhio: valori in tempo reale, andamenti, viaggi e codici guasto. Sola lettura; codici guasto e dettagli ad auto ferma."
     },
+    "bimmer-diesel": {
+      "summary": "Cruscotti in sola lettura per motori B47 e B57. Consulta consumi, viaggi, DPF, iniettori, turbo, cambio e batteria in inglese o rumeno."
+    },
     "aura": {
       "summary": "Scene animate rilassanti per lo schermo iDrive: barre di spettro, un vero caminetto e una cascata di montagna, scelti da una galleria."
     },

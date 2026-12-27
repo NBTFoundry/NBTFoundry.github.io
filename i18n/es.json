@@ -102,6 +102,9 @@
     "healthstudio": {
       "summary": "El estado de tu coche de un vistazo: valores en directo, tendencias, viajes y códigos de avería. Solo lectura; códigos de avería y detalles con el coche parado."
     },
+    "bimmer-diesel": {
+      "summary": "Paneles de solo lectura para motores B47 y B57. Consulta el consumo, los trayectos, el DPF, los inyectores, el turbo, la caja de cambios y la batería en inglés o rumano."
+    },
     "aura": {
       "summary": "Escenas animadas y tranquilas para la pantalla iDrive: barras de espectro, una chimenea real y una cascada de montaña, elegidas en una galería."
     },

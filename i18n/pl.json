@@ -344,7 +344,7 @@
     "install.step1.title": "1. Połącz",
     "install.step1.li1": "Zaparkuj, wyłącz silnik, włącz zapłon. Poczekaj, aż iDrive całkowicie się uruchomi.",
     "install.step1.li2": "Podłącz kabel ENET do gniazda OBD pod deską rozdzielczą i do komputera.",
-    "install.step1.li3": "Pobierz <a href=\"https://github.com/NBTFoundry/installer/releases\">instalator na komputer</a> i kliknij <b>Connect</b>. Instalator pobierze najnowszy NBT Manager (odznacz <b>Beta releases</b>, jeśli chcesz tylko stabilne wersje) i sam znajdzie jednostkę główną na kablu.",
+    "install.step1.li3": "Pobierz <a href=\"https://github.com/NBTFoundry/installer/releases\">instalator na komputer</a> i kliknij <b>Connect</b>. Instalator pobierze najnowszy stabilny NBT Manager (zaznacz <b>Beta releases</b>, jeśli chcesz wersje beta) i sam znajdzie jednostkę główną na kablu.",
     "install.step1.phone": "<b>Albo z telefonu</b> z Androidem lub iPhone’a: w aplikacji NBT Manager wybierz <b>Samochód</b> › <b>Uruchom instalator</b> i użyj adaptera Wi-Fi ENET lub kabla z adapterem USB Ethernet. Nie wyłączaj danych mobilnych; dalsze kroki są takie same.",
     "install.step2.title": "2. Włącz SSH, jeśli trzeba",
     "install.step2.body": "Większość jednostek głównych fabrycznie nie przyjmuje połączeń SSH. Gdy połączenie zostanie odrzucone, instalator zaproponuje włączenie SSH: znajdzie gateway samochodu i przekaże do niego polecenia diagnostyczne usługi aktywacyjnej. Potrzebne są do tego internet w komputerze i Twoja zgoda; potem instalator połączy się ponownie. SSH jest potrzebne tylko do tej pierwszej instalacji: później wszystko robisz z telefonu. W NBT włączanie może jeszcze nie działać: jednostka, która już przyjmuje SSH, połączy się od razu.",

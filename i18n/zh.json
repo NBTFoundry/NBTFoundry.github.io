@@ -344,7 +344,7 @@
     "install.step1.title": "1. 连接车辆",
     "install.step1.li1": "停好车，熄火后打开点火开关。等待 iDrive 完全启动。",
     "install.step1.li2": "将 ENET 线分别接入仪表台下方的 OBD 接口与电脑网口。",
-    "install.step1.li3": "下载并打开<a href=\"https://github.com/NBTFoundry/installer/releases\">桌面安装程序</a>，点击 <b>Connect</b>。它会自动下载最新的 NBT Manager（若仅需稳定版请取消勾选 <b>Beta releases</b>），并通过 ENET 线自动找到主机。",
+    "install.step1.li3": "下载并打开<a href=\"https://github.com/NBTFoundry/installer/releases\">桌面安装程序</a>，点击 <b>Connect</b>。它会自动下载最新的 NBT Manager 稳定版（如需测试版，请勾选 <b>Beta releases</b>），并通过 ENET 线自动找到主机。",
     "install.step1.phone": "<b>也可以用手机安装</b>（Android 或 iPhone）：在 NBT Manager 应用中进入<b>车辆</b> › <b>启动安装向导</b>，搭配 Wi-Fi ENET 适配器或将 ENET 线接在 USB 以太网适配器上。请保持移动数据开启；后续步骤相同。",
     "install.step2.title": "2. 如有提示，启用 SSH",
     "install.step2.body": "大多数主机出厂默认拒绝 SSH 连接。遇到连接被拒时，安装程序会主动提示协助启用：它会识别车辆网关并将激活服务的诊断指令转发给主机。此步骤需要电脑联网并经你同意，完成后会自动重新连接。SSH 仅用于这首次安装，此后所有操作全由手机完成。在 NBT 上此功能可能暂时无效：已接受 SSH 的主机会直接连接。",

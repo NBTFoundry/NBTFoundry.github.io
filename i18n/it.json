@@ -344,7 +344,7 @@
     "install.step1.title": "1. Collegati",
     "install.step1.li1": "Auto parcheggiata, motore spento, quadro acceso. Attendi che iDrive finisca di avviarsi.",
     "install.step1.li2": "Collega il cavo ENET alla presa OBD sotto il cruscotto e al computer.",
-    "install.step1.li3": "Scarica l’<a href=\"https://github.com/NBTFoundry/installer/releases\">installer per computer</a> e premi <b>Connect</b>. Scarica l’ultimo NBT Manager (togli la spunta a <b>Beta releases</b> per avere solo le versioni stabili) e trova automaticamente l’unità multimediale sul cavo.",
+    "install.step1.li3": "Scarica l’<a href=\"https://github.com/NBTFoundry/installer/releases\">installer per computer</a> e premi <b>Connect</b>. Scarica l’ultimo NBT Manager stabile (spunta <b>Beta releases</b> per avere le beta) e trova automaticamente l’unità multimediale sul cavo.",
     "install.step1.phone": "<b>Oppure dal telefono</b>, Android o iPhone: nell’app NBT Manager, <b>Auto</b> › <b>Avvia l’installer</b>, con un adattatore ENET Wi-Fi o il cavo con un adattatore USB-Ethernet. Tieni attivi i dati mobili; i passaggi seguenti sono gli stessi.",
     "install.step2.title": "2. Attiva SSH, se richiesto",
     "install.step2.body": "La maggior parte delle unità multimediali non accetta SSH di serie. Quando la connessione viene rifiutata, l’installer propone di attivarlo: individua il gateway dell’auto e gli inoltra i comandi diagnostici di un servizio di attivazione. Questo richiede la connessione Internet del computer e il tuo consenso; poi si riconnette. SSH serve solo per questa prima installazione: in seguito fa tutto il telefono. Sull’NBT questa proposta potrebbe non funzionare ancora: un’unità multimediale che accetta già SSH si collega direttamente.",

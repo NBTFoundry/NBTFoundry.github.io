@@ -344,7 +344,7 @@
     "install.step1.title": "1. Připojení",
     "install.step1.li1": "Zaparkujte, vypněte motor a zapněte zapalování. Počkejte, až iDrive úplně naběhne.",
     "install.step1.li2": "Kabel ENET zapojte do zásuvky OBD pod palubní deskou a do počítače.",
-    "install.step1.li3": "Stáhněte si <a href=\"https://github.com/NBTFoundry/installer/releases\">instalátor pro počítač</a> a klikněte na <b>Connect</b>. Stáhne nejnovější NBT Manager (chcete-li jen stabilní verze, zrušte zaškrtnutí <b>Beta releases</b>) a hlavní jednotku na kabelu najde sám.",
+    "install.step1.li3": "Stáhněte si <a href=\"https://github.com/NBTFoundry/installer/releases\">instalátor pro počítač</a> a klikněte na <b>Connect</b>. Stáhne nejnovější stabilní NBT Manager (chcete-li betaverze, zaškrtněte <b>Beta releases</b>) a hlavní jednotku na kabelu najde sám.",
     "install.step1.phone": "<b>Nebo z telefonu</b> s Androidem či z iPhonu: v aplikaci NBT Manager zvolte <b>Auto</b> › <b>Spustit instalátor</b>, s Wi-Fi adaptérem ENET nebo s kabelem zapojeným do adaptéru USB na Ethernet. Mobilní data nechte zapnutá; další kroky jsou stejné.",
     "install.step2.title": "2. Zapnutí SSH, pokud je potřeba",
     "install.step2.body": "Většina hlavních jednotek z výroby SSH nepřijímá. Když jednotka spojení odmítne, instalátor nabídne jeho zapnutí: najde bránu auta a předá jí diagnostické příkazy z aktivační služby. Potřebuje k tomu internet v počítači a váš souhlas, potom se připojí znovu. SSH slouží jen k této první instalaci, pak už jde vše z telefonu. Na NBT zapnutí zatím nemusí fungovat; jednotka, která SSH už přijímá, se připojí rovnou.",

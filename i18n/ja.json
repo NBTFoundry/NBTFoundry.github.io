@@ -344,7 +344,7 @@
     "install.step1.title": "1. 接続する",
     "install.step1.li1": "停車してエンジンを止め、イグニッションをオンにして、iDrive の起動が終わるまで待ちます。",
     "install.step1.li2": "ENET ケーブルをダッシュボード下の OBD ポートとパソコンに接続します。",
-    "install.step1.li3": "<a href=\"https://github.com/NBTFoundry/installer/releases\">パソコン用インストーラー</a>をダウンロードし、<b>Connect</b> を押します。最新の NBT Manager を自動ダウンロードし（安定版のみ使う場合は <b>Beta releases</b> のチェックを外してください）、ケーブル上のヘッドユニットを自動で検出します。",
+    "install.step1.li3": "<a href=\"https://github.com/NBTFoundry/installer/releases\">パソコン用インストーラー</a>をダウンロードし、<b>Connect</b> を押します。最新の安定版 NBT Manager を自動ダウンロードし（ベータ版を使う場合は <b>Beta releases</b> にチェックを入れてください）、ケーブル上のヘッドユニットを自動で検出します。",
     "install.step1.phone": "<b>スマートフォンからも導入できます</b>（Android または iPhone）：NBT Manager アプリで<b>車両</b> › <b>インストーラーを開始</b>を選び、Wi-Fi ENET アダプター、または USB イーサネットアダプターにつないだケーブルを使います。モバイルデータはオンのままにしてください。以降の手順は同じです。",
     "install.step2.title": "2. 求められたら SSH を有効にする",
     "install.step2.body": "ほとんどのヘッドユニットは、出荷時の状態では SSH 接続を受け付けません。接続が拒否されると、インストーラーが SSH を有効にするか尋ねます。有効にする場合は、車両のゲートウェイを見つけ、有効化サービスからの診断コマンドを中継します。これにはパソコンのインターネット接続とあなたの同意が必要です。完了すると、もう一度接続します。SSH が必要なのはこの初回インストールだけで、その後はすべてスマートフォンで行えます。NBT では、この有効化がまだ機能しないことがあります。すでに SSH を受け付けるヘッドユニットには、そのまま接続します。",

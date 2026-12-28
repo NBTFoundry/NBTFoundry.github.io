@@ -117,6 +117,10 @@
     },
     "gripmap": {
       "summary": "Przeciążenia na żywo w okręgu, a do tego najlepszy zakręt, najmocniejsze hamowanie i najlepszy start. Na zamknięte tory."
+    },
+    "codriver": {
+      "title": "Rajdowy pilot",
+      "summary": "Na tle muzyki żartuje z Twojej jazdy, odzywa się przy zimnym oleju i małej ilości paliwa i ocenia płynność każdej trasy. Po angielsku."
     }
   },
   "strings": {

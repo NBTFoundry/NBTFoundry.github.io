@@ -117,6 +117,10 @@
     },
     "gripmap": {
       "summary": "As forças G em direto num círculo, com a sua melhor curva, a travagem mais forte e o melhor arranque. Para circuitos fechados."
+    },
+    "codriver": {
+      "title": "Copiloto de ralis",
+      "summary": "Brinca com a sua condução por cima da música, avisa do óleo frio e do pouco combustível e pontua a suavidade de cada viagem. Em inglês."
     }
   },
   "strings": {

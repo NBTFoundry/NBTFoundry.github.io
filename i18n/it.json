@@ -117,6 +117,10 @@
     },
     "gripmap": {
       "summary": "Le forze G dal vivo in un cerchio, con la curva migliore, la frenata più forte e la partenza migliore. Per circuiti chiusi."
+    },
+    "codriver": {
+      "title": "Navigatore da rally",
+      "summary": "Scherza sulla tua guida sopra la musica, segnala olio freddo e poco carburante e dà un voto alla fluidità di ogni viaggio. In inglese."
     }
   },
   "strings": {

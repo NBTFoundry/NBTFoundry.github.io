@@ -117,6 +117,10 @@
     },
     "gripmap": {
       "summary": "Las fuerzas G en vivo en un círculo, con tu mejor curva, tu frenada más fuerte y tu mejor salida. Para circuitos cerrados."
+    },
+    "codriver": {
+      "title": "Copiloto de rally",
+      "summary": "Bromea sobre tu conducción por encima de la música, avisa del aceite frío y del depósito bajo y puntúa la suavidad de cada viaje. En inglés."
     }
   },
   "strings": {

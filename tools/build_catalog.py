@@ -6,7 +6,8 @@ signed files the phone app downloads. Every file is downloaded once and
 verified (tools/nbt_files.py); a file the previous catalog already verified
 (same asset, same update time) is taken from it. NBT EVO's files are `apps`;
 another head unit's, for the applications apps.json lists for it, are
-`platforms.<platform>.apps`, in the same shape."""
+`platforms.<platform>.apps`, in the same shape. The releases a phone offers also list their
+patches (`deltas`), each downloaded and verified once like the files."""
 
 import argparse
 import calendar
@@ -34,6 +35,9 @@ API = "https://api.github.com"
 DOWNLOAD_MAX = 200 * 1024 * 1024
 KEEP = 6
 ATTEMPTS = KEEP + 4
+DELTAS = 40  # patches listed per release; the manager's release tool makes 31 at most
+# The phone app refuses a catalog over 1 MiB: patches, which only save a transfer, make room.
+CATALOG_MAX = 1000 * 1000
 TAG = re.compile(r"v(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\.(0|[1-9][0-9]{0,2})\Z")
 REPO = re.compile(r"[A-Za-z0-9-]{1,39}/[A-Za-z0-9._-]{1,100}\Z")
 ICON = re.compile(r"icons/[a-z0-9_-]{1,48}\.(png|svg|webp)\Z")
@@ -371,6 +375,80 @@ def verify_release(entry, release, keys, cached, work, platform=EVO):
     return record
 
 
+def delta_assets(item, release):
+    """The patches published for a release's file `item`: (the version each is made from, asset),
+    None for the whole release compressed. Named <file>-from-<version>.nbtd and <file>-whole.nbtd."""
+    stem = item["name"].rpartition(".")[0]
+    found = []
+    for asset in release.get("assets", []):
+        name = asset.get("name", "")
+        if asset.get("state") != "uploaded" or not name.startswith(stem + "-") or not name.endswith(".nbtd"):
+            continue
+        kind = name[len(stem) + 1:-len(".nbtd")]
+        if kind == "whole":
+            found.append((None, asset))
+        elif kind.startswith("from-") and TAG.fullmatch("v" + kind[5:]):
+            found.append((kind[5:], asset))
+    # The newest versions first: the ones most cars have.
+    return sorted(found, key=lambda d: tag_version("v" + d[0], None) if d[0] else (1000,), reverse=True)[:DELTAS]
+
+
+def list_deltas(entry, release, record, keys, known, work, log):
+    """Puts on `record` its patches: `from` (absent: any version), size and SHA-256. The address is
+    the full file's, with the name delta_assets reads: the list stays small. `known`: the patches
+    the previous catalog lists for the same file; one whose bytes GitHub says are the same is kept."""
+    manager = entry["id"] == "manager"
+    deltas = []
+    for item in record["files"][:1]:
+        for base, asset in delta_assets(item, release):
+            listed = known.get(base)
+            if listed and listed["size"] == asset["size"] and asset.get("digest") == "sha256:" + listed["sha256"]:
+                deltas.append(listed)
+                continue
+            target = Path(work, f"{asset['id']}.nbtd")
+            try:
+                digest = download(asset, target)
+                whole = nbt_files.read_patch(target, keys / ("manager-public.pem" if manager else "apps-public.pem"),
+                                             entry["id"], item["version"])
+                if whole != (base is None):
+                    raise nbt_files.Invalid("made from another version than its name says")
+            except (nbt_files.Invalid, OSError) as error:
+                log(f"::warning::{entry['repo']} {asset['name']}: left out ({error})")
+                continue
+            finally:
+                target.unlink(missing_ok=True)
+            deltas.append({**({"from": base} if base else {}), "size": asset["size"], "sha256": digest})
+    if deltas:
+        record["deltas"] = deltas
+
+
+def previous_deltas(catalog, platform=EVO):
+    """The full file's asset id -> its patches by the version they are made from, as published."""
+    known = {}
+    if catalog and catalog.get("schema") == SCHEMA:
+        section = catalog if platform == EVO else (catalog.get("platforms") or {}).get(platform)
+        for app in section.get("apps", []) if isinstance(section, dict) else []:
+            for release in app.get("releases", []):
+                for item in release.get("files", []):
+                    known[item.get("asset")] = {d.get("from"): d for d in release.get("deltas", [])}
+    return known
+
+
+def make_room(catalog, log):
+    """Leaves patches out, the oldest versions' first, while the published file is over CATALOG_MAX."""
+    records = [r for section in (catalog, *catalog["platforms"].values()) for a in section["apps"] for r in a["releases"]]
+    keep = DELTAS
+    while len(json.dumps(catalog, separators=(",", ":"))) > CATALOG_MAX and keep:
+        keep = keep // 2
+        log(f"::warning::catalog over {CATALOG_MAX} bytes: at most {keep} patches per release")
+        for record in records:
+            if "deltas" in record:
+                # The whole release, listed first, serves every version.
+                record["deltas"] = record["deltas"][:keep]
+                if not keep:
+                    del record["deltas"]
+
+
 def platform_entry(entry, platform):
     """apps.json's entry as listed for another head unit: that platform's withdrawn versions
     and summary."""
@@ -389,14 +467,15 @@ def runner_entry(entry, platform, evo):
                          and (tag_version(f"v{r['version']}", entry["id"]) or (0, 0, 0)) >= since]}
 
 
-def catalog_entry(entry, keys, token, cached, work, log, icons=None, platform=EVO, found=None):
+def catalog_entry(entry, keys, token, cached, work, log, icons=None, platform=EVO, found=None,
+                  patches=None):
     """The application's newest verified releases for `platform`, newest first, at most KEEP:
     the stable ones, and the pre-releases newer than the newest stable one (the phone can go
     back to any). The newest stable release stays however many pre-releases came after it:
     betas are the phone's opt-in, and a phone without them installs that one. `found`: the
     repository's releases, when already read. A release without a file for `platform` is
-    passed over without counting as an attempt."""
-    chosen = []
+    passed over without counting as an attempt. `patches`: previous_deltas."""
+    chosen, origins = [], {}
     attempts = 0
     # A community application's source repository, per release record: its owner is the developer.
     community, sources = entry["repo"] == catalog_icons.COMMUNITY, {}
@@ -449,12 +528,20 @@ def catalog_entry(entry, keys, token, cached, work, log, icons=None, platform=EV
             except (OSError, ValueError) as error:
                 log(f"::warning::{entry['repo']} {release['tag_name']}: icon unavailable ({error})")
             chosen.append(record)
+            origins[id(record)] = release
     if beta:
         chosen.sort(key=lambda r: int(r["sequence"]), reverse=True)
     while len(chosen) > KEEP:
         del chosen[max(i for i, r in enumerate(chosen) if r["prerelease"])]
     stable = [int(r["sequence"]) for r in chosen if not r["prerelease"]]
     chosen = [r for r in chosen if not r["prerelease"] or not stable or int(r["sequence"]) > max(stable)]
+    # The releases a phone offers as an update, the newest and the newest stable one, have their patches.
+    offered = {id(r) for r in (*chosen[:1], *[r for r in chosen if not r["prerelease"]][:1])}
+    for record in chosen:
+        record.pop("deltas", None)
+        if id(record) in offered:
+            known = (patches or {}).get(record["files"][0]["asset"], {})
+            list_deltas(entry, origins[id(record)], record, keys, known, work, log)
     out = {k: entry[k] for k in ("id", "name", "summary", "repo", "license", "category")}
     # Who makes a community application: the newest listed release's source repository (the
     # phone shows its owner as the developer, and its issues as where problems go).
@@ -476,6 +563,7 @@ def catalog_entry(entry, keys, token, cached, work, log, icons=None, platform=EV
 
 def build(apps_path, keys, token, previous=None, log=print, play=None, testflight=None, icons=None):
     cached = {platform: previous_files(previous, platform) for platform in PLATFORMS}
+    patches = {platform: previous_deltas(previous, platform) for platform in PLATFORMS}
     others = {platform: [] for platform in PLATFORMS if platform != EVO}
     crash_intake = load_crash_intake(apps_path)
     phone, phone_next = choose_phone(load_phone(apps_path), previous, play, time.time())
@@ -493,7 +581,8 @@ def build(apps_path, keys, token, previous=None, log=print, play=None, testfligh
                     app = runner_entry(entry, platform, apps[-1])
                 else:
                     listed = entry if platform == EVO else platform_entry(entry, platform)
-                    app = catalog_entry(listed, Path(keys), token, cached[platform], work, log, icons, platform, found)
+                    app = catalog_entry(listed, Path(keys), token, cached[platform], work, log, icons, platform, found,
+                                        patches[platform])
                 if entry.get("cover") and cover.is_file():
                     # The phone shows the capture on the application's page, checked against this.
                     app["coverSha256"] = hashlib.sha256(cover.read_bytes()).hexdigest()
@@ -512,6 +601,7 @@ def build(apps_path, keys, token, previous=None, log=print, play=None, testfligh
         out["phoneNext"] = phone_next
     if ios is not None:
         out["ios"] = ios
+    make_room(out, log)
     return out
 
 

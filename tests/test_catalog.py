@@ -69,6 +69,17 @@ def release(key, version="0.3.1", sequence=3001, compressed=False, platform="qnx
     return header + manifest.encode() + sign(key, header + manifest.encode()) + b"".join(stored)
 
 
+def patch(key, app="doom", version="1.0.2", base=b"installed", assets="none", stored=b"segments", extra=""):
+    """NBTDLT1; `base` None: the whole release compressed. Only its signed lines and digest are checked here."""
+    base_size, base = (0, b"") if base is None else (len(base), base)
+    manifest = (f"app={app}\nversion={version}\nbase_size={base_size}\nbase_sha256={hashlib.sha256(base).hexdigest()}\n"
+                f"size=64\nsha256={'0' * 64}\nhead_size=0\nsegments_size={len(stored)}\nassets={assets}\n"
+                + (f"assets_tree={'1' * 64}\n" if assets == "kept" else "")
+                + f"stored_size={len(stored)}\nstored_sha256={hashlib.sha256(stored).hexdigest()}\n{extra}").encode()
+    header = struct.pack(">8sII", b"NBTDLT1\n", len(manifest), 384)
+    return header + manifest + sign(key, header + manifest) + stored
+
+
 class Keys:
     folder = None
 
@@ -158,6 +169,23 @@ class VerifierTest(unittest.TestCase):
         with self.assertRaises(nbt_files.Invalid):
             nbt_files.read_release(self.write(release(self.keys.manager, compressed=True)[:-1] + b"X"), manager)
 
+    def test_patch(self):
+        apps, manager = Path(self.keys.folder, "apps-public.pem"), Path(self.keys.folder, "manager-public.pem")
+        good = patch(self.keys.apps)
+        self.assertFalse(nbt_files.read_patch(self.write(good), apps, "doom", "1.0.2"))
+        self.assertFalse(nbt_files.read_patch(self.write(patch(self.keys.apps, assets="kept")), apps, "doom", "1.0.2"))
+        whole = patch(self.keys.manager, app="manager", version="0.3.1", base=None)
+        self.assertTrue(nbt_files.read_patch(self.write(whole), manager, "manager", "0.3.1"))
+        for data, reason in ((good[:-1] + b"X", "payload digest"), (good + b"X", "manifest"), (good[:20], "truncated"),
+                             (patch(self.keys.other), "bad signature"), (package(self.keys.apps), "header"),
+                             (patch(self.keys.apps, assets="some"), "manifest"),
+                             (patch(self.keys.apps, extra="more=1\n"), "manifest"),
+                             (patch(self.keys.apps, base=None), "manifest"),  # whole: NBT Manager's only
+                             (patch(self.keys.apps, version="1.0.3"), "gives doom 1.0.3, not doom 1.0.2")):
+            with self.assertRaises(nbt_files.Invalid) as caught:
+                nbt_files.read_patch(self.write(data), apps, "doom", "1.0.2")
+            self.assertEqual(str(caught.exception), reason)
+
 
 class FakeGitHub:
     """GitHub releases whose assets are files signed here; counts downloads."""
@@ -173,6 +201,7 @@ class FakeGitHub:
             path = Path(self.folder, f"asset{self.next_id}")
             path.write_bytes(asset_data)
             assets.append({"id": self.next_id, "name": asset_name, "state": "uploaded", "size": len(asset_data),
+                           "digest": "sha256:" + hashlib.sha256(asset_data).hexdigest(),
                            "updated_at": "2026-11-01T00:00:00Z",
                            "browser_download_url": f"https://example/{self.next_id}", "path": path})
         self.by_repo.setdefault(repo, []).append({"tag_name": tag, "prerelease": prerelease, "draft": False,
@@ -412,6 +441,72 @@ class CatalogTest(unittest.TestCase):
 
     def files(self, app):
         return [[(f["name"], f["version"]) for f in r["files"]] for r in app["releases"]]
+
+    def test_patches_of_the_releases_a_phone_offers(self):
+        """The newest release's and the newest stable one's, newest version first, each downloaded once."""
+        def release_with(tag, sequence, prerelease, bases):
+            version = tag[1:]
+            self.github.add("NBTFoundry/nf-doom", tag, package(self.keys.apps, version=version, sequence=sequence),
+                            prerelease, name=f"doom-{version}.nbt",
+                            more=[(f"doom-{version}-from-{base}.nbtd", patch(self.keys.apps, version=version, base=base.encode()))
+                                  for base in bases])
+        release_with("v1.0.1", 1000001, False, ["1.0.0"])
+        release_with("v1.0.2", 1000002, False, ["1.0.1", "0.9.0", "0.10.0"])
+        release_with("v1.0.3", 1000003, True, ["1.0.2"])
+        release_with("v1.0.4", 1000004, True, ["1.0.3", "1.0.2"])
+        catalog = self.build()
+        listed = {r["version"]: r.get("deltas") for r in catalog["apps"][0]["releases"]}
+        self.assertEqual({v: d and [x["from"] for x in d] for v, d in listed.items()},
+                         {"1.0.4": ["1.0.3", "1.0.2"], "1.0.3": None, "1.0.2": ["1.0.1", "0.10.0", "0.9.0"], "1.0.1": None})
+        data = patch(self.keys.apps, version="1.0.4", base=b"1.0.3")
+        self.assertEqual(listed["1.0.4"][0], {"from": "1.0.3", "size": len(data), "sha256": hashlib.sha256(data).hexdigest()})
+        self.assertEqual(len(self.github.downloads), 4 + 5)
+        again = self.build(json.loads(json.dumps(catalog)))
+        self.assertEqual((again["apps"], len(self.github.downloads)), (catalog["apps"], 9))
+        # A release the previous catalog listed before it had patches gains them.
+        for record in catalog["apps"][0]["releases"]:
+            record.pop("deltas", None)
+        self.assertEqual(self.build(json.loads(json.dumps(catalog)))["apps"], again["apps"])
+        self.assertEqual(len(self.github.downloads), 14)
+
+    def test_a_patch_that_does_not_check_is_left_out(self):
+        self.github.add("NBTFoundry/nf-doom", "v1.0.2", package(self.keys.apps), name="doom-1.0.2.nbt", more=[
+            ("doom-1.0.2-from-1.0.1.nbtd", patch(self.keys.other)),
+            ("doom-1.0.2-from-1.0.0.nbtd", patch(self.keys.apps, version="1.0.3")),
+            ("doom-1.0.2-from-0.9.0.nbtd", patch(self.keys.apps)),
+            ("doom-1.0.2-from-next.nbtd", patch(self.keys.apps)),
+            ("other-1.0.2-from-0.9.0.nbtd", patch(self.keys.apps))])
+        record, = self.build()["apps"][0]["releases"]
+        self.assertEqual([d["from"] for d in record["deltas"]], ["0.9.0"])
+        self.assertEqual(record["files"][0]["name"], "doom-1.0.2.nbt")
+
+    def test_manager_patches_per_head_unit_and_the_whole_release(self):
+        self.allow([{"id": "manager", "repo": "NBTFoundry/manager", "platforms": {self.X86: {}}}])
+        evo, x86 = (patch(self.keys.manager, "manager", "0.60.0", base) for base in (b"evo", b"x86"))
+        whole = patch(self.keys.manager, "manager", "0.60.0", None)
+        self.github.add("NBTFoundry/manager", "v0.60.0", release(self.keys.manager, "0.60.0", 60000), name="nbt-manager-0.60.0.nbtr",
+                        more=[("nbt-manager-0.60.0-x86.nbtr", release(self.keys.manager, "0.60.0", 60000, platform=self.X86)),
+                              ("nbt-manager-0.60.0-from-0.59.0.nbtd", evo), ("nbt-manager-0.60.0-whole.nbtd", whole),
+                              ("nbt-manager-0.60.0-x86-from-0.59.0.nbtd", x86),
+                              # Its name and what it is made from must agree.
+                              ("nbt-manager-0.60.0-from-0.58.0.nbtd", whole), ("nbt-manager-0.60.0-x86-whole.nbtd", x86)])
+        catalog = self.build()
+
+        def digests(app):
+            return [(d.get("from"), d["sha256"]) for d in app["releases"][0]["deltas"]]
+        self.assertEqual(digests(catalog["apps"][0]), [(None, hashlib.sha256(whole).hexdigest()),
+                                                       ("0.59.0", hashlib.sha256(evo).hexdigest())])
+        self.assertEqual(digests(catalog["platforms"][self.X86]["apps"][0]), [("0.59.0", hashlib.sha256(x86).hexdigest())])
+
+    def test_patches_make_room_under_the_phones_limit(self):
+        record = {"version": "1.0.0", "deltas": [{"from": f"0.0.{i}", "size": 1, "sha256": "0" * 64} for i in range(40)]}
+        catalog = {"apps": [{"releases": [record, {"version": "0.9.0"}]}], "platforms": {}}
+        with mock.patch.object(build_catalog, "CATALOG_MAX", 1500):
+            build_catalog.make_room(catalog, lambda _: None)
+        self.assertEqual([d["from"] for d in record["deltas"]], [f"0.0.{i}" for i in range(10)])
+        with mock.patch.object(build_catalog, "CATALOG_MAX", 10):
+            build_catalog.make_room(catalog, lambda _: None)
+        self.assertNotIn("deltas", record)
 
     def test_original_nbt_release_under_platforms_only(self):
         self.original_nbt()

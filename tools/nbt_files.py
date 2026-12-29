@@ -5,7 +5,8 @@ manager key. The layouts are NBTFoundry/manager's tools/package.py and
 tools/package_release.py; the car's checks (nbt-verify) remain the authority.
 Compressed files (NBTMGR2, NBTRLS4) are checked by their signed stored digest:
 nothing here decompresses them. Each file's format is what a car must read
-(/v1/manager lists the formats a car takes). Each file's platform is its manifest's, one of
+(/v1/manager lists the formats a car takes). read_patch reads a patch of either (.nbtd, NBTDLT1,
+PROTOCOL.md "Patch updates"), against the key of what it updates. Each file's platform is its manifest's, one of
 PLATFORMS: the catalog lists it for that head unit only."""
 
 import hashlib
@@ -31,6 +32,9 @@ CAPS = re.compile(r"[a-z][a-z0-9-]{0,23}(,[a-z][a-z0-9-]{0,23})*\Z")
 PRINTABLE = re.compile(r"[ -~]*\Z")
 PACKAGE_ORDER = ("app", "package", "version", "sequence", "platform", "compat", "size", "sha256")
 STORED_ORDER = ("stored_size", "stored_sha256")  # NBTMGR2: the zstd bytes after the executable's
+# NBTDLT1 (tools/patch_package.py); `assets_tree` follows `assets=kept` only.
+PATCH_ORDER = ("app", "version", "base_size", "base_sha256", "size", "sha256", "head_size", "segments_size", "assets",
+               "assets_tree", "stored_size", "stored_sha256")
 COMPONENTS_V1 = ("launcher", "gui", "worker", "plugin_lib", "plugin_manifest", "plugin_xml",
                  "plugin_text", "plugin_images")
 COMPONENT = re.compile(r"([a-z][a-z0-9_]{0,23})_size=")
@@ -194,3 +198,37 @@ def read_release(path, manager_key):
                 _require(_sha256(stream, length) == digest, "component digest")
     return {"app": "manager", "version": version, "sequence": sequence, "compat": compat,
             "format": f"NBTRLS{release_format}", "platform": platform}
+
+
+def read_patch(path, key, app, version):
+    """Checks a patch that gives `version` of `app`; whether it is one of the whole release
+    (`base_size=0`, NBT Manager only). Which installed file it was made from, the car checks."""
+    path = Path(path)
+    size = path.stat().st_size
+    with path.open("rb") as stream:
+        header = stream.read(16)
+        _require(len(header) == 16, "truncated")
+        magic, manifest_size, signature_size = struct.unpack(">8sII", header)
+        _require(magic == b"NBTDLT1\n" and 0 < manifest_size <= PACKAGE_MANIFEST_MAX and signature_size == SIGNATURE,
+                 "header")
+        raw = stream.read(manifest_size)
+        signature = stream.read(SIGNATURE)
+        _require(len(raw) == manifest_size and len(signature) == SIGNATURE, "truncated")
+        _verify_signature(header + raw, signature, key)
+        values = {}
+        lines = _manifest(raw)
+        for name in PATCH_ORDER:
+            if name == "assets_tree" and values["assets"] != "kept":
+                continue
+            _require(lines and lines[0].startswith(name + "="), "manifest")
+            values[name] = lines.pop(0)[len(name) + 1:]
+        stored = size - 16 - manifest_size - SIGNATURE
+        _require(not lines and values["assets"] in ("none", "kept", "full") and HEX64.fullmatch(values["stored_sha256"])
+                 and re.fullmatch(r"0|[1-9][0-9]{0,8}", values["base_size"])
+                 and values["stored_size"] == str(stored) and stored > 0, "manifest")
+        _require(values["app"] == app and values["version"] == version,
+                 f"gives {values['app']} {values['version']}, not {app} {version}")
+        whole = values["base_size"] == "0"
+        _require(not whole or app == "manager", "manifest")
+        _require(_sha256(stream, stored) == values["stored_sha256"], "payload digest")
+    return whole

@@ -82,6 +82,14 @@ naming that platform (the EntryNav2's applications: NBT EVO's);
 says before its rule, as plain lines (`### Heading`, `- item` or a sentence; at most 24 of 300
 characters, empty for a page without notes): the phone app shows them as what is new.
 
+`deltas[]`, on the newest release and the newest stable one only: the release's patches
+(`.nbtd`, the manager's PROTOCOL.md "Patch updates"), which a phone downloads and sends instead
+of the file when the car runs the version `from`; without `from`, the whole release compressed
+(NBT Manager only), for any version. Each has `size` and `sha256`; its address is the file's
+`url` with the extension replaced by `-from-<from>.nbtd` or `-whole.nbtd`. A phone that does not
+know them takes the file. Phones refuse a catalog over 1 MiB: near it the builder drops the
+oldest versions' patches and says so in the run.
+
 ## Licence
 
 MPL-2.0 ([LICENSE](LICENSE)). NBTFoundry artwork is under MPL-2.0;

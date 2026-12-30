@@ -277,7 +277,7 @@
    "id": "supra-dash",
    "repo": "NBTFoundry/community-apps",
    "name": "Redline",
-   "summary": "Five gauge screens for a GR Supra and BMWs with the same iDrive: speed, shift lights, boost, torque, power, temperatures, tires.",
+   "summary": "Supra and BMW gauges: boost, shift lights, temps, tires.",
    "license": "MPL-2.0 AND MIT AND OFL-1.1",
    "category": "tool",
    "cover": "screens/redline.webp",

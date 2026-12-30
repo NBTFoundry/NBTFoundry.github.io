@@ -121,6 +121,9 @@
     "codriver": {
       "title": "Rallye-Beifahrer",
       "summary": "Er witzelt über die Musik hinweg über Ihre Fahrweise, meldet kaltes Öl und wenig Kraftstoff und bewertet, wie sanft jede Fahrt war. Auf Englisch."
+    },
+    "supra-dash": {
+      "summary": "Fünf Instrumentenansichten für den GR Supra und BMW mit demselben iDrive: Tempo, Schaltlampen, Ladedruck, Drehmoment, Leistung, Temperaturen und Reifen."
     }
   },
   "strings": {

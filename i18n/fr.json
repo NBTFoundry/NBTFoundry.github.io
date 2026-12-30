@@ -121,6 +121,9 @@
     "codriver": {
       "title": "Copilote de rallye",
       "summary": "Il plaisante sur votre conduite par-dessus la musique, signale l’huile froide et le réservoir bas, et note la souplesse de chaque trajet. En anglais."
+    },
+    "supra-dash": {
+      "summary": "Cinq écrans d’instruments pour la GR Supra et les BMW dotées du même iDrive : vitesse, voyants de passage de rapport, suralimentation, couple, puissance, températures et pneus."
     }
   },
   "strings": {

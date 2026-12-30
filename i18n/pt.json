@@ -121,6 +121,9 @@
     "codriver": {
       "title": "Copiloto de ralis",
       "summary": "Brinca com a sua condução por cima da música, avisa do óleo frio e do pouco combustível e pontua a suavidade de cada viagem. Em inglês."
+    },
+    "supra-dash": {
+      "summary": "Cinco ecrãs de instrumentos para o GR Supra e os BMW com o mesmo iDrive: velocidade, luzes de mudança, pressão do turbo, binário, potência, temperaturas e pneus."
     }
   },
   "strings": {

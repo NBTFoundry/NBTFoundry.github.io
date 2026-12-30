@@ -262,6 +262,17 @@
    "iconSource": "release/icon.png"
   },
   {
+   "id": "codriver",
+   "repo": "NBTFoundry/community-apps",
+   "name": "CoDriver",
+   "title": "Rally co-driver",
+   "summary": "Jokes over your music about how you drive, warns about cold oil and low fuel, and scores how smooth each drive was. Speaks English.",
+   "license": "MPL-2.0 AND MIT AND OFL-1.1",
+   "category": "tool",
+   "cover": "screens/codriver.webp",
+   "iconSource": "release/icon.png"
+  },
+  {
    "id": "doom",
    "platforms": {
     "qnx6.5-x86": {

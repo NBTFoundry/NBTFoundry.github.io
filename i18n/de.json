@@ -117,6 +117,10 @@
     },
     "gripmap": {
       "summary": "G-Kräfte live im Kreis, dazu die beste Kurve, die stärkste Bremsung und der beste Start. Für abgesperrte Strecken."
+    },
+    "codriver": {
+      "title": "Rallye-Beifahrer",
+      "summary": "Er witzelt über die Musik hinweg über Ihre Fahrweise, meldet kaltes Öl und wenig Kraftstoff und bewertet, wie sanft jede Fahrt war. Auf Englisch."
     }
   },
   "strings": {

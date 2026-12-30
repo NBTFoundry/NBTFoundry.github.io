@@ -117,6 +117,10 @@
     },
     "gripmap": {
       "summary": "Les forces G en direct dans un cercle, avec votre meilleur virage, votre plus gros freinage et votre meilleur départ. Pour circuit fermé."
+    },
+    "codriver": {
+      "title": "Copilote de rallye",
+      "summary": "Il plaisante sur votre conduite par-dessus la musique, signale l’huile froide et le réservoir bas, et note la souplesse de chaque trajet. En anglais."
     }
   },
   "strings": {

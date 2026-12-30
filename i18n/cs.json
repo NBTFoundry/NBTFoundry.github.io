@@ -117,6 +117,10 @@
     },
     "gripmap": {
       "summary": "Přetížení živě v kruhu a k tomu nejlepší zatáčka, nejprudší brzdění a nejlepší start. Pro uzavřené tratě."
+    },
+    "codriver": {
+      "title": "Rallyový spolujezdec",
+      "summary": "Přes hudbu vtipkuje o vaší jízdě, ozve se při studeném oleji a málu paliva a oboduje plynulost každé jízdy. Anglicky."
     }
   },
   "strings": {

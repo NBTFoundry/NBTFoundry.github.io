@@ -242,7 +242,10 @@
    "summary": "A service notebook: log jobs, set your own intervals, track fitted parts and see what is due next.",
    "license": "MPL-2.0",
    "category": "tool",
-   "iconSource": "release/icon.png"
+   "iconSource": "release/icon.png",
+   "platforms": {
+    "qnx6.5-x86": {}
+   }
   },
   {
    "id": "gripmap",

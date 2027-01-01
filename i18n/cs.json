@@ -113,9 +113,11 @@
       "summary": "Spočítá směs s etanolem: kolik benzínu a kolik E85 dotankovat, abyste se dostali třeba na E40."
     },
     "garagebook": {
+      "title": "Servisní knížka",
       "summary": "Servisní sešit: zapisujte práce, nastavte si vlastní intervaly, sledujte namontované díly a uvidíte, co vás čeká příště."
     },
     "gripmap": {
+      "title": "Přetížení živě v kruhu",
       "summary": "Přetížení živě v kruhu a k tomu nejlepší zatáčka, nejprudší brzdění a nejlepší start. Pro uzavřené tratě."
     },
     "codriver": {

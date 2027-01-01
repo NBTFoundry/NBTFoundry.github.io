@@ -113,9 +113,11 @@
       "summary": "Calcule vos mélanges d’éthanol : combien d’essence et d’E85 ajouter pour viser par exemple E40."
     },
     "garagebook": {
+      "title": "Carnet d’entretien",
       "summary": "Un carnet d’entretien : notez les travaux, fixez vos intervalles, suivez les pièces montées et voyez la prochaine échéance."
     },
     "gripmap": {
+      "title": "Cercle de g en direct",
       "summary": "Les forces G en direct dans un cercle, avec votre meilleur virage, votre plus gros freinage et votre meilleur départ. Pour circuit fermé."
     },
     "codriver": {

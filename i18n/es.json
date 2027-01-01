@@ -113,9 +113,11 @@
       "summary": "Calcula tus mezclas de etanol: cuánta gasolina y cuánto E85 echar para llegar, por ejemplo, a E40."
     },
     "garagebook": {
+      "title": "Cuaderno de mantenimiento",
       "summary": "Un cuaderno de mantenimiento: apunta los trabajos, fija tus propios intervalos, controla las piezas montadas y mira qué toca después."
     },
     "gripmap": {
+      "title": "Fuerzas G en directo",
       "summary": "Las fuerzas G en vivo en un círculo, con tu mejor curva, tu frenada más fuerte y tu mejor salida. Para circuitos cerrados."
     },
     "codriver": {

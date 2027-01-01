@@ -239,9 +239,11 @@
    "id": "garagebook",
    "repo": "NBTFoundry/community-apps",
    "name": "GarageBook",
+   "title": "Service notebook",
    "summary": "A service notebook: log jobs, set your own intervals, track fitted parts and see what is due next.",
    "license": "MPL-2.0",
    "category": "tool",
+   "cover": "screens/garagebook.webp",
    "iconSource": "release/icon.png",
    "platforms": {
     "qnx6.5-x86": {}
@@ -251,9 +253,11 @@
    "id": "gripmap",
    "repo": "NBTFoundry/community-apps",
    "name": "Grip Map",
+   "title": "Live g-force circle",
    "summary": "A live g-force circle with your best corner, hardest braking and best launch. For closed courses.",
    "license": "MPL-2.0 AND MIT AND OFL-1.1",
    "category": "tool",
+   "cover": "screens/gripmap.webp",
    "iconSource": "release/icon.png"
   },
   {

@@ -113,9 +113,11 @@
       "summary": "Oblicza mieszanki etanolu: ile benzyny i ile E85 dolać, żeby uzyskać na przykład E40."
     },
     "garagebook": {
+      "title": "Książka serwisowa",
       "summary": "Zeszyt serwisowy: zapisuj naprawy, ustalaj własne terminy, śledź zamontowane części i sprawdzaj, co czeka cię następne."
     },
     "gripmap": {
+      "title": "Przeciążenia na żywo",
       "summary": "Przeciążenia na żywo w okręgu, a do tego najlepszy zakręt, najmocniejsze hamowanie i najlepszy start. Na zamknięte tory."
     },
     "codriver": {

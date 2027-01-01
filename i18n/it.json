@@ -113,9 +113,11 @@
       "summary": "Calcola le miscele di etanolo: quanta benzina e quanto E85 aggiungere per arrivare, per esempio, a E40."
     },
     "garagebook": {
+      "title": "Libretto di manutenzione",
       "summary": "Un quaderno della manutenzione: annota i lavori, scegli i tuoi intervalli, segui i pezzi montati e guarda la prossima scadenza."
     },
     "gripmap": {
+      "title": "Forze G in tempo reale",
       "summary": "Le forze G dal vivo in un cerchio, con la curva migliore, la frenata più forte e la partenza migliore. Per circuiti chiusi."
     },
     "codriver": {

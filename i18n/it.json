@@ -122,6 +122,10 @@
       "title": "Navigatore da rally",
       "summary": "Scherza sulla tua guida sopra la musica, segnala olio freddo e poco carburante e dà un voto alla fluidità di ogni viaggio. In inglese."
     },
+    "mhdremote": {
+      "title": "Comandi MHD+",
+      "summary": "I comandi MHD+ sullo schermo iDrive: mappa, valvola di scarico e Max Cooling, con preset a un tocco. Serve un tune MHD+."
+    },
     "supra-dash": {
       "summary": "Strumenti per Supra e BMW: turbo, spie di cambiata, temperature, pneumatici."
     }

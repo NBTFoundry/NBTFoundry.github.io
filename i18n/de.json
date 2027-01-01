@@ -122,6 +122,10 @@
       "title": "Rallye-Beifahrer",
       "summary": "Er witzelt über die Musik hinweg über Ihre Fahrweise, meldet kaltes Öl und wenig Kraftstoff und bewertet, wie sanft jede Fahrt war. Auf Englisch."
     },
+    "mhdremote": {
+      "title": "MHD+-Steuerung",
+      "summary": "MHD+ auf dem iDrive-Bildschirm: Map, Abgasklappe und Max Cooling per Taste, mit Presets auf einen Druck. Braucht einen MHD+-Tune."
+    },
     "supra-dash": {
       "summary": "Anzeigen für Supra und BMW: Ladedruck, Schaltlampen, Temperaturen, Reifen."
     }

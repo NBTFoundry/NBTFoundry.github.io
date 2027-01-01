@@ -122,6 +122,10 @@
       "title": "Copiloto de ralis",
       "summary": "Brinca com a sua condução por cima da música, avisa do óleo frio e do pouco combustível e pontua a suavidade de cada viagem. Em inglês."
     },
+    "mhdremote": {
+      "title": "Controlos MHD+",
+      "summary": "Botões MHD+ no ecrã do iDrive: mapa, válvula de escape e Max Cooling, com predefinições de um toque. Requer um tune MHD+."
+    },
     "supra-dash": {
       "summary": "Mostradores para Supra e BMW: turbo, luzes de mudança, temperaturas, pneus."
     }

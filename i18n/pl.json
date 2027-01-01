@@ -122,6 +122,10 @@
       "title": "Rajdowy pilot",
       "summary": "Na tle muzyki żartuje z Twojej jazdy, odzywa się przy zimnym oleju i małej ilości paliwa i ocenia płynność każdej trasy. Po angielsku."
     },
+    "mhdremote": {
+      "title": "Sterowanie MHD+",
+      "summary": "Przyciski MHD+ na ekranie iDrive: mapa, klapa wydechu i Max Cooling, z ustawieniami na jedno naciśnięcie. Wymaga tune’u MHD+."
+    },
     "supra-dash": {
       "summary": "Wskaźniki dla Supry i BMW: doładowanie, lampki zmiany biegów, temperatury, opony."
     }

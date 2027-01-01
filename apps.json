@@ -277,6 +277,17 @@
    "iconSource": "release/icon.png"
   },
   {
+   "id": "mhdremote",
+   "repo": "NBTFoundry/community-apps",
+   "name": "MHD Remote",
+   "title": "MHD+ controls",
+   "summary": "MHD+ map, exhaust flap and Max Cooling buttons on your iDrive screen, with one-press presets. Needs an MHD+ tune.",
+   "license": "MPL-2.0 AND MIT AND OFL-1.1",
+   "category": "tool",
+   "cover": "screens/mhdremote.webp",
+   "iconSource": "release/icon.png"
+  },
+  {
    "id": "supra-dash",
    "repo": "NBTFoundry/community-apps",
    "name": "Redline",

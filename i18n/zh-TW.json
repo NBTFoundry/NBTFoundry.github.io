@@ -122,6 +122,10 @@
       "title": "拉力賽領航員",
       "summary": "在音樂聲中調侃您的駕駛，提醒機油過冷和油量不足，並為每趟行程的平順程度評分。英語語音。"
     },
+    "mhdremote": {
+      "title": "MHD+ 控制",
+      "summary": "在 iDrive 螢幕上切換 MHD+ 程式圖、控制排氣閥門和 Max Cooling，支援一鍵預設。需要 MHD+ 調校程式。"
+    },
     "supra-dash": {
       "summary": "Supra 與 BMW 儀表：增壓、換檔燈、溫度、輪胎。"
     }

@@ -122,6 +122,10 @@
       "title": "Copiloto de rally",
       "summary": "Bromea sobre tu conducción por encima de la música, avisa del aceite frío y del depósito bajo y puntúa la suavidad de cada viaje. En inglés."
     },
+    "mhdremote": {
+      "title": "Controles MHD+",
+      "summary": "Botones de MHD+ en la pantalla de iDrive: mapa, válvula de escape y Max Cooling, con ajustes de una pulsación. Requiere un tune MHD+."
+    },
     "supra-dash": {
       "summary": "Relojes para Supra y BMW: turbo, luces de cambio, temperaturas, neumáticos."
     }
